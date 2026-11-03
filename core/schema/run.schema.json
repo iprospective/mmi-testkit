@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iprospective.fr/schema/mmi-testkit/run-v1.json",
+  "title": "Contrat de run/rapport MMI TestKit -> PM",
+  "description": "Rapport d'exécution versionné, rattaché à une tâche et à un environnement. Il ne contient ni secret ni donnée client réelle.",
+  "type": "object",
+  "required": [
+    "schema",
+    "run_id",
+    "task",
+    "env",
+    "plugin",
+    "status",
+    "date",
+    "code",
+    "checks",
+    "summary",
+    "suites"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Version du contrat de run."
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifiant stable et idempotent du run."
+    },
+    "task": {
+      "type": "string",
+      "pattern": "^RM[0-9]+$",
+      "description": "Tâche PM à laquelle le verdict est rattaché."
+    },
+    "env": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nom de l'environnement issu du contrat PM."
+    },
+    "plugin": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plugin utilisé : dolibarr, prestashop, etc."
+    },
+    "site": {
+      "type": "string",
+      "description": "Libellé lisible du site, sans donnée client réelle."
+    },
+    "status": {
+      "enum": ["passed", "warning", "failed", "error", "skipped"],
+      "description": "Verdict global du run."
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date de fin du run, au format ISO 8601."
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "php": {
+      "type": "string",
+      "description": "Version PHP observée."
+    },
+    "dolibarr_version": {
+      "type": "string",
+      "description": "Version applicative observée, si le plugin la fournit."
+    },
+    "code": {
+      "type": "object",
+      "required": ["branch", "commit", "dirty"],
+      "properties": {
+        "branch": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "dirty": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "checks": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "warnings"],
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "warnings": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": ["checks", "passed", "failed", "warnings", "ok"],
+      "properties": {
+        "checks": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "warnings": {"type": "integer", "minimum": 0},
+        "ok": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "knowledge_commit": {
+      "type": "string",
+      "description": "Commit KB utilisé pour les faits produit, si applicable."
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[^/\\\\]+$"
+      },
+      "uniqueItems": true,
+      "description": "Noms de fichiers produits, sans chemin absolu ni secret."
+    },
+    "suites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["suite", "ok", "checks_count", "passed", "failed"],
+        "properties": {
+          "suite": {"type": "string", "minLength": 1},
+          "ok": {"type": "boolean"},
+          "checks_count": {"type": "integer", "minimum": 0},
+          "passed": {"type": "integer", "minimum": 0},
+          "failed": {"type": "integer", "minimum": 0},
+          "warnings": {"type": "integer", "minimum": 0},
+          "failures": {"type": "array", "items": {"type": "string"}},
+          "warnings_detail": {"type": "array", "items": {"type": "string"}},
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "ok"],
+              "properties": {
+                "label": {"type": "string"},
+                "ok": {"type": "boolean"},
+                "got": {},
+                "want": {}
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

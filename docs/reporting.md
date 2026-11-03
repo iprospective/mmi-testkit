@@ -1,5 +1,7 @@
 # Compte-rendus, historique et diagnostic
 
+Le format est versionné dans `core/schema/run.schema.json` (contrat `schema: 1`).
+
 ## Rapport de run
 
 Chaque exécution produit un JSON :
