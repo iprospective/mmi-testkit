@@ -132,6 +132,8 @@ Inventaire des suites transverses et des tests de modules conservés :
 
 - [Déploiement](docs/deployment.md)
 - [Runbook](docs/runbook.md)
+- [UAT](docs/uat.md)
+- [Supervision](docs/monitoring.md)
 
 ## Sécurité
 
