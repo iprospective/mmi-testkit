@@ -11,7 +11,7 @@ class Application
 {
 	public function run($argv)
 	{
-		$options = getopt('', array('manifest:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
+		$options = getopt('', array('manifest:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'timeout:', 'memory-limit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
 
 		if (isset($options['help']) || !isset($options['manifest'])) {
 			$this->usage();
@@ -59,6 +59,14 @@ class Application
 		if (!$root) {
 			fwrite(STDERR, "--dolibarr-root ou --env-contract requis\n");
 			return 1;
+		}
+
+		if (isset($options['timeout'])) {
+			$timeout = max(1, (int) $options['timeout']);
+			@set_time_limit($timeout);
+		}
+		if (isset($options['memory-limit'])) {
+			@ini_set('memory_limit', (string) $options['memory-limit']);
 		}
 
 		$subset = array();
@@ -188,6 +196,8 @@ class Application
 		echo "  --task=RM1234          tâche PM rattachée au run\n";
 		echo "  --run-id=ID            identifiant idempotent du run\n";
 		echo "  --knowledge-commit=SHA commit Knowledge utilisé\n";
+		echo "  --timeout=SECONDS      limite de temps du run (défaut PHP)\n";
+		echo "  --memory-limit=256M    limite mémoire du processus\n";
 		echo "  --dolibarr-root=DIR    répertoire htdocs de l’instance\n";
 		echo "  --subset=a,b           ne lancer que certaines suites\n";
 		echo "  --report=FILE          rapport JSON supplémentaire\n";

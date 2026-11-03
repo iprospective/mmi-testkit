@@ -1,6 +1,8 @@
 <?php
 namespace Mmi\TestKit\Service;
 
+use Mmi\TestKit\Security\Redactor;
+
 use Mmi\TestKit\Model\RunJob;
 
 class JobStore
@@ -79,7 +81,7 @@ class JobStore
 		if (strlen($content) > $maxBytes) {
 			$content = '…'.substr($content, -$maxBytes);
 		}
-		return $content;
+		return Redactor::string($content);
 	}
 
 	public function status(RunJob $job)

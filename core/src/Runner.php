@@ -1,6 +1,8 @@
 <?php
 namespace Mmi\TestKit;
 
+use Mmi\TestKit\Security\Redactor;
+
 class Runner
 {
 	/**
@@ -72,7 +74,7 @@ class Runner
 		$task = isset($options['task']) && (string) $options['task'] !== '' ? (string) $options['task'] : 'RM0';
 		$status = $totalFailed > 0 ? 'failed' : ($totalWarnings > 0 ? 'warning' : 'passed');
 
-		return array(
+		return Redactor::redact(array(
 			'schema' => 1,
 			'run_id' => $runId,
 			'task' => $task,
@@ -102,6 +104,6 @@ class Runner
 				'warnings' => $totalWarnings,
 				'ok' => ($totalFailed === 0),
 			),
-		);
+		));
 	}
 }
