@@ -27,13 +27,16 @@ integration:
   stage: test
   tags:
     - dolibarr-recette
+  variables:
+    REPORT_DIR: "$CI_PROJECT_DIR/reports"
   rules:
     - if: '$RUN_INTEGRATION == "1"'
       when: manual
   script:
     - test -n "$DOLIBARR_ROOT"
     - test -n "$TASK"
-    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="${REPORT_DIR:-reports}"
+    - mkdir -p "$REPORT_DIR"
+    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="$REPORT_DIR"
   artifacts:
     when: always
     paths:
