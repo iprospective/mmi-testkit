@@ -123,6 +123,11 @@ Les contrats versionnés PM → TestKit et TestKit → PM sont décrits dans
 Inventaire des suites transverses et des tests de modules conservés :
 [`docs/test-inventory.md`](docs/test-inventory.md).
 
+## CI/CD
+
+- [CI/CD et versioning](docs/ci-cd.md)
+- [Matrice de compatibilité](docs/compatibility.md)
+
 ## Exploitation
 
 - [Déploiement](docs/deployment.md)

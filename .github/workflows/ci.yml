@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  push:
+    tags: ['v*']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          coverage: none
+      - name: Lint PHP
+        run: find core plugins -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate JSON schemas
+        run: |
+          php -r 'json_decode(file_get_contents("core/schema/environment.schema.json"), true); json_decode(file_get_contents("core/schema/run.schema.json"), true);'
+          php core/bin/mmi-test --help >/dev/null
+      - name: Tests
+        run: php core/tests/run.php
+
+  package:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package
+        run: |
+          mkdir -p dist
+          tar --exclude=.git --exclude=reports --exclude=var --exclude=dist -czf "dist/mmi-testkit-${GITHUB_REF_NAME}.tar.gz" core plugins docs composer.json README.md CHANGELOG.md LICENSE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mmi-testkit-${{ github.ref_name }}
+          path: dist/*.tar.gz
