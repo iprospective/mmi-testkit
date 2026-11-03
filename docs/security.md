@@ -39,6 +39,12 @@ TestKit exécute du code de test : les garde-fous ne sont pas optionnels.
   explicitement.
 - Les intégrations externes sont remplacées par des doubles ou désactivées.
 
+## Xdebug
+
+Les jobs d’intégration tournent avec `XDEBUG_MODE=off` et
+`xdebug.collect_params=0`. Sans cela, une simple `PHP Warning` peut inclure les
+arguments des fonctions — dont `$conf`, `$user` ou `$object` — dans la trace du job.
+
 ## Limites actuelles
 
 - L’isolation réseau et les quotas système sont portés par le service

@@ -5,6 +5,9 @@ stages:
 
 image: php:8.1-cli
 
+variables:
+  XDEBUG_MODE: "off"
+
 before_script:
   - php -v
 
@@ -30,7 +33,7 @@ integration:
   script:
     - test -n "$DOLIBARR_ROOT"
     - test -n "$TASK"
-    - php core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="${REPORT_DIR:-reports}"
+    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="${REPORT_DIR:-reports}"
   artifacts:
     when: always
     paths:
