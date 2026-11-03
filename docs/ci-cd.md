@@ -6,6 +6,16 @@
 - **Push `main`/`dev`** : mêmes contrôles.
 - **Tag `vX.Y.Z`** : contrôle puis artefact `mmi-testkit-vX.Y.Z.tar.gz`.
 
+## Runners
+
+- **Jobs statiques** : runner GitLab partagé, image `php:8.1-cli`.
+- **Intégration Dolibarr** : runner dédié tagué `dolibarr-recette`, accès aux envs
+  et à la base de recette, utilisateur non privilégié. Le job est manuel et exige
+  `RUN_INTEGRATION=1`, `DOLIBARR_ROOT`, `TASK`.
+- **Runner TestKit** : `core/bin/mmi-test` reste le moteur ; GitLab CI l’appelle.
+- **GitHub Actions** : contrôle public (lint/tests) ; les artefacts de release
+  officiels sont produits par GitLab.
+
 ## Contrôles
 
 - `php -l` sur `core/` et `plugins/` ;
