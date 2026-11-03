@@ -1,6 +1,7 @@
 <?php
 namespace Mmi\TestKit\Cli;
 
+use Mmi\TestKit\Contract\EnvironmentContract;
 use Mmi\TestKit\Diagnostics;
 use Mmi\TestKit\HistoryStore;
 use Mmi\TestKit\Manifest;
@@ -10,7 +11,7 @@ class Application
 {
 	public function run($argv)
 	{
-		$options = getopt('', array('manifest:', 'dolibarr-root:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
+		$options = getopt('', array('manifest:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
 
 		if (isset($options['help']) || !isset($options['manifest'])) {
 			$this->usage();
@@ -31,6 +32,16 @@ class Application
 			return 0;
 		}
 
+		$contract = null;
+		if (isset($options['env-contract'])) {
+			try {
+				$contract = EnvironmentContract::load($options['env-contract']);
+			} catch (\Throwable $e) {
+				fwrite(STDERR, $e->getMessage()."\n");
+				return 1;
+			}
+		}
+
 		$reportDir = isset($options['report-dir']) ? $options['report-dir'] : dirname(__DIR__, 3).'/reports';
 		$store = new HistoryStore($reportDir);
 
@@ -44,8 +55,9 @@ class Application
 			return 0;
 		}
 
-		if (!isset($options['dolibarr-root'])) {
-			fwrite(STDERR, "--dolibarr-root requis\n");
+		$root = isset($options['dolibarr-root']) ? $options['dolibarr-root'] : ($contract ? $contract->docroot() : null);
+		if (!$root) {
+			fwrite(STDERR, "--dolibarr-root ou --env-contract requis\n");
 			return 1;
 		}
 
@@ -58,10 +70,15 @@ class Application
 		try {
 			$result = $runner->run(
 				$manifest,
-				$options['dolibarr-root'],
+				$root,
 				$subset,
 				isset($options['keep']),
-				isset($options['verbose'])
+				isset($options['verbose']),
+				array(
+					'task' => isset($options['task']) ? $options['task'] : $manifest->task(),
+					'run_id' => isset($options['run-id']) ? $options['run-id'] : '',
+					'knowledge_commit' => isset($options['knowledge-commit']) ? $options['knowledge-commit'] : ($contract ? $contract->knowledgeCommit() : ''),
+				)
 			);
 		} catch (\Throwable $e) {
 			fwrite(STDERR, $e->getMessage()."\n");
@@ -163,9 +180,14 @@ class Application
 	private function usage()
 	{
 		echo "Usage: mmi-test --manifest=FILE --dolibarr-root=DIR [options]\n";
+		echo "       mmi-test --manifest=FILE --env-contract=FILE [options]\n";
 		echo "       mmi-test --manifest=FILE --history [--limit=N]\n";
 		echo "       mmi-test --manifest=FILE --diagnose\n";
 		echo "  --manifest=FILE        manifeste YAML\n";
+		echo "  --env-contract=FILE    contrat d’environnement PM (schema 1)\n";
+		echo "  --task=RM1234          tâche PM rattachée au run\n";
+		echo "  --run-id=ID            identifiant idempotent du run\n";
+		echo "  --knowledge-commit=SHA commit Knowledge utilisé\n";
 		echo "  --dolibarr-root=DIR    répertoire htdocs de l’instance\n";
 		echo "  --subset=a,b           ne lancer que certaines suites\n";
 		echo "  --report=FILE          rapport JSON supplémentaire\n";

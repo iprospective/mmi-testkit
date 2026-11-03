@@ -47,7 +47,13 @@
       "description": "Libellé lisible du site, sans donnée client réelle."
     },
     "status": {
-      "enum": ["passed", "warning", "failed", "error", "skipped"],
+      "enum": [
+        "passed",
+        "warning",
+        "failed",
+        "error",
+        "skipped"
+      ],
       "description": "Verdict global du run."
     },
     "date": {
@@ -73,7 +79,11 @@
     },
     "code": {
       "type": "object",
-      "required": ["branch", "commit", "dirty"],
+      "required": [
+        "branch",
+        "commit",
+        "dirty"
+      ],
       "properties": {
         "branch": {
           "type": "string"
@@ -90,24 +100,65 @@
     },
     "checks": {
       "type": "object",
-      "required": ["total", "passed", "failed", "warnings"],
+      "required": [
+        "total",
+        "passed",
+        "failed",
+        "warnings"
+      ],
       "properties": {
-        "total": {"type": "integer", "minimum": 0},
-        "passed": {"type": "integer", "minimum": 0},
-        "failed": {"type": "integer", "minimum": 0},
-        "warnings": {"type": "integer", "minimum": 0}
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
       "additionalProperties": false
     },
     "summary": {
       "type": "object",
-      "required": ["checks", "passed", "failed", "warnings", "ok"],
+      "required": [
+        "checks",
+        "passed",
+        "failed",
+        "warnings",
+        "ok"
+      ],
       "properties": {
-        "checks": {"type": "integer", "minimum": 0},
-        "passed": {"type": "integer", "minimum": 0},
-        "failed": {"type": "integer", "minimum": 0},
-        "warnings": {"type": "integer", "minimum": 0},
-        "ok": {"type": "boolean"}
+        "checks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "suites": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
       "additionalProperties": false
     },
@@ -128,33 +179,111 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["suite", "ok", "checks_count", "passed", "failed"],
+        "required": [
+          "suite",
+          "ok",
+          "checks_count",
+          "passed",
+          "failed"
+        ],
         "properties": {
-          "suite": {"type": "string", "minLength": 1},
-          "ok": {"type": "boolean"},
-          "checks_count": {"type": "integer", "minimum": 0},
-          "passed": {"type": "integer", "minimum": 0},
-          "failed": {"type": "integer", "minimum": 0},
-          "warnings": {"type": "integer", "minimum": 0},
-          "failures": {"type": "array", "items": {"type": "string"}},
-          "warnings_detail": {"type": "array", "items": {"type": "string"}},
-          "checks": {
+          "suite": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "checks_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "passed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "warnings": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["label", "ok"],
+              "required": [
+                "label",
+                "message"
+              ],
               "properties": {
-                "label": {"type": "string"},
-                "ok": {"type": "boolean"},
+                "label": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
                 "got": {},
                 "want": {}
               },
               "additionalProperties": true
             }
+          },
+          "warnings_detail": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "ok"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "ok": {
+                  "type": "boolean"
+                },
+                "got": {},
+                "want": {}
+              },
+              "additionalProperties": true
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": true
       }
+    },
+    "dolibarr_root": {
+      "type": "string"
+    },
+    "kept": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false

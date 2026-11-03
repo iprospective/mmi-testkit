@@ -13,7 +13,7 @@ class Runner
 	 * @param bool     $verbose
 	 * @return array
 	 */
-	public function run(Manifest $manifest, $dolibarrRoot, $subset = array(), $keep = false, $verbose = false)
+	public function run(Manifest $manifest, $dolibarrRoot, $subset = array(), $keep = false, $verbose = false, array $options = array())
 	{
 		$ctx = Bootstrap::boot($dolibarrRoot);
 		$db = $ctx['db'];
@@ -66,19 +66,33 @@ class Runner
 
 		$env = Environment::load($dolibarrRoot);
 		$commit = isset($env['commit']) ? (string) $env['commit'] : '';
-		$runId = date('Ymd-His').'-'.($commit !== '' ? substr($commit, 0, 7) : 'nocode').'-'.substr(uniqid('', true), -4);
+		$runId = isset($options['run_id']) && (string) $options['run_id'] !== ''
+			? (string) $options['run_id']
+			: date('Ymd-His').'-'.($commit !== '' ? substr($commit, 0, 7) : 'nocode').'-'.substr(uniqid('', true), -4);
+		$task = isset($options['task']) && (string) $options['task'] !== '' ? (string) $options['task'] : 'RM0';
+		$status = $totalFailed > 0 ? 'failed' : ($totalWarnings > 0 ? 'warning' : 'passed');
 
 		return array(
 			'schema' => 1,
 			'run_id' => $runId,
-			'date' => date('c'),
+			'task' => $task,
 			'env' => $manifest->envName(),
+			'plugin' => 'dolibarr',
+			'status' => $status,
+			'date' => date('c'),
 			'site' => $manifest->site(),
 			'php' => PHP_VERSION,
 			'dolibarr_root' => $dolibarrRoot,
 			'dolibarr_version' => isset($ctx['conf']->global->MAIN_VERSION_LAST_UPGRADE) ? $ctx['conf']->global->MAIN_VERSION_LAST_UPGRADE : '',
 			'code' => $env,
 			'kept' => (bool) $keep,
+			'knowledge_commit' => isset($options['knowledge_commit']) ? (string) $options['knowledge_commit'] : '',
+			'checks' => array(
+				'total' => $totalChecks,
+				'passed' => $totalPassed,
+				'failed' => $totalFailed,
+				'warnings' => $totalWarnings,
+			),
 			'suites' => $suiteResults,
 			'summary' => array(
 				'suites' => count($suiteResults),
