@@ -89,6 +89,10 @@ class JobStore
 		if (!empty($job->log) && is_file($job->log)) {
 			$content = (string) file_get_contents($job->log);
 			if (preg_match('/__EXIT=(\d+)/', $content, $m)) {
+				$redacted = Redactor::string($content);
+				if ($redacted !== $content) {
+					file_put_contents($job->log, $redacted);
+				}
 				return ((int) $m[1] === 0) ? 'done' : 'failed';
 			}
 		}
