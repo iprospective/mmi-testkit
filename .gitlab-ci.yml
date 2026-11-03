@@ -1,0 +1,33 @@
+stages:
+  - validate
+  - test
+  - package
+
+image: php:8.1-cli
+
+before_script:
+  - php -v
+
+lint:
+  stage: validate
+  script:
+    - find core plugins -name '*.php' -print0 | xargs -0 -n1 php -l
+    - php -r 'json_decode(file_get_contents("core/schema/environment.schema.json"), true); json_decode(file_get_contents("core/schema/run.schema.json"), true);'
+    - php core/bin/mmi-test --help >/dev/null
+
+test:
+  stage: test
+  script:
+    - php core/tests/run.php
+
+package:
+  stage: package
+  rules:
+    - if: $CI_COMMIT_TAG
+  script:
+    - mkdir -p dist
+    - tar --exclude=.git --exclude=reports --exclude=var --exclude=dist -czf "dist/mmi-testkit-${CI_COMMIT_TAG}.tar.gz" core plugins docs composer.json README.md CHANGELOG.md LICENSE
+  artifacts:
+    paths:
+      - dist/*.tar.gz
+    expire_in: 30 days
