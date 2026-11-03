@@ -123,6 +123,11 @@ Les contrats versionnés PM → TestKit et TestKit → PM sont décrits dans
 Inventaire des suites transverses et des tests de modules conservés :
 [`docs/test-inventory.md`](docs/test-inventory.md).
 
+## Exploitation
+
+- [Déploiement](docs/deployment.md)
+- [Runbook](docs/runbook.md)
+
 ## Sécurité
 
 Les garde-fous d’exécution, la redaction des secrets et les quotas sont décrits
