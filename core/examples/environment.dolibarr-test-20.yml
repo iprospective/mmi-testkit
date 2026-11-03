@@ -1,0 +1,15 @@
+schema: 1
+project: iprospective/test-kit
+env:
+  name: dolibarr-test-20
+  kind: recette
+  tool: dolibarr
+  version: "20.0.5"
+  url: https://dolibarr-test-20.example.test
+  docroot: /srv/test/dolibarr-20/htdocs
+  php: "8.1"
+  database:
+    name: dolibarr_test_20
+    clone_policy: transaction
+  credentials_ref: vault://pm/dolibarr-test-20
+  capabilities: [php, cli, http, db, pdf]

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://iprospective.fr/schema/mmi-testkit/environment-v1.json",
+  "title": "Contrat d'environnement PM -> MMI TestKit",
+  "description": "Description versionnée d'un environnement de test lue par TestKit. PM reste la source de vérité ; TestKit ne réécrit jamais ce document.",
+  "type": "object",
+  "required": ["schema", "project", "env"],
+  "properties": {
+    "schema": {
+      "const": 1,
+      "description": "Version du contrat d'environnement."
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]*/[a-z0-9][a-z0-9_.-]*$",
+      "description": "Projet PM au format groupe/projet."
+    },
+    "env": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "tool",
+        "url",
+        "docroot",
+        "php",
+        "credentials_ref",
+        "capabilities"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nom stable de l'environnement, unique dans le projet."
+        },
+        "kind": {
+          "const": "recette",
+          "description": "Seul un environnement explicitement de recette peut être exécuté."
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Outil testé : dolibarr, prestashop, nextcloud, wordpress, etc."
+        },
+        "version": {
+          "type": "string",
+          "description": "Version applicative attendue, si connue."
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "URL d'accès à l'application de recette."
+        },
+        "docroot": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Racine documentaire lue par le plugin."
+        },
+        "php": {
+          "type": "string",
+          "description": "Version ou contrainte PHP de l'environnement."
+        },
+        "database": {
+          "type": "object",
+          "required": ["name", "clone_policy"],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "clone_policy": {
+              "enum": ["transaction", "dedicated", "snapshot"],
+              "description": "Politique d'isolation des données."
+            },
+            "host": {
+              "type": "string",
+              "description": "Hôte logique ; jamais un secret."
+            }
+          },
+          "additionalProperties": true
+        },
+        "credentials_ref": {
+          "type": "string",
+          "pattern": "^vault://",
+          "description": "Référence Vaultwarden ; aucune valeur de secret dans ce document."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": ["php", "cli", "http", "db", "pdf", "mail", "psp", "sync"]
+          },
+          "uniqueItems": true,
+          "description": "Capacités techniques que le runner peut utiliser."
+        },
+        "knowledge_commit": {
+          "type": "string",
+          "description": "Commit KB utilisé pour les faits produit, si applicable."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Commentaire non sensible."
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

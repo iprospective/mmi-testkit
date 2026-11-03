@@ -113,6 +113,11 @@ plugins/dolibarr/
 docs/                        # documentation projet
 ```
 
+## Contrats
+
+Les contrats versionnés PM → TestKit et TestKit → PM sont décrits dans
+[`docs/contracts.md`](docs/contracts.md) et les schémas `core/schema/*.schema.json`.
+
 ## Suivi
 
 - TestKit : RM3586 (split core/plugins), RM3595 (déploiement).
