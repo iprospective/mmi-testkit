@@ -1,6 +1,8 @@
 <?php
 namespace Mmi\TestKit;
 
+use Mmi\TestKit\Security\Redactor;
+
 class HistoryStore
 {
 	/** @var string */
@@ -25,6 +27,7 @@ class HistoryStore
 			mkdir($envDir, 0777, true);
 		}
 
+		$result = Redactor::redact($result);
 		$json = json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)."\n";
 		$file = $envDir.'/'.$result['run_id'].'.json';
 		file_put_contents($file, $json);

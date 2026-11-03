@@ -118,6 +118,11 @@ docs/                        # documentation projet
 Les contrats versionnés PM → TestKit et TestKit → PM sont décrits dans
 [`docs/contracts.md`](docs/contracts.md) et les schémas `core/schema/*.schema.json`.
 
+## Sécurité
+
+Les garde-fous d’exécution, la redaction des secrets et les quotas sont décrits
+dans [`docs/security.md`](docs/security.md).
+
 ## Suivi
 
 - TestKit : RM3586 (split core/plugins), RM3595 (déploiement).
