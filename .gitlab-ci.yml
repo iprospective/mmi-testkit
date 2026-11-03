@@ -20,6 +20,23 @@ test:
   script:
     - php core/tests/run.php
 
+integration:
+  stage: test
+  tags:
+    - dolibarr-recette
+  rules:
+    - if: '$RUN_INTEGRATION == "1"'
+      when: manual
+  script:
+    - test -n "$DOLIBARR_ROOT"
+    - test -n "$TASK"
+    - php core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="${REPORT_DIR:-reports}"
+  artifacts:
+    when: always
+    paths:
+      - reports/
+    expire_in: 30 days
+
 package:
   stage: package
   rules:
