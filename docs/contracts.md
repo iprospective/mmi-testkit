@@ -24,9 +24,12 @@ JSON sont la référence :
 
 ## 2. Run/rapport TestKit → PM
 
+Le runner accepte `--task=RM…`, `--run-id=…` et `--knowledge-commit=…`.
+`--env-contract=FILE` remplace `--dolibarr-root` en lisant le `docroot` du contrat.
+
 - Un run est rattaché à une tâche (`task: RM…`) et à un environnement.
 - `run_id` est la **clé d’idempotence** : réémettre le même run met à jour le même
-  enregistrement, il n’en crée pas un doublon.
+  enregistrement et remplace sa ligne `history.jsonl`, il n’en crée pas un doublon.
 - `status` : `passed`, `warning`, `failed`, `error` ou `skipped`.
 - `checks` et `summary` donnent les compteurs ; `suites` porte le détail.
 - `knowledge_commit` référence la version de Knowledge utilisée, si applicable.

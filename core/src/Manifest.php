@@ -54,6 +54,16 @@ class Manifest
 		return isset($this->data['site']) ? (string) $this->data['site'] : 'unknown';
 	}
 
+	/**
+	 * Tâche PM rattachée au manifeste, si déclarée.
+	 *
+	 * @return string
+	 */
+	public function task()
+	{
+		return isset($this->data['task']) ? (string) $this->data['task'] : 'RM0';
+	}
+
 	public function envName()
 	{
 		if (isset($this->data['env']['name'])) {

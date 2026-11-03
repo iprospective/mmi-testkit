@@ -29,7 +29,21 @@ class HistoryStore
 		$file = $envDir.'/'.$result['run_id'].'.json';
 		file_put_contents($file, $json);
 		file_put_contents($envDir.'/latest.json', $json);
-		file_put_contents($envDir.'/history.jsonl', json_encode($result, JSON_UNESCAPED_UNICODE)."\n", FILE_APPEND);
+
+		// Idempotence : un même run_id remplace sa ligne au lieu de la dupliquer.
+		$history = array();
+		$historyFile = $envDir.'/history.jsonl';
+		if (is_file($historyFile)) {
+			foreach (file($historyFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+				$decoded = json_decode($line, true);
+				if (is_array($decoded) && isset($decoded['run_id']) && $decoded['run_id'] === $result['run_id']) {
+					continue;
+				}
+				$history[] = $line;
+			}
+		}
+		$history[] = json_encode($result, JSON_UNESCAPED_UNICODE);
+		file_put_contents($historyFile, implode("\n", $history)."\n");
 
 		return $file;
 	}
