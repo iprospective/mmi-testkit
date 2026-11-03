@@ -118,6 +118,11 @@ docs/                        # documentation projet
 Les contrats versionnés PM → TestKit et TestKit → PM sont décrits dans
 [`docs/contracts.md`](docs/contracts.md) et les schémas `core/schema/*.schema.json`.
 
+## Tests Dolibarr
+
+Inventaire des suites transverses et des tests de modules conservés :
+[`docs/test-inventory.md`](docs/test-inventory.md).
+
 ## Sécurité
 
 Les garde-fous d’exécution, la redaction des secrets et les quotas sont décrits
