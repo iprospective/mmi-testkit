@@ -1,0 +1,16 @@
+site: dolibarr-test-20
+env:
+  name: dolibarr-test-20
+  php: "8.1"
+task: RM3598
+knowledge:
+  view: tests
+  refs:
+    - tool:dolibarr
+    - recipe:dolibarr/sales-chain
+  filters:
+    tool: dolibarr
+  required: false
+suites:
+  - id: sales_chain
+    class: Mmi\TestKit\Workflows\SalesChain

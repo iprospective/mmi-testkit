@@ -1,6 +1,7 @@
 <?php
 namespace Mmi\TestKit;
 
+use Mmi\TestKit\Knowledge\KnowledgeClient;
 use Mmi\TestKit\Security\Redactor;
 
 class Runner
@@ -17,6 +18,43 @@ class Runner
 	 */
 	public function run(Manifest $manifest, $dolibarrRoot, $subset = array(), $keep = false, $verbose = false, array $options = array())
 	{
+		$knowledge = array(
+			'view' => '',
+			'refs' => array(),
+			'commit' => '',
+			'missing' => array(),
+			'error' => '',
+		);
+		$knowledgeConfig = $manifest->knowledge();
+		if (!empty($knowledgeConfig)) {
+			try {
+				$client = KnowledgeClient::fromManifest($knowledgeConfig);
+				$view = $client->view(
+					isset($knowledgeConfig['view']) ? (string) $knowledgeConfig['view'] : 'tests',
+					isset($knowledgeConfig['filters']) && is_array($knowledgeConfig['filters']) ? $knowledgeConfig['filters'] : array()
+				);
+				$resolved = $client->resolveRefs(
+					isset($knowledgeConfig['refs']) && is_array($knowledgeConfig['refs']) ? $knowledgeConfig['refs'] : array(),
+					$view
+				);
+				$knowledge = array(
+					'view' => $view['view'],
+					'refs' => $resolved['refs'],
+					'commit' => $view['commit'],
+					'missing' => $resolved['missing'],
+					'error' => '',
+				);
+				if (!empty($knowledgeConfig['required']) && !empty($knowledge['missing'])) {
+					throw new \RuntimeException('Knowledge : références absentes : '.implode(', ', $knowledge['missing']));
+				}
+			} catch (\Throwable $e) {
+				$knowledge['error'] = $e->getMessage();
+				if (!empty($knowledgeConfig['required'])) {
+					throw $e;
+				}
+			}
+		}
+
 		$ctx = Bootstrap::boot($dolibarrRoot);
 		$db = $ctx['db'];
 
@@ -88,7 +126,10 @@ class Runner
 			'dolibarr_version' => isset($ctx['conf']->global->MAIN_VERSION_LAST_UPGRADE) ? $ctx['conf']->global->MAIN_VERSION_LAST_UPGRADE : '',
 			'code' => $env,
 			'kept' => (bool) $keep,
-			'knowledge_commit' => isset($options['knowledge_commit']) ? (string) $options['knowledge_commit'] : '',
+			'knowledge_commit' => isset($options['knowledge_commit']) && (string) $options['knowledge_commit'] !== ''
+				? (string) $options['knowledge_commit']
+				: (string) $knowledge['commit'],
+			'knowledge' => $knowledge,
 			'checks' => array(
 				'total' => $totalChecks,
 				'passed' => $totalPassed,

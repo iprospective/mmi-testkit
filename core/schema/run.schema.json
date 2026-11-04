@@ -284,7 +284,46 @@
     },
     "kept": {
       "type": "boolean"
+    },
+    "knowledge": {
+      "$ref": "#/$defs/knowledge"
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "knowledge": {
+      "type": "object",
+      "required": [
+        "view",
+        "refs",
+        "commit",
+        "missing",
+        "error"
+      ],
+      "properties": {
+        "view": {
+          "type": "string"
+        },
+        "refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commit": {
+          "type": "string"
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "error": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }
