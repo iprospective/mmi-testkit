@@ -8,6 +8,7 @@ require dirname(__DIR__).'/src/Autoload.php';
 use Mmi\TestKit\Contract\EnvironmentContract;
 use Mmi\TestKit\HistoryStore;
 use Mmi\TestKit\Knowledge\KnowledgeClient;
+use Mmi\TestKit\Http\Client;
 use Mmi\TestKit\Security\Redactor;
 
 $fails = 0;
@@ -68,6 +69,10 @@ try {
 	$rejected = true;
 }
 check('contrat non recette refusé', $rejected);
+
+$client = new Client('http://example.test');
+$client->lastBody = '<input type="hidden" name="token" value="abc123">';
+check('token CSRF extrait', $client->token() === 'abc123');
 
 $snapshot = $tmp.'/knowledge.json';
 file_put_contents($snapshot, json_encode(array(

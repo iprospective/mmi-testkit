@@ -141,3 +141,5 @@ suites:
     class: Mmi\TestKit\Workflows\ModuleContract
     module: mmiyounited
     descriptor: modMMIYounited
+  - id: http_security
+    class: Mmi\TestKit\Workflows\HttpSecurity
