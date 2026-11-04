@@ -217,6 +217,7 @@ class HttpBusiness
 			return;
 		}
 
+		$this->prepareInvoiceDocuments($fid);
 		$this->client->get('/compta/paiement.php?facid='.((int) $fid).'&action=create');
 		$token = $this->client->token();
 		$this->client->postForm('/compta/paiement.php?facid='.((int) $fid), array_merge($date, array(
@@ -250,6 +251,28 @@ class HttpBusiness
 
 		$paid = (float) $this->scalar('SELECT COALESCE(SUM(pf.amount), 0) FROM '.$this->prefix().'paiement_facture pf WHERE pf.fk_facture = '.((int) $fid));
 		$t->checkClose('la facture est soldée par HTTP', $paid, $total);
+	}
+
+	/**
+	 * Les PDF générés par le CLI peuvent appartenir à un autre utilisateur que
+	 * le serveur web. Rendre le dossier et le PDF modifiables par le groupe
+	 * partagé avant que le web ne régénère le document.
+	 */
+	private function prepareInvoiceDocuments($fid)
+	{
+		$ref = (string) $this->scalar('SELECT ref FROM '.$this->prefix().'facture WHERE rowid = '.((int) $fid));
+		if ($ref === '') {
+			return;
+		}
+		$dir = DOL_DATA_ROOT.'/facture/'.$ref;
+		if (!is_dir($dir)) {
+			@mkdir($dir, 0775, true);
+		}
+		@chmod($dir, 0775);
+		$pdf = $dir.'/'.$ref.'.pdf';
+		if (is_file($pdf)) {
+			@chmod($pdf, 0664);
+		}
 	}
 
 	private function errorSnippet()
