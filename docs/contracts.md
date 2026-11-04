@@ -36,6 +36,14 @@ Le runner accepte `--task=RM…`, `--run-id=…` et `--knowledge-commit=…`.
 - `artifacts` ne contient que des noms de fichiers, jamais un chemin absolu.
 - Un run échoué **ne ferme jamais** une tâche automatiquement : PM décide.
 
+## 2.1 Lecture Knowledge
+
+TestKit lit une vue Knowledge (`tests`) via `KnowledgeClient` : CLI `mmi-kb`,
+API `/views/<view>` ou snapshot JSON. Le bloc `knowledge` du manifeste porte
+`view`, `refs`, `filters`, `required` et `lock`. Le rapport expose `knowledge.commit`,
+`knowledge.refs` et `knowledge.missing` ; les refs manquantes ou `deprecated`
+ne sont jamais considérées comme utilisées.
+
 ## 3. Sécurité
 
 - Le rapport ne contient **ni secret, ni token, ni donnée client réelle**.

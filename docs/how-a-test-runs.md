@@ -78,7 +78,31 @@ Avec `--env-contract=FILE`, `EnvironmentContract::load()` vérifie :
 Le `docroot` du contrat peut remplacer `--dolibarr-root`. Un env non marqué
 `recette` est refusé avant tout chargement applicatif.
 
-### 3.3 Racine Dolibarr
+### 3.3 Knowledge
+
+Le manifeste peut déclarer un bloc `knowledge` :
+
+```yaml
+knowledge:
+  view: tests
+  refs:
+    - tool:dolibarr
+    - recipe:dolibarr/sales-chain
+  filters:
+    tool: dolibarr
+  required: true
+  lock: "a31a096"
+```
+
+`Runner` charge la vue avec `KnowledgeClient` (CLI `mmi-kb`, API
+`/views/<view>` ou snapshot JSON), attache son commit au rapport et vérifie les
+références. Les refs `tool:`/`component:`/`version:` servent de filtres ; les refs
+`recipe:`/`quirk:`/`doc:` absentes sont listées dans `knowledge.missing`.
+
+Si `required: true` et que la vue ou une référence manque, le run s’arrête avant
+le bootstrap Dolibarr. Sinon le rapport porte `knowledge.error` et le run continue.
+
+### 3.4 Racine Dolibarr
 
 Sans contrat, `--dolibarr-root` est obligatoire et doit contenir
 `master.inc.php`. Le répertoire est utilisé pour charger l’application et

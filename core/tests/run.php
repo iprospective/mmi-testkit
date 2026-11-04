@@ -7,6 +7,7 @@ require dirname(__DIR__).'/src/Autoload.php';
 
 use Mmi\TestKit\Contract\EnvironmentContract;
 use Mmi\TestKit\HistoryStore;
+use Mmi\TestKit\Knowledge\KnowledgeClient;
 use Mmi\TestKit\Security\Redactor;
 
 $fails = 0;
@@ -67,6 +68,19 @@ try {
 	$rejected = true;
 }
 check('contrat non recette refusé', $rejected);
+
+$snapshot = $tmp.'/knowledge.json';
+file_put_contents($snapshot, json_encode(array(
+	'view' => 'tests',
+	'knowledge_commit' => 'abc1234',
+	'items' => array(array('id' => 'recipe:dolibarr/sales-chain')),
+)));
+$kc = new KnowledgeClient(array('snapshot' => $snapshot));
+$kv = $kc->view('tests');
+$kr = $kc->resolveRefs(array('tool:dolibarr', 'recipe:dolibarr/sales-chain', 'recipe:dolibarr/missing'), $kv);
+check('knowledge commit lu', $kv['commit'] === 'abc1234');
+check('knowledge refs resolues', $kr['missing'] === array('recipe:dolibarr/missing'));
+unlink($snapshot);
 
 $store = new HistoryStore($tmp.'/reports');
 $run = array(

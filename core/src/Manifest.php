@@ -64,6 +64,18 @@ class Manifest
 		return isset($this->data['task']) ? (string) $this->data['task'] : 'RM0';
 	}
 
+	/**
+	 * Bloc `knowledge` du manifeste (lecture BK), ou tableau vide.
+	 *
+	 * @return array
+	 */
+	public function knowledge()
+	{
+		return isset($this->data['knowledge']) && is_array($this->data['knowledge'])
+			? $this->data['knowledge']
+			: array();
+	}
+
 	public function envName()
 	{
 		if (isset($this->data['env']['name'])) {
