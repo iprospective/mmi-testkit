@@ -5,6 +5,17 @@ Toutes les évolutions notables de MMI TestKit.
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ;
 versionnage [SemVer](https://semver.org/lang/fr/).
 
+## [Unreleased]
+
+### Ajouté
+
+- `http_business` : parcours HTTP commande, facture et paiement avec formulaires et CSRF.
+- Préparation des PDF de recette pour que le serveur web puisse les régénérer.
+
+### Modifié
+
+- `umask(002)` dans le runner pour les fichiers partagés.
+
 ## [0.1.0] - 2026-11-02
 
 ### Ajouté
