@@ -112,6 +112,10 @@ class HttpBusiness
 			'mode_reglement_id' => '0',
 		)));
 		$count = (int) $this->scalar("SELECT COUNT(*) FROM ".$this->prefix()."commande WHERE ref_client = '".$this->escape($ref)."'");
+		if ((int) getDolGlobalString('MAIN_SECURITY_CSRF_WITH_TOKEN') < 2) {
+			$t->warn('CSRF métier non appliqué', 'MAIN_SECURITY_CSRF_WITH_TOKEN < 2 : token de formulaire non vérifié globalement');
+			return;
+		}
 		$t->check('commande : token CSRF invalide refusé', $count, 0);
 	}
 
@@ -223,7 +227,12 @@ class HttpBusiness
 			'paiementcode' => $mode,
 			'accountid' => (string) $account,
 		)));
-		$t->ok('le paiement est créé par HTTP', $this->scalar('SELECT COUNT(*) FROM '.$this->prefix().'paiement_facture WHERE fk_facture = '.((int) $fid)) > 0);
+		$created = $this->scalar('SELECT COUNT(*) FROM '.$this->prefix().'paiement_facture WHERE fk_facture = '.((int) $fid)) > 0;
+		if (!$created) {
+			$t->fail('paiement HTTP', 'url='.$this->client->lastUrl.' '.$this->errorSnippet());
+			return;
+		}
+		$t->ok('le paiement est créé par HTTP', true);
 
 		$pid = (int) $this->scalar('SELECT fk_paiement FROM '.$this->prefix().'paiement_facture WHERE fk_facture = '.((int) $fid).' ORDER BY rowid DESC LIMIT 1');
 		if ($pid > 0) {
@@ -239,6 +248,17 @@ class HttpBusiness
 
 		$paid = (float) $this->scalar('SELECT COALESCE(SUM(pf.amount), 0) FROM '.$this->prefix().'paiement_facture pf WHERE pf.fk_facture = '.((int) $fid));
 		$t->checkClose('la facture est soldée par HTTP', $paid, $total);
+	}
+
+	private function errorSnippet()
+	{
+		if (preg_match('/<div[^>]*class="[^"]*error[^"]*"[^>]*>(.*?)<\/div>/is', $this->client->lastBody, $m)) {
+			$text = trim(preg_replace('/\s+/', ' ', strip_tags($m[1])));
+			if ($text !== '') {
+				return $text;
+			}
+		}
+		return 'aucun message exploitable';
 	}
 
 	private function objectId($patterns)
