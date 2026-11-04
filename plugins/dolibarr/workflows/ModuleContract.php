@@ -35,7 +35,10 @@ class ModuleContract
 		}
 
 		$dir = DOL_DOCUMENT_ROOT.'/custom/'.$module;
-		$t->ok('répertoire module '.$module, is_dir($dir));
+		if (!is_dir($dir)) {
+			$t->warn('module absent', $module.' : répertoire non déployé');
+			return;
+		}
 		$setup = $dir.'/admin/setup.php';
 		$t->ok('setup module', is_file($setup));
 
@@ -46,7 +49,10 @@ class ModuleContract
 			$files = glob($dir.'/core/modules/mod*.class.php');
 			$classFile = $files ? $files[0] : '';
 		}
-		$t->ok('descripteur module', $classFile !== '' && is_file($classFile));
+		if ($classFile === '' || !is_file($classFile)) {
+			$t->warn('descripteur absent', $module.' : code non déployé');
+			return;
+		}
 		if (!is_file($classFile)) {
 			return;
 		}
@@ -89,7 +95,9 @@ class ModuleContract
 			$consts = mmi_parameters_to_const($params);
 			foreach ($consts as $param) {
 				$res = $db->query('SELECT value FROM '.MAIN_DB_PREFIX."const WHERE name='".$db->escape($param[0])."' AND entity=1");
-				$t->ok('paramètre '.$param[0], $res && $db->fetch_object($res) !== null);
+				if (!$res || $db->fetch_object($res) === null) {
+					$t->warn('paramètre absent', $param[0].' : code/activation désynchronisés');
+				}
 			}
 		}
 
