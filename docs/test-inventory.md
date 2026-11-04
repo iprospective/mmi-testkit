@@ -16,6 +16,12 @@ La décision d’architecture reste : **tests au plus près du code**.
 Il n’y a donc **pas** de copie des suites PHPUnit des modules dans TestKit. La
 migration consiste à brancher les suites transverses et à documenter la frontière.
 
+## 1.1 Catalogue Knowledge
+
+Le catalogue générique `recipe:dolibarr/test-catalog` couvre le cœur et les modules MMI
+(workflows, étapes, contrôles). Il sert à choisir les suites d’une migration ; voir
+`mmi-kb view tests --tool dolibarr`.
+
 ## 2. Suites transverses migrées
 
 | Suite | Workflow | Niveau | Manifeste |
