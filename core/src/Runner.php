@@ -56,6 +56,7 @@ class Runner
 		}
 
 		$ctx = Bootstrap::boot($dolibarrRoot);
+		$ctx['manifest'] = $manifest->data;
 		$db = $ctx['db'];
 
 		$db->begin();

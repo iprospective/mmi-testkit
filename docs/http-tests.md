@@ -1,0 +1,57 @@
+# Tests HTTP et CSRF
+
+Les tests CLI ne peuvent pas vérifier une session web, un cookie, une page de
+connexion ou un jeton CSRF. TestKit fournit un client cURL et le workflow
+`http_security`.
+
+## Configuration
+
+```bash
+export MMI_TEST_HTTP_USER='<compte-de-recette>'
+export MMI_TEST_HTTP_PASSWORD='<mot-de-passe>'
+```
+
+Le mot de passe ne doit jamais être mis dans un manifeste ou un rapport.
+
+## Workflow
+
+Le manifeste v20 contient :
+
+```yaml
+- id: http_security
+  class: Mmi\TestKit\Workflows\HttpSecurity
+```
+
+Il exécute :
+
+1. `GET /index.php` et vérifie la page de connexion ;
+2. extraction du champ `token` ;
+3. `POST` de connexion avec un token invalide : la session ne doit pas s’ouvrir ;
+4. nouvelle session, token valide, `POST` de connexion ;
+5. vérification que la page authentifiée est accessible.
+
+Sans `MMI_TEST_HTTP_USER` / `MMI_TEST_HTTP_PASSWORD`, le workflow ajoute un warning
+explicite et ne prétend pas avoir testé le CSRF.
+
+## Client cURL
+
+`core/src/Http/Client.php` fournit :
+
+- `get($path)` ;
+- `postForm($path, $fields)` ;
+- conservation des cookies ;
+- suivi des redirections ;
+- `token()` pour extraire un jeton de formulaire ;
+- `isLoginPage()` et `isAuthenticated()`.
+
+Il est indépendant de Dolibarr : il peut tester une autre application à condition
+que le workflow adapte les champs du formulaire.
+
+## Limites
+
+- Le workflow couvre la connexion et le CSRF de connexion, pas tous les
+  formulaires métier.
+- Un CSRF de formulaire métier doit être testé par une suite dédiée avec un
+  compte de recette et une action sans effet de bord.
+- Les tests HTTP ne remplacent pas les tests de données : ils vérifient la
+  session et la surface web.

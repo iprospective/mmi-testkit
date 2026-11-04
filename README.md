@@ -132,6 +132,11 @@ Inventaire des suites transverses et des tests de modules conservés :
 - [CI/CD et versioning](docs/ci-cd.md)
 - [Matrice de compatibilité](docs/compatibility.md)
 
+## Tests HTTP
+
+Les tests de connexion, de session et de CSRF sont décrits dans
+[`docs/http-tests.md`](docs/http-tests.md).
+
 ## Exploitation
 
 - [Déploiement](docs/deployment.md)
