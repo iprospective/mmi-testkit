@@ -34,7 +34,7 @@ class KnowledgeClient
 	public static function fromManifest(array $manifestKnowledge = array())
 	{
 		$config = $manifestKnowledge;
-		foreach (array('url', 'cli', 'root', 'snapshot') as $key) {
+		foreach (array('url', 'cli', 'root', 'snapshot', 'user', 'password') as $key) {
 			$env = 'MMI_KB_'.strtoupper($key);
 			if (empty($config[$key]) && getenv($env)) {
 				$config[$key] = getenv($env);
@@ -141,7 +141,15 @@ class KnowledgeClient
 			return $v !== '' && $v !== null;
 		}));
 		$url = $base.'/views/'.rawurlencode($view).($query !== '' ? '?'.$query : '');
-		$ctx = stream_context_create(array('http' => array('timeout' => 15, 'ignore_errors' => true)));
+		$headers = array('Accept: application/json');
+		if (!empty($this->config['user']) || !empty($this->config['password'])) {
+			$headers[] = 'Authorization: Basic '.base64_encode((string) $this->config['user'].':'.(string) $this->config['password']);
+		}
+		$ctx = stream_context_create(array('http' => array(
+			'timeout' => 15,
+			'ignore_errors' => true,
+			'header' => implode("\r\n", $headers),
+		)));
 		$raw = @file_get_contents($url, false, $ctx);
 		if ($raw === false) {
 			throw new \RuntimeException('Knowledge inaccessible : '.$url);
