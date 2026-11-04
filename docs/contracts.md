@@ -40,7 +40,9 @@ Le runner accepte `--task=RM…`, `--run-id=…` et `--knowledge-commit=…`.
 
 TestKit lit une vue Knowledge (`tests`) via `KnowledgeClient` : CLI `mmi-kb`,
 API `/views/<view>` ou snapshot JSON. Le bloc `knowledge` du manifeste porte
-`view`, `refs`, `filters`, `required` et `lock`. Le rapport expose `knowledge.commit`,
+`view`, `refs`, `filters`, `required` et `lock`. Sources : `MMI_KB_CLI` (défaut
+`mmi-kb`), `MMI_KB_ROOT`, `MMI_KB_URL` (avec `MMI_KB_USER`/`MMI_KB_PASSWORD` pour
+l’API Basic auth) ou `MMI_KB_SNAPSHOT`. Le rapport expose `knowledge.commit`,
 `knowledge.refs` et `knowledge.missing` ; les refs manquantes ou `deprecated`
 ne sont jamais considérées comme utilisées.
 

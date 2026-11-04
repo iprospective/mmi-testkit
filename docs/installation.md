@@ -133,6 +133,25 @@ core/scripts/serve-web.sh 8099
 # http://127.0.0.1:8099
 ```
 
+## 5.1 Knowledge (optionnel)
+
+TestKit peut lire la vue `tests` de Knowledge :
+
+```bash
+export MMI_KB_CLI=/chemin/vers/mmi-dev-knowledge/bin/mmi-kb
+export MMI_KB_ROOT=/chemin/vers/mmi-dev-knowledge
+# ou API Basic auth :
+export MMI_KB_URL=https://kb.example.test
+export MMI_KB_USER=...
+export MMI_KB_PASSWORD=...
+# ou snapshot JSON :
+export MMI_KB_SNAPSHOT=/chemin/vers/view-tests.json
+```
+
+Sans source Knowledge, un manifeste qui ne déclare pas `knowledge` fonctionne
+normalement. Un `knowledge.required: true` échoue si la vue ou une référence
+manque.
+
 ## 6. Première vérification CLI
 
 Depuis le répertoire TestKit :
