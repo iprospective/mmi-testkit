@@ -1,0 +1,389 @@
+{
+  "schema": "mmi-kb.view/v1",
+  "view": "tests",
+  "generated_at": "2026-11-04T01:45:20.797963Z",
+  "knowledge_commit": "9bcbfd4d1f42",
+  "filters": {
+    "tool": "dolibarr"
+  },
+  "items": [
+    {
+      "id": "quirk:dolibarr/pdf-sponge-round-string",
+      "kind": "quirk",
+      "summary": {
+        "fr": "pdf_sponge passe une chaîne à round(), ce qui casse les PDF Dolibarr en PHP 8.1+.",
+        "en": "pdf_sponge passes a string to round(), breaking Dolibarr PDF output on PHP 8.1+."
+      },
+      "status": "verified",
+      "confidence": "high",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <21",
+        "php": ">=8.1"
+      },
+      "symptom": {
+        "fr": "Erreur fatale « round(): Argument #1 must be of type int|float, string given » lors de la génération PDF.",
+        "en": "Fatal \"round(): Argument #1 must be of type int|float, string given\" during PDF generation."
+      },
+      "cause": {
+        "fr": "La valeur numérique issue de la configuration ou du calcul est une chaîne non convertie.",
+        "en": "The numeric value from configuration or computation remains an unconverted string."
+      },
+      "remediation": {
+        "fr": "Caster la valeur en float avant round(), ou appliquer le correctif upstream.",
+        "en": "Cast the value to float before round(), or apply the upstream fix."
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "provenance": {
+        "source": "https://github.com/Dolibarr/dolibarr",
+        "fetched_at": "2026-11-01",
+        "verified_at": "2026-11-01",
+        "verified_by": "iprospective"
+      }
+    },
+    {
+      "id": "recipe:dolibarr/documents",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": "Documents et PDF — S2",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\Documents.php",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          "Générer les PDF/ODT d’un devis, d’une commande, d’une facture, d’une expédition et d’une réception.",
+          "Vérifier les mentions de TVA, les champs complémentaires et les substitutions ODT.",
+          "Vérifier le renommage et l’adresse de réception."
+        ],
+        "checks": [
+          "PDF/ODT généré",
+          "mentions de TVA correctes",
+          "aucune erreur TCPDF"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite documents"
+        ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/payments",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": "Paiements — S5",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\Payments.php",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          "Enregistrer un paiement manuel, virement, chèque ou CB.",
+          "Tester les paiements partiels et le solde.",
+          "Vérifier la ventilation et le rapprochement bancaire."
+        ],
+        "checks": [
+          "paiement créé",
+          "montant affecté correct",
+          "facture soldée",
+          "rapprochement cohérent"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite payments"
+        ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/products-stock",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": "Produits, prix, marges et stock — S3",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\ProductsStock.php",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          "Créer et modifier un produit, son prix et sa marge.",
+          "Vérifier le prix fournisseur, le franco et la validité.",
+          "Tester le stock simple, composé, les mouvements et les lots DDM/DLUO."
+        ],
+        "checks": [
+          "prix et marge cohérents",
+          "stock cohérent",
+          "mouvement tracé",
+          "lot correctement affecté"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite products-stock"
+        ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/sales-chain",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": {
+        "fr": "Parcours de vente Dolibarr : devis, commande, facture et paiement avec deux taux de TVA.",
+        "en": "Dolibarr sales path: proposal, order, invoice and payment with two VAT rates."
+      },
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\SalesChain",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          {
+            "id": "create_proposal",
+            "desc": "Créer un tiers et deux produits aux taux 5,5 et 20, puis un devis avec une ligne par taux."
+          },
+          {
+            "id": "validate_proposal",
+            "desc": "Valider le devis et vérifier les totaux HT/TVA/TTC et la ventilation par taux."
+          },
+          {
+            "id": "create_order",
+            "desc": "Créer la commande depuis le devis et vérifier la reprise des lignes et des taux."
+          },
+          {
+            "id": "create_invoice",
+            "desc": "Créer la facture depuis la commande, avec fallback documenté si l’API échoue."
+          },
+          {
+            "id": "pay_invoice",
+            "desc": "Valider la facture, enregistrer le paiement du solde et vérifier l’état payé."
+          }
+        ],
+        "checks": [
+          "totaux HT/TVA/TTC cohérents",
+          "deux taux distincts présents",
+          "ventilation TVA couvre le total",
+          "montant payé égal au TTC",
+          "aucun échec de génération PDF"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite sales_chain"
+        ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/security",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": "Sécurité et permissions — S7",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\Security.php",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          "Vérifier les accès aux pages et les droits par groupe.",
+          "Tester le filtrage IP, les secrets, le CSRF et les uploads.",
+          "Contrôler les API et webhooks sensibles."
+        ],
+        "checks": [
+          "accès autorisés/refusés correctement",
+          "droits appliqués",
+          "secrets non exposés",
+          "CSRF actif"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite security"
+        ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/shipping",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": "Expédition et réception — S4",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\Shipping.php",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          "Créer une expédition depuis une commande.",
+          "Sélectionner les lots et clôturer l’expédition.",
+          "Tester la réception fournisseur, le dispatch, le DF et le port."
+        ],
+        "checks": [
+          "expédition créée",
+          "lots/picking corrects",
+          "réception cohérente",
+          "port/DF corrects"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite shipping"
+        ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/sync",
+      "kind": "recipe",
+      "recipe_type": "test_protocol",
+      "summary": "Synchronisation PrestaShop — S6",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <22"
+      },
+      "provenance": {
+        "source": "internal",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://github.com/Dolibarr/dolibarr"
+      ],
+      "protocol": {
+        "workflow": "Mmi\\TestKit\\Workflows\\Sync.php",
+        "level": "integration",
+        "guards": [
+          "MMI_TEST_ENV=1",
+          "MAIN_DISABLE_ALL_MAILS=1",
+          "MMIPRESTASYNC_SYNC=0",
+          "MMIYOUNITED_API_MODE_SANDBOX=1",
+          "transaction annulée"
+        ],
+        "steps": [
+          "Vérifier le contrat de synchronisation et les paliers.",
+          "Tester l’idempotence et la reprise.",
+          "Contrôler l’absence d’écriture vers la production."
+        ],
+        "checks": [
+          "sync idempotente",
+          "reprise correcte",
+          "aucune écriture prod",
+          "lots/stock cohérents"
+        ],
+        "evidence": [
+          "rapport JSON TestKit",
+          "suite sync"
+        ]
+      }
+    }
+  ]
+}

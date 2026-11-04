@@ -4,6 +4,15 @@ env:
   url: https://dolibarr-test-20.test.iprospective.fr
   database: dolibarr_test_20
   php: "8.1"
+knowledge:
+  view: tests
+  refs:
+    - tool:dolibarr
+    - recipe:dolibarr/sales-chain
+  filters:
+    tool: dolibarr
+  snapshot: plugins/dolibarr/knowledge/20.0-mmi-tests.json
+  required: true
 suites:
   - id: sales_chain
     class: Mmi\TestKit\Workflows\SalesChain
