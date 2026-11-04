@@ -83,7 +83,7 @@ class Runner
 				$test->etape($id);
 				try {
 					/** @var object $workflow */
-					$workflow = new $class($ctx, $test);
+					$workflow = new $class($ctx, $test, $suite);
 					$workflow->run();
 				} catch (\Throwable $e) {
 					$test->fail($id, get_class($e).' : '.$e->getMessage().' @ '.$e->getFile().':'.$e->getLine());

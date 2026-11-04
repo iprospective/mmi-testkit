@@ -29,3 +29,115 @@ suites:
     class: Mmi\TestKit\Workflows\Sync
   - id: security
     class: Mmi\TestKit\Workflows\Security
+  - id: module_mbietransactions
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mbietransactions
+    descriptor: modMBIETransactions
+  - id: module_mmiatelier
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiatelier
+    descriptor: modMMIAtelier
+  - id: module_mmiatombox
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiatombox
+    descriptor: modMMIAtombox
+  - id: module_mmiavisverifies
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiavisverifies
+    descriptor: modMMIAvisVerifies
+  - id: module_mmibrevo
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmibrevo
+    descriptor: modMMIBrevo
+  - id: module_mmicommon
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmicommon
+    descriptor: modMMICommon
+  - id: module_mmicompta
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmicompta
+    descriptor: modMMICompta
+  - id: module_mmicrm
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmicrm
+    descriptor: modMMICRM
+  - id: module_mmidevtools
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmidevtools
+    descriptor: modMMIDevTools
+  - id: module_mmidocuments
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmidocuments
+    descriptor: modMMIDocuments
+  - id: module_mmientrepots
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmientrepots
+    descriptor: modMMIEntrepots
+  - id: module_mmifilters
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmifilters
+    descriptor: modMMIFilters
+  - id: module_mmifournisseurprice
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmifournisseurprice
+    descriptor: modMMIFournisseurPrice
+  - id: module_mmiged
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiged
+    descriptor: modMMIGED
+  - id: module_mmipayments
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmipayments
+    descriptor: modMMIPayments
+  - id: module_mmiprestasync
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiprestasync
+    descriptor: modMMIPrestaSync
+  - id: module_mmiproduct
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiproduct
+    descriptor: modMMIProduct
+  - id: module_mmiproductdluo
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiproductdluo
+    descriptor: modMMIProductDluo
+  - id: module_mmiproject
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiproject
+    descriptor: modMMIProject
+  - id: module_mmiredmine
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiredmine
+    descriptor: modMMIRedmine
+  - id: module_mmisav
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmisav
+    descriptor: modMMISAV
+  - id: module_mmisecurity
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmisecurity
+    descriptor: modMMISecurity
+  - id: module_mmishipping
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmishipping
+    descriptor: modMMIShipping
+  - id: module_mmistats
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmistats
+    descriptor: modMMIStats
+  - id: module_mmivateec
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmivateec
+    descriptor: modMMIVATEEC
+  - id: module_mmiwildx
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiwildx
+    descriptor: modMMIWildx
+  - id: module_mmiworkflow
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiworkflow
+    descriptor: modMMIWorkflow
+  - id: module_mmiyounited
+    class: Mmi\TestKit\Workflows\ModuleContract
+    module: mmiyounited
+    descriptor: modMMIYounited
