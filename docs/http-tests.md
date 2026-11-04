@@ -43,6 +43,18 @@ Il exécute :
 4. nouvelle session, token valide, `POST` de connexion ;
 5. vérification que la page authentifiée est accessible.
 
+Le manifeste v20 contient aussi `http_business` :
+
+```yaml
+- id: http_business
+  class: Mmi\TestKit\Workflows\HttpBusiness
+```
+
+Il crée une commande, une ligne, une facture depuis la commande et un paiement,
+en passant par les formulaires HTML et leurs jetons CSRF. Il vérifie aussi
+qu’une création avec un token invalide est refusée. Les objets sont marqués
+`ZZ TESTKIT HTTP` et restent dans la base de recette.
+
 Sans `MMI_TEST_HTTP_USER` / `MMI_TEST_HTTP_PASSWORD`, le workflow ajoute un warning
 explicite et ne prétend pas avoir testé le CSRF.
 
@@ -62,9 +74,8 @@ que le workflow adapte les champs du formulaire.
 
 ## Limites
 
-- Le workflow couvre la connexion et le CSRF de connexion, pas tous les
-  formulaires métier.
-- Un CSRF de formulaire métier doit être testé par une suite dédiée avec un
-  compte de recette et une action sans effet de bord.
+- `http_security` couvre la connexion et le CSRF de connexion.
+- `http_business` couvre commande, facture et paiement ; il écrit dans la base
+  de recette et ne fait pas de nettoyage automatique.
 - Les tests HTTP ne remplacent pas les tests de données : ils vérifient la
   session et la surface web.

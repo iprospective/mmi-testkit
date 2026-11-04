@@ -143,3 +143,5 @@ suites:
     descriptor: modMMIYounited
   - id: http_security
     class: Mmi\TestKit\Workflows\HttpSecurity
+  - id: http_business
+    class: Mmi\TestKit\Workflows\HttpBusiness
