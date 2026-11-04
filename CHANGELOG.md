@@ -11,6 +11,7 @@ versionnage [SemVer](https://semver.org/lang/fr/).
 
 - `http_business` : parcours HTTP commande, facture et paiement avec formulaires et CSRF.
 - Préparation des PDF de recette pour que le serveur web puisse les régénérer.
+- Correction du parcours de vente : plus de faux `fk_remise_except` et `createFromOrder` strict.
 
 ### Modifié
 
