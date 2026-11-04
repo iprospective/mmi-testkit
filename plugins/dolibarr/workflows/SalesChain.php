@@ -86,7 +86,7 @@ class SalesChain
 			return;
 		}
 		foreach ($produits as $p) {
-			$propal->addline('Ligne '.$p->ref, $p->price, 2, $p->tva_tx, 0, 0, $p->id, 0, 'HT', 0, 0, 0, -1, 0, 0, 0, 0, 0, '', 0, 0, null, 0, '', 0, 100);
+			$propal->addline('Ligne '.$p->ref, $p->price, 2, $p->tva_tx, 0, 0, $p->id, 0, 'HT', 0, 0, 0, -1, 0, 0, 0, 0, 0, '', 0, 0, null, 0, '', 0);
 		}
 		$propal->fetch($pid);
 		$t->check('le devis porte 2 lignes', count($propal->lines), 2);
@@ -126,14 +126,9 @@ class SalesChain
 			$okf = -99;
 			$t->fail('exception createFromOrder', get_class($e).' '.$e->getMessage());
 		}
-		if ($okf <= 0) {
-			$t->warn('createFromOrder', 'retour='.$okf.' (id partiel='.(int) $fac->id.') — bascule sur création manuelle');
-			$fac = $this->createInvoiceFallback($cmd);
-			$okf = ($fac ? 1 : -1);
-		}
 		$t->ok('la facture est créée depuis la commande', $okf > 0);
-		if ($okf <= 0 || !$fac) {
-			$t->fail('facture', 'création impossible');
+		if ($okf <= 0) {
+			$t->fail('facture', 'création impossible depuis la commande');
 			return;
 		}
 		$fac->fetch($fac->id);
@@ -192,66 +187,6 @@ class SalesChain
 		}
 		preg_match_all('/<option[^>]*value="([^"]*)"/', $form->load_tva('tva_tx', -1, $this->mysoc, $ach, 0, 0, '', false, 1), $m);
 		return array_values(array_unique(array_map(function ($v) { return (string) price2num($v); }, $m[1])));
-	}
-
-	private function createInvoiceFallback($cmd)
-	{
-		$db = $this->db;
-		$user = $this->user;
-
-		$fac = new \Facture($db);
-		$fac->socid = $cmd->socid;
-		$fac->date = dol_now();
-		$fac->type = 0;
-		$fac->fk_project = $cmd->fk_project;
-		$fac->ref_client = $cmd->ref_client;
-		$fac->cond_reglement_id = $cmd->cond_reglement_id;
-		$fac->mode_reglement_id = $cmd->mode_reglement_id;
-		$fac->note_private = $cmd->note_private;
-		$fac->note_public = $cmd->note_public;
-		$id = $fac->create($user, 1);
-		if ($id <= 0) {
-			$this->t->fail('facture fallback', $fac->error.' '.json_encode($fac->errors));
-			return null;
-		}
-		foreach ($cmd->lines as $line) {
-			$res = $fac->addline(
-				$line->label ? $line->label : $line->desc,
-				$line->subprice,
-				$line->qty,
-				$line->tva_tx,
-				$line->localtax1_tx,
-				$line->localtax2_tx,
-				$line->fk_product,
-				$line->remise_percent,
-				$line->date_start,
-				$line->date_end,
-				0,
-				$line->info_bits,
-				0,
-				'HT',
-				0,
-				$line->product_type,
-				-1,
-				$line->special_code,
-				'',
-				0,
-				0,
-				null,
-				0,
-				$line->label,
-				array(),
-				100,
-				0,
-				$line->fk_unit
-			);
-			if ($res < 0) {
-				$this->t->fail('facture fallback ligne', $fac->error.' '.json_encode($fac->errors));
-				return null;
-			}
-		}
-		$fac->fetch($id);
-		return $fac;
 	}
 
 	private function controleDocument($obj, $nom, $taux)
