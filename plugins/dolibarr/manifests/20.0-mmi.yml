@@ -9,6 +9,7 @@ knowledge:
   refs:
     - tool:dolibarr
     - recipe:dolibarr/sales-chain
+    - recipe:dolibarr/test-catalog
   filters:
     tool: dolibarr
   snapshot: plugins/dolibarr/knowledge/20.0-mmi-tests.json
