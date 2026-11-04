@@ -74,6 +74,10 @@ docs/
 
 Le split est effectué : le moteur ne contient plus de chemin Dolibarr.
 
+## Installation
+
+Voir [`docs/installation.md`](docs/installation.md) pour l’installation complète (code, env Dolibarr, documents, UI, CLI et runner).
+
 ## Démarrage — plugin Dolibarr
 
 ```bash
