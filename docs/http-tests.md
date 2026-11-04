@@ -13,6 +13,19 @@ export MMI_TEST_HTTP_PASSWORD='<mot-de-passe>'
 
 Le mot de passe ne doit jamais être mis dans un manifeste ou un rapport.
 
+## Compte de recette
+
+Après le déploiement d’un env Dolibarr :
+
+```bash
+MMI_TEST_HTTP_USER=testkit \
+MMI_TEST_HTTP_PASSWORD="$(cat /chemin/secret)" \
+php plugins/dolibarr/scripts/create-test-user.php /chemin/vers/htdocs
+```
+
+Le script crée le compte s’il n’existe pas, le passe admin/actif et met à jour
+le mot de passe. Réserver ce compte à la recette.
+
 ## Workflow
 
 Le manifeste v20 contient :
