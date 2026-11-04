@@ -1,8 +1,8 @@
 {
   "schema": "mmi-kb.view/v1",
   "view": "tests",
-  "generated_at": "2026-11-04T01:45:20.797963Z",
-  "knowledge_commit": "9bcbfd4d1f42",
+  "generated_at": "2026-11-04T01:51:23.411423Z",
+  "knowledge_commit": "5ffe831cedf6",
   "filters": {
     "tool": "dolibarr"
   },
@@ -383,6 +383,1169 @@
           "rapport JSON TestKit",
           "suite sync"
         ]
+      }
+    },
+    {
+      "id": "recipe:dolibarr/test-catalog",
+      "kind": "recipe",
+      "recipe_type": "test_catalog",
+      "summary": "Catalogue générique des workflows de test Dolibarr cœur et modules MMI, avec points de contrôle par fonctionnalité.",
+      "tool": "dolibarr",
+      "status": "draft",
+      "owner": "iprospective",
+      "applies_to": {
+        "tool": "dolibarr",
+        "versions": ">=19 <25"
+      },
+      "provenance": {
+        "source": "official + internal module documentation",
+        "fetched_at": "2026-11-04"
+      },
+      "refs": [
+        "https://wiki.dolibarr.org/index.php/Installation_-_Upgrade",
+        "https://wiki.dolibarr.org/index.php/Module_development",
+        "https://github.com/Dolibarr/dolibarr/tree/develop/test",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/test/README",
+        "https://github.com/Dolibarr/dolibarr/tree/develop/test/phpunit",
+        "https://github.com/Dolibarr/dolibarr/tree/develop/test/selenium",
+        "https://github.com/Dolibarr/dolibarr/releases"
+      ],
+      "sources": [
+        "https://wiki.dolibarr.org/index.php/Installation_-_Upgrade",
+        "https://wiki.dolibarr.org/index.php/Module_development",
+        "https://github.com/Dolibarr/dolibarr/tree/develop/test",
+        "https://github.com/Dolibarr/dolibarr/blob/develop/test/README",
+        "https://github.com/Dolibarr/dolibarr/tree/develop/test/phpunit",
+        "https://github.com/Dolibarr/dolibarr/tree/develop/test/selenium",
+        "https://github.com/Dolibarr/dolibarr/releases"
+      ],
+      "how_to_use": [
+        "Choisir les workflows du périmètre : cœur + modules actifs sur l’instance cible.",
+        "Exécuter d’abord le cœur sur une copie de recette, puis les workflows de chaque module.",
+        "Conserver les données de test dans une transaction annulée ou une base dédiée.",
+        "Ne jamais utiliser de production, de paiement réel ou de secret en clair.",
+        "Un workflow sans automatisation TestKit est un protocole manuel : cocher les contrôles et joindre le rapport."
+      ],
+      "core_workflows": [
+        {
+          "id": "core.install_fresh",
+          "title": "Installation neuve",
+          "steps": [
+            "Installer Dolibarr sur base vide, activer les modules du périmètre, créer un admin."
+          ],
+          "checks": [
+            "connexion OK",
+            "modules actifs",
+            "menus visibles",
+            "aucun warning PHP"
+          ]
+        },
+        {
+          "id": "core.upgrade",
+          "title": "Montée de version",
+          "steps": [
+            "Partir d’une copie de base de la version précédente et lancer la migration Dolibarr."
+          ],
+          "checks": [
+            "MAIN_VERSION/MAIN_DB_VERSION à jour",
+            "aucune table manquante",
+            "données conservées",
+            "modules réactivés"
+          ]
+        },
+        {
+          "id": "core.login_permissions",
+          "title": "Connexion et permissions",
+          "steps": [
+            "Tester admin, utilisateur limité, mot de passe oublié et déconnexion."
+          ],
+          "checks": [
+            "admin OK",
+            "utilisateur limité refusé sur les pages interdites",
+            "session détruite"
+          ]
+        },
+        {
+          "id": "core.thirdparties",
+          "title": "Tiers et contacts",
+          "steps": [
+            "Créer/modifier un tiers, un contact, une adresse et un suivi commercial."
+          ],
+          "checks": [
+            "fiche créée",
+            "contact lié",
+            "adresse utilisée dans les documents"
+          ]
+        },
+        {
+          "id": "core.products_prices",
+          "title": "Produits, services et prix",
+          "steps": [
+            "Créer un produit et un service, tester prix HT/TTC, TVA et marge."
+          ],
+          "checks": [
+            "prix cohérents",
+            "TVA correcte",
+            "produit vendable"
+          ]
+        },
+        {
+          "id": "core.stock",
+          "title": "Stock et entrepôts",
+          "steps": [
+            "Entrée, sortie, transfert, inventaire et valorisation."
+          ],
+          "checks": [
+            "stock cohérent",
+            "mouvement tracé",
+            "entrepôt correct"
+          ]
+        },
+        {
+          "id": "core.sales_chain",
+          "title": "Chaîne de vente",
+          "steps": [
+            "Devis → commande → facture → paiement avec deux taux de TVA."
+          ],
+          "checks": [
+            "totaux cohérents",
+            "ventilation TVA",
+            "facture soldée"
+          ]
+        },
+        {
+          "id": "core.purchasing",
+          "title": "Achats",
+          "steps": [
+            "Commande fournisseur → réception → facture fournisseur."
+          ],
+          "checks": [
+            "réception partielle/totale",
+            "facture fournisseur liée",
+            "stock mis à jour"
+          ]
+        },
+        {
+          "id": "core.payments",
+          "title": "Paiements",
+          "steps": [
+            "Paiement manuel, partiel, solde et rapprochement bancaire."
+          ],
+          "checks": [
+            "montant affecté",
+            "facture soldée",
+            "rapprochement cohérent"
+          ]
+        },
+        {
+          "id": "core.shipping",
+          "title": "Expédition et réception",
+          "steps": [
+            "Expédition depuis commande, picking, clôture, réception fournisseur."
+          ],
+          "checks": [
+            "expédition créée",
+            "lots corrects",
+            "réception cohérente"
+          ]
+        },
+        {
+          "id": "core.projects",
+          "title": "Projets et temps",
+          "steps": [
+            "Créer un projet, des tâches, du temps et facturer le temps."
+          ],
+          "checks": [
+            "temps saisi",
+            "rentabilité",
+            "facture liée"
+          ]
+        },
+        {
+          "id": "core.accounting_vat",
+          "title": "Comptabilité et TVA",
+          "steps": [
+            "Exporter la comptabilité, contrôler TVA et paiements."
+          ],
+          "checks": [
+            "export lisible",
+            "TVA ventilée",
+            "écritures cohérentes"
+          ]
+        },
+        {
+          "id": "core.documents_pdf",
+          "title": "Documents PDF/ODT",
+          "steps": [
+            "Générer devis, commande, facture, expédition et réception."
+          ],
+          "checks": [
+            "PDF généré",
+            "modèle chargé",
+            "aucune erreur TCPDF"
+          ]
+        },
+        {
+          "id": "core.import_export",
+          "title": "Import/export",
+          "steps": [
+            "Importer un CSV de tiers/produits et exporter une liste."
+          ],
+          "checks": [
+            "lignes valides",
+            "erreurs signalées",
+            "export relisible"
+          ]
+        },
+        {
+          "id": "core.api",
+          "title": "API REST",
+          "steps": [
+            "Authentifier un token, lire et écrire un objet de test."
+          ],
+          "checks": [
+            "200/201",
+            "droits respectés",
+            "objet relu"
+          ]
+        },
+        {
+          "id": "core.cron_triggers",
+          "title": "Cron et triggers",
+          "steps": [
+            "Exécuter une tâche planifiée et vérifier un trigger métier."
+          ],
+          "checks": [
+            "tâche exécutée",
+            "trigger lancé",
+            "journal présent"
+          ]
+        },
+        {
+          "id": "core.module_lifecycle",
+          "title": "Cycle de vie module",
+          "steps": [
+            "Activer, configurer, désactiver et réactiver un module."
+          ],
+          "checks": [
+            "setup accessible",
+            "tables/constantes créées",
+            "désactivation propre"
+          ]
+        },
+        {
+          "id": "core.data_integrity",
+          "title": "Intégrité et sauvegarde",
+          "steps": [
+            "Comparer les volumes clés, restaurer une sauvegarde sur une copie."
+          ],
+          "checks": [
+            "volumes cohérents",
+            "restauration OK",
+            "aucune perte"
+          ]
+        },
+        {
+          "id": "core.performance",
+          "title": "Performance et volumes",
+          "steps": [
+            "Ouvrir listes, recherche, PDF et tableau de bord sur un jeu volumineux."
+          ],
+          "checks": [
+            "temps acceptable",
+            "pas d’erreur",
+            "pas de timeout"
+          ]
+        }
+      ],
+      "modules": {
+        "mmicommon": {
+          "label": "Socle commun",
+          "module": "mmicommon",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmicommon.setup",
+              "title": "setup",
+              "steps": [
+                "Ouvrir Admin → Configuration du module ; modifier un paramètre, sauvegarder, recharger."
+              ],
+              "checks": [
+                "paramètre conservé",
+                "champ securekey masqué",
+                "aucun warning"
+              ]
+            },
+            {
+              "id": "mmicommon.home_helpers",
+              "title": "home_helpers",
+              "steps": [
+                "Ouvrir les pages d’accueil/helpers et vérifier l’affichage."
+              ],
+              "checks": [
+                "header/footer/liens",
+                "aucune erreur PHP"
+              ]
+            }
+          ]
+        },
+        "mmicrm": {
+          "label": "CRM",
+          "module": "mmicrm",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmicrm.relances",
+              "title": "relances",
+              "steps": [
+                "Créer une relance sur un tiers et vérifier le suivi."
+              ],
+              "checks": [
+                "relance créée",
+                "date/statut",
+                "aucun doublon"
+              ]
+            },
+            {
+              "id": "mmicrm.loyalty",
+              "title": "loyalty",
+              "steps": [
+                "Tester la remise fidélité sur une commande."
+              ],
+              "checks": [
+                "remise appliquée",
+                "total cohérent"
+              ]
+            },
+            {
+              "id": "mmicrm.comments_links",
+              "title": "comments_links",
+              "steps": [
+                "Ajouter un commentaire facture/commande et tester un lien court."
+              ],
+              "checks": [
+                "commentaire visible",
+                "lien résolu"
+              ]
+            }
+          ]
+        },
+        "mmidocuments": {
+          "label": "Documents",
+          "module": "mmidocuments",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmidocuments.pdf_options",
+              "title": "pdf_options",
+              "steps": [
+                "Activer les options PDF/ODT puis générer un document de vente."
+              ],
+              "checks": [
+                "options appliquées",
+                "PDF lisible",
+                "TVA/mentions correctes"
+              ]
+            },
+            {
+              "id": "mmidocuments.substitutions",
+              "title": "substitutions",
+              "steps": [
+                "Tester les substitutions ODT et le renommage PDF."
+              ],
+              "checks": [
+                "substitution résolue",
+                "nom de fichier attendu"
+              ]
+            }
+          ]
+        },
+        "mmiproduct": {
+          "label": "Produits",
+          "module": "mmiproduct",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiproduct.price_margin",
+              "title": "price_margin",
+              "steps": [
+                "Ouvrir l’onglet Calcul Prix et Marge, changer le mode de calcul et vérifier le prix."
+              ],
+              "checks": [
+                "prix recalculé",
+                "marge cohérente",
+                "TVA conservée"
+              ]
+            },
+            {
+              "id": "mmiproduct.supplier_default",
+              "title": "supplier_default",
+              "steps": [
+                "Créer/modifier un prix fournisseur et vérifier le fournisseur par défaut."
+              ],
+              "checks": [
+                "fournisseur attendu",
+                "prix conservé",
+                "pas d’écrasement"
+              ]
+            },
+            {
+              "id": "mmiproduct.replenish",
+              "title": "replenish",
+              "steps": [
+                "Ouvrir la réappro, tester les seuils et les filtres."
+              ],
+              "checks": [
+                "seuils appliqués",
+                "lignes filtrées",
+                "pas d’erreur SQL"
+              ]
+            }
+          ]
+        },
+        "mmiproductdluo": {
+          "label": "Lots / DLC-DLUO",
+          "module": "mmiproductdluo",
+          "depends": [
+            "mmicommon",
+            "mmiproduct"
+          ],
+          "tests": [
+            {
+              "id": "mmiproductdluo.lot_picking",
+              "title": "lot_picking",
+              "steps": [
+                "Créer une expédition avec sélection de lots et picking."
+              ],
+              "checks": [
+                "lot affecté",
+                "quantité correcte",
+                "stock cohérent"
+              ]
+            },
+            {
+              "id": "mmiproductdluo.antigaspi",
+              "title": "antigaspi",
+              "steps": [
+                "Activer/désactiver l’antigaspi sur un produit et vérifier l’affichage."
+              ],
+              "checks": [
+                "bouton présent",
+                "statut conservé"
+              ]
+            },
+            {
+              "id": "mmiproductdluo.composed_stock",
+              "title": "composed_stock",
+              "steps": [
+                "Vendre un produit composé et vérifier le stock des composants."
+              ],
+              "checks": [
+                "stock composants décrémenté",
+                "stock composé cohérent"
+              ]
+            }
+          ]
+        },
+        "mmipayments": {
+          "label": "Paiements",
+          "module": "mmipayments",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmipayments.payment_tab",
+              "title": "payment_tab",
+              "steps": [
+                "Ouvrir l’onglet Paiements d’une facture et ajouter un paiement."
+              ],
+              "checks": [
+                "ligne visible",
+                "paiement affecté",
+                "total cohérent"
+              ]
+            },
+            {
+              "id": "mmipayments.online_means",
+              "title": "online_means",
+              "steps": [
+                "Vérifier les moyens de paiement en ligne sur commande/devis/facture."
+              ],
+              "checks": [
+                "moyens affichés",
+                "redirection/retour",
+                "aucun doublon"
+              ]
+            }
+          ]
+        },
+        "mmiworkflow": {
+          "label": "Workflow 1 clic",
+          "module": "mmiworkflow",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiworkflow.one_click",
+              "title": "one_click",
+              "steps": [
+                "Utiliser « 1 Clic Facture & Expé » sur une commande validée."
+              ],
+              "checks": [
+                "expédition créée",
+                "facture créée",
+                "paiement repris",
+                "email selon config"
+              ]
+            },
+            {
+              "id": "mmiworkflow.draftify",
+              "title": "draftify",
+              "steps": [
+                "Réouvrir une commande expédiée/facture payée selon les droits."
+              ],
+              "checks": [
+                "brouillon rétabli",
+                "comptabilisation bloquante respectée"
+              ]
+            },
+            {
+              "id": "mmiworkflow.flags",
+              "title": "flags",
+              "steps": [
+                "Vérifier expe_ok/recpt_ok via expédition/réception."
+              ],
+              "checks": [
+                "flags mis à jour",
+                "statuts cohérents"
+              ]
+            }
+          ]
+        },
+        "mmishipping": {
+          "label": "Expédition avancée",
+          "module": "mmishipping",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmishipping.df_port",
+              "title": "df_port",
+              "steps": [
+                "Tester affectation DF, port et autoliquidation sur commande."
+              ],
+              "checks": [
+                "DF affecté",
+                "port/TVA corrects"
+              ]
+            },
+            {
+              "id": "mmishipping.carrier_cost",
+              "title": "carrier_cost",
+              "steps": [
+                "Importer un CSV transporteur et analyser les coûts."
+              ],
+              "checks": [
+                "import OK",
+                "analyse cohérente"
+              ]
+            },
+            {
+              "id": "mmishipping.pdf_hooks",
+              "title": "pdf_hooks",
+              "steps": [
+                "Générer un PDF d’expédition avec tri par référence/adresse."
+              ],
+              "checks": [
+                "tri appliqué",
+                "adresse correcte"
+              ]
+            }
+          ]
+        },
+        "mmifournisseurprice": {
+          "label": "Prix fournisseurs",
+          "module": "mmifournisseurprice",
+          "depends": [
+            "mmicommon",
+            "mmiproduct"
+          ],
+          "tests": [
+            {
+              "id": "mmifournisseurprice.tariffs",
+              "title": "tariffs",
+              "steps": [
+                "Créer un tarif fournisseur, un franco et une validité."
+              ],
+              "checks": [
+                "tarif affiché",
+                "historique créé"
+              ]
+            },
+            {
+              "id": "mmifournisseurprice.cost",
+              "title": "cost",
+              "steps": [
+                "Vérifier le prix de revient avec les coûts logistiques."
+              ],
+              "checks": [
+                "coût recalculé",
+                "comparaison correcte"
+              ]
+            }
+          ]
+        },
+        "mmiproject": {
+          "label": "Projets",
+          "module": "mmiproject",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiproject.time",
+              "title": "time",
+              "steps": [
+                "Saisir du temps sur un projet/tâche et vérifier le récapitulatif."
+              ],
+              "checks": [
+                "temps visible",
+                "total correct"
+              ]
+            },
+            {
+              "id": "mmiproject.planning_contracts",
+              "title": "planning_contracts",
+              "steps": [
+                "Tester planning, contrats et rentabilité."
+              ],
+              "checks": [
+                "planning cohérent",
+                "contrat lié",
+                "marge calculée"
+              ]
+            }
+          ]
+        },
+        "mmistats": {
+          "label": "Statistiques",
+          "module": "mmistats",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmistats.dashboards",
+              "title": "dashboards",
+              "steps": [
+                "Ouvrir les tableaux de bord commerciaux/produits."
+              ],
+              "checks": [
+                "données affichées",
+                "filtres OK"
+              ]
+            },
+            {
+              "id": "mmistats.margins",
+              "title": "margins",
+              "steps": [
+                "Vérifier les marges sur une période et un commercial."
+              ],
+              "checks": [
+                "totaux cohérents",
+                "pas d’erreur SQL"
+              ]
+            }
+          ]
+        },
+        "mmientrepots": {
+          "label": "Entrepôts",
+          "module": "mmientrepots",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmientrepots.transfer",
+              "title": "transfer",
+              "steps": [
+                "Créer un transfert entre entrepôts et vérifier les stocks."
+              ],
+              "checks": [
+                "stock source/destination",
+                "mouvement tracé"
+              ]
+            }
+          ]
+        },
+        "mmifilters": {
+          "label": "Filtres listes",
+          "module": "mmifilters",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmifilters.mass_assign",
+              "title": "mass_assign",
+              "steps": [
+                "Assigner un commercial en masse sur devis/commandes/factures."
+              ],
+              "checks": [
+                "commercial affecté",
+                "aucun écrasement inattendu"
+              ]
+            },
+            {
+              "id": "mmifilters.list_filters",
+              "title": "list_filters",
+              "steps": [
+                "Appliquer les filtres sur les listes et expéditions."
+              ],
+              "checks": [
+                "lignes filtrées",
+                "totaux cohérents"
+              ]
+            }
+          ]
+        },
+        "mmiged": {
+          "label": "GED",
+          "module": "mmiged",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiged.index",
+              "title": "index",
+              "steps": [
+                "Classer/indexer un document et le retrouver."
+              ],
+              "checks": [
+                "document indexé",
+                "recherche OK",
+                "droits respectés"
+              ]
+            }
+          ]
+        },
+        "mmisav": {
+          "label": "SAV",
+          "module": "mmisav",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmisav.ticket",
+              "title": "ticket",
+              "steps": [
+                "Créer un ticket SAV, une intervention et un retour."
+              ],
+              "checks": [
+                "ticket créé",
+                "statut/intervention",
+                "trigger exécuté"
+              ]
+            }
+          ]
+        },
+        "mmisecurity": {
+          "label": "Sécurité",
+          "module": "mmisecurity",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmisecurity.ip_filter",
+              "title": "ip_filter",
+              "steps": [
+                "Tester une IP autorisée/interdite et la page de login."
+              ],
+              "checks": [
+                "accès autorisé",
+                "accès refusé",
+                "session correcte"
+              ]
+            }
+          ]
+        },
+        "mmivateec": {
+          "label": "TVA / éco-contribution",
+          "module": "mmivateec",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmivateec.vat",
+              "title": "vat",
+              "steps": [
+                "Vérifier la TVA B2C intracommunautaire et le popup de contrôle."
+              ],
+              "checks": [
+                "TVA correcte",
+                "résultat de contrôle"
+              ]
+            },
+            {
+              "id": "mmivateec.eco_tax",
+              "title": "eco_tax",
+              "steps": [
+                "Tester une éco-participation sur un document."
+              ],
+              "checks": [
+                "montant ajouté",
+                "PDF correct"
+              ]
+            }
+          ]
+        },
+        "mmiyounited": {
+          "label": "Younited Pay",
+          "module": "mmiyounited",
+          "depends": [
+            "mmicommon",
+            "mmipayments"
+          ],
+          "tests": [
+            {
+              "id": "mmiyounited.offer_payment",
+              "title": "offer_payment",
+              "steps": [
+                "Créer une offre/paiement en sandbox et vérifier le retour."
+              ],
+              "checks": [
+                "offre créée",
+                "statut mis à jour",
+                "webhook journalisé"
+              ]
+            },
+            {
+              "id": "mmiyounited.maturity",
+              "title": "maturity",
+              "steps": [
+                "Tester les maturités gratuites et les seuils."
+              ],
+              "checks": [
+                "liste appliquée",
+                "seuils respectés"
+              ]
+            }
+          ]
+        },
+        "mmiprestasync": {
+          "label": "Synchronisation PrestaShop",
+          "module": "mmiprestasync",
+          "depends": [
+            "mmicommon",
+            "mmiproduct",
+            "mmifournisseurprice",
+            "mmipayments",
+            "mmiworkflow"
+          ],
+          "tests": [
+            {
+              "id": "mmiprestasync.ws_secret",
+              "title": "ws_secret",
+              "steps": [
+                "Vérifier l’authentification du WS et le secret partagé."
+              ],
+              "checks": [
+                "401 sans secret",
+                "OK avec secret"
+              ]
+            },
+            {
+              "id": "mmiprestasync.sync_objects",
+              "title": "sync_objects",
+              "steps": [
+                "Synchroniser produit/client/commande/facture/paiement."
+              ],
+              "checks": [
+                "objets liés",
+                "pas de doublon"
+              ]
+            },
+            {
+              "id": "mmiprestasync.queue_retry",
+              "title": "queue_retry",
+              "steps": [
+                "Provoquer une erreur, vérifier la file et la reprise."
+              ],
+              "checks": [
+                "entrée en file",
+                "reprise OK",
+                "journal"
+              ]
+            }
+          ]
+        },
+        "mmibrevo": {
+          "label": "Brevo",
+          "module": "mmibrevo",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmibrevo.sms_email",
+              "title": "sms_email",
+              "steps": [
+                "Envoyer un SMS/email de test depuis une fiche."
+              ],
+              "checks": [
+                "message créé",
+                "statut API",
+                "aucun secret loggué"
+              ]
+            },
+            {
+              "id": "mmibrevo.campaigns",
+              "title": "campaigns",
+              "steps": [
+                "Vérifier une campagne/statistique."
+              ],
+              "checks": [
+                "campagne visible",
+                "statistiques cohérentes"
+              ]
+            }
+          ]
+        },
+        "mmiavisverifies": {
+          "label": "Avis Vérifiés",
+          "module": "mmiavisverifies",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiavisverifies.ftp_export",
+              "title": "ftp_export",
+              "steps": [
+                "Configurer FTP test, lancer le cron et vérifier l’export."
+              ],
+              "checks": [
+                "fichier déposé",
+                "journal",
+                "pas de secret loggué"
+              ]
+            }
+          ]
+        },
+        "mmiwildx": {
+          "label": "WildX",
+          "module": "mmiwildx",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiwildx.connector",
+              "title": "connector",
+              "steps": [
+                "Configurer le connecteur et lancer une synchronisation de test."
+              ],
+              "checks": [
+                "connexion OK",
+                "objet synchronisé",
+                "erreur gérée"
+              ]
+            }
+          ]
+        },
+        "mmiredmine": {
+          "label": "Redmine",
+          "module": "mmiredmine",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiredmine.project_sync",
+              "title": "project_sync",
+              "steps": [
+                "Synchroniser projet/tickets/temps avec une instance de test."
+              ],
+              "checks": [
+                "projet lié",
+                "ticket/temps",
+                "pas de doublon"
+              ]
+            }
+          ]
+        },
+        "mmicompta": {
+          "label": "Comptabilité",
+          "module": "mmicompta",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmicompta.pca",
+              "title": "pca",
+              "steps": [
+                "Créer un produit constaté d’avance et vérifier le suivi."
+              ],
+              "checks": [
+                "PCA calculé",
+                "totaux cohérents"
+              ]
+            },
+            {
+              "id": "mmicompta.export",
+              "title": "export",
+              "steps": [
+                "Générer un export comptable et vérifier les comptes."
+              ],
+              "checks": [
+                "export lisible",
+                "libellés corrects"
+              ]
+            },
+            {
+              "id": "mmicompta.fixpaid",
+              "title": "fixpaid",
+              "steps": [
+                "Corriger une facture payée et vérifier statut/encaissement."
+              ],
+              "checks": [
+                "statut corrigé",
+                "journal"
+              ]
+            }
+          ]
+        },
+        "mmiatelier": {
+          "label": "Atelier",
+          "module": "mmiatelier",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiatelier.orders",
+              "title": "orders",
+              "steps": [
+                "Créer un ordre de fabrication et suivre le planning."
+              ],
+              "checks": [
+                "OF créé",
+                "poste/planning",
+                "statut"
+              ]
+            }
+          ]
+        },
+        "mmiatombox": {
+          "label": "Atombox",
+          "module": "mmiatombox",
+          "depends": [
+            "mmicommon"
+          ],
+          "tests": [
+            {
+              "id": "mmiatombox.tags",
+              "title": "tags",
+              "steps": [
+                "Configurer les axes et envoyer un objet tagué."
+              ],
+              "checks": [
+                "tags AtomBox",
+                "objet lié"
+              ]
+            },
+            {
+              "id": "mmiatombox.exchange_tab",
+              "title": "exchange_tab",
+              "steps": [
+                "Ouvrir l’onglet Échanges d’un tiers."
+              ],
+              "checks": [
+                "messages/adresses",
+                "pas d’erreur"
+              ]
+            },
+            {
+              "id": "mmiatombox.sync",
+              "title": "sync",
+              "steps": [
+                "Tester test/hosts/sync depuis le setup."
+              ],
+              "checks": [
+                "connexion",
+                "actions idempotentes"
+              ]
+            }
+          ]
+        },
+        "mmidevtools": {
+          "label": "DevTools",
+          "module": "mmidevtools",
+          "depends": [],
+          "tests": [
+            {
+              "id": "mmidevtools.docs",
+              "title": "docs",
+              "steps": [
+                "Générer/documenter un module et lancer l’audit."
+              ],
+              "checks": [
+                "fichiers générés",
+                "audit sans erreur"
+              ]
+            }
+          ]
+        },
+        "mbietransactions": {
+          "label": "MBI ETransactions",
+          "module": "mbietransactions",
+          "depends": [
+            "mmicommon",
+            "mmipayments"
+          ],
+          "tests": [
+            {
+              "id": "mbietransactions.payment",
+              "title": "payment",
+              "steps": [
+                "Lancer un paiement CB sandbox et vérifier retours."
+              ],
+              "checks": [
+                "transaction créée",
+                "retour accepté/refusé",
+                "rapprochement"
+              ]
+            },
+            {
+              "id": "mbietransactions.returns",
+              "title": "returns",
+              "steps": [
+                "Tester accepted/canceled/refused et le journal."
+              ],
+              "checks": [
+                "statuts corrects",
+                "pas de doublon",
+                "email selon config"
+              ]
+            }
+          ]
+        }
       }
     }
   ]
