@@ -127,7 +127,12 @@ class Client
 	 */
 	public function isLoginPage()
 	{
-		return strpos($this->lastBody, 'actionlogin') !== false
+		// Certaines pages authentifiées contiennent aussi un lien de print avec
+		// actionlogin : ne pas confondre avec le formulaire de connexion.
+		if (strpos($this->lastBody, 'logout.php') !== false) {
+			return false;
+		}
+		return strpos($this->lastBody, '<form id="login"') !== false
 			|| strpos($this->lastBody, 'name="password"') !== false;
 	}
 
