@@ -65,9 +65,10 @@ class HttpBusiness
 		$t->etape('1. Commande par HTTP');
 		$oid = $this->createOrder($socid, $date);
 		if ($oid <= 0) {
+			$t->fail('commande HTTP', 'url='.$this->client->lastUrl.' '.$this->errorSnippet());
 			return;
 		}
-		$t->ok('la commande est créée par HTTP', $oid > 0);
+		$t->ok('la commande est créée par HTTP', true);
 
 		$this->addOrderLine($oid);
 		$t->ok('la ligne est ajoutée par HTTP', $this->scalar('SELECT COUNT(*) FROM '.$this->prefix().'commandedet WHERE fk_commande = '.((int) $oid)) > 0);
@@ -76,6 +77,7 @@ class HttpBusiness
 		$t->etape('2. Facture par HTTP');
 		$fid = $this->createInvoice($socid, $oid, $date);
 		if ($fid <= 0) {
+			$t->fail('facture HTTP', 'url='.$this->client->lastUrl.' '.$this->errorSnippet());
 			return;
 		}
 		$t->ok('la facture est créée depuis la commande', $this->scalar('SELECT COUNT(*) FROM '.$this->prefix().'facturedet WHERE fk_facture = '.((int) $fid)) > 0);

@@ -55,6 +55,11 @@ en passant par les formulaires HTML et leurs jetons CSRF. Il vérifie aussi
 qu’une création avec un token invalide est refusée. Les objets sont marqués
 `ZZ TESTKIT HTTP` et restent dans la base de recette.
 
+`http_business` est placé **en premier** dans le manifeste : ses écritures HTTP
+sont commitées par le serveur web, alors que les suites CLI travaillent dans une
+transaction unique. Le lancer après une suite qui a déjà écrit ferait attendre
+la requête HTTP sur les verrous jusqu’au timeout.
+
 Sans `MMI_TEST_HTTP_USER` / `MMI_TEST_HTTP_PASSWORD`, le workflow ajoute un warning
 explicite et ne prétend pas avoir testé le CSRF.
 

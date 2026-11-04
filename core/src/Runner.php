@@ -59,6 +59,10 @@ class Runner
 		$ctx['manifest'] = $manifest->data;
 		$db = $ctx['db'];
 
+		// Les fichiers générés (PDF, exports) sont partagés avec le serveur web.
+		// Sans umask 002, un PDF créé en 644 empêche ensuite le web de le réécrire.
+		umask(002);
+
 		$db->begin();
 
 		$suiteResults = array();
