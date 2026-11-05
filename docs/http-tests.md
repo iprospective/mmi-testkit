@@ -99,9 +99,10 @@ steps:
   - {gesture: expect_text, text: 'Merci'}
 ```
 
-Gestes disponibles : `get`, `post`, `csrf_retrieve`, `expect_status`,
+Gestes disponibles : `get`, `post`, `login`, `csrf_retrieve`, `expect_status`,
 `expect_text`, `expect_redirect`. Les variables `{{nom}}` sont remplacées via
 `--var nom=valeur` ; `--insecure` autorise un certificat de recette invalide.
+Le geste `login` prend `username`/`password` via `--var`, sans les stocker dans le YAML.
 
 Exemple :
 
