@@ -11,7 +11,7 @@
         "type": "object",
         "required": ["gesture"],
         "properties": {
-          "gesture": {"enum": ["get", "post", "csrf_retrieve", "expect_status", "expect_text", "expect_redirect"]},
+          "gesture": {"enum": ["get", "post", "login", "csrf_retrieve", "expect_status", "expect_text", "expect_redirect"]},
           "path": {"type": "string"},
           "data": {"type": "object"},
           "csrf": {"type": "string"},

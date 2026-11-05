@@ -75,6 +75,22 @@ class GestureRunner
 				$this->vars[$as] = $token ?: '';
 				$this->check('csrf '.$field, is_string($token) && strlen($token) >= 8, $token, 'token');
 				break;
+			case 'login':
+				$path = $this->value(isset($step['path']) ? $step['path'] : '/');
+				$this->client->get($path);
+				$data = $this->value(isset($step['data']) && is_array($step['data']) ? $step['data'] : array());
+				$userField = isset($step['username_field']) ? (string) $step['username_field'] : 'username';
+				$passField = isset($step['password_field']) ? (string) $step['password_field'] : 'password';
+				$data[$userField] = isset($this->vars['username']) ? $this->vars['username'] : '';
+				$data[$passField] = isset($this->vars['password']) ? $this->vars['password'] : '';
+				if (!empty($step['csrf_field'])) {
+					$token = $this->client->token((string) $step['csrf_field']);
+					$data[(string) $step['csrf_field']] = $token ?: '';
+				}
+				$this->client->postForm($path, $data);
+				$this->status($step, 'LOGIN '.$path);
+				$this->check('session authentifiée', $this->client->isAuthenticated(), true, true);
+				break;
 			case 'expect_text':
 				$text = $this->value(isset($step['text']) ? $step['text'] : '');
 				$this->check('texte '.$text, strpos($this->client->lastBody, $text) !== false, 'present', 'present');
