@@ -1,0 +1,40 @@
+#!/usr/bin/env php
+<?php
+require dirname(__DIR__).'/src/Autoload.php';
+use Mmi\TestKit\Http\Client;
+use Mmi\TestKit\Http\GestureRunner;
+
+$opts = getopt('', array('workflow:', 'base-url:', 'insecure', 'var:'));
+if (!isset($opts['workflow']) || !isset($opts['base-url'])) {
+	fwrite(STDERR, "usage: mmi-gesture --workflow=FILE --base-url=URL [--insecure] [--var k=v]...\n");
+	exit(2);
+}
+if (function_exists('yaml_parse_file')) {
+	$data = yaml_parse_file($opts['workflow']);
+} elseif (class_exists('Symfony\\Component\\Yaml\\Yaml')) {
+	$data = \Symfony\Component\Yaml\Yaml::parseFile($opts['workflow']);
+} else {
+	fwrite(STDERR, "YAML parser requis (extension yaml ou symfony/yaml)\n");
+	exit(2);
+}
+if (!is_array($data) || empty($data['steps']) || !is_array($data['steps'])) {
+	fwrite(STDERR, "workflow sans steps\n");
+	exit(2);
+}
+$vars = array();
+$raw = isset($opts['var']) ? $opts['var'] : array();
+foreach ((array) $raw as $v) {
+	$parts = explode('=', (string) $v, 2);
+	if (count($parts) === 2) $vars[$parts[0]] = $parts[1];
+}
+$client = new Client($opts['base-url'], isset($opts['insecure']));
+$runner = new GestureRunner($client, $vars);
+$checks = $runner->run($data['steps']);
+$failed = 0;
+foreach ($checks as $check) {
+	echo ($check['ok'] ? 'OK  ' : 'KO  ').$check['label'];
+	if (!$check['ok']) { echo ' got='.var_export($check['got'], true).' want='.var_export($check['want'], true); $failed++; }
+	echo "\n";
+}
+echo $failed ? "$failed échec(s)\n" : "OK — workflow\n";
+exit($failed ? 1 : 0);

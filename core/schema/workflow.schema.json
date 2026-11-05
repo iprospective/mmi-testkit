@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow TestKit à gestes",
+  "type": "object",
+  "required": ["steps"],
+  "properties": {
+    "id": {"type": "string"},
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gesture"],
+        "properties": {
+          "gesture": {"enum": ["get", "post", "csrf_retrieve", "expect_status", "expect_text", "expect_redirect"]},
+          "path": {"type": "string"},
+          "data": {"type": "object"},
+          "csrf": {"type": "string"},
+          "csrf_field": {"type": "string"},
+          "field": {"type": "string"},
+          "as": {"type": "string"},
+          "text": {"type": "string"},
+          "url": {"type": "string"},
+          "expect_status": {"type": "integer"}
+        }
+      }
+    }
+  }
+}

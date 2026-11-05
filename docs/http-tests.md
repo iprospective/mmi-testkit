@@ -84,3 +84,30 @@ que le workflow adapte les champs du formulaire.
   de recette et ne fait pas de nettoyage automatique.
 - Les tests HTTP ne remplacent pas les tests de données : ils vérifient la
   session et la surface web.
+
+## Workflows à gestes
+
+Un workflow peut être décrit sans texte libre, avec des gestes exécutés par
+`core/bin/mmi-gesture` :
+
+```yaml
+steps:
+  - {gesture: get, path: '/', expect_status: 200}
+  - {gesture: csrf_retrieve, field: csrf, as: csrf}
+  - {gesture: post, path: '/contact', csrf: csrf, csrf_field: csrf,
+     data: {nom: 'ZZ Test'}, expect_status: 200}
+  - {gesture: expect_text, text: 'Merci'}
+```
+
+Gestes disponibles : `get`, `post`, `csrf_retrieve`, `expect_status`,
+`expect_text`, `expect_redirect`. Les variables `{{nom}}` sont remplacées via
+`--var nom=valeur` ; `--insecure` autorise un certificat de recette invalide.
+
+Exemple :
+
+```bash
+php core/bin/mmi-gesture --workflow=workflow.yml \
+  --base-url=https://recette.example.test --insecure
+```
+
+Le LLM ne sert qu’à écrire le YAML ; l’exécution est déterministe.
