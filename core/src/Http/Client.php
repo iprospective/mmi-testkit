@@ -13,6 +13,8 @@ class Client
 	private $baseUrl;
 	/** @var string */
 	private $cookieFile;
+	/** @var bool */
+	private $insecure;
 	/** @var int */
 	public $lastStatus = 0;
 	/** @var string */
@@ -22,9 +24,10 @@ class Client
 	/** @var array */
 	public $lastHeaders = array();
 
-	public function __construct($baseUrl)
+	public function __construct($baseUrl, $insecure = false)
 	{
 		$this->baseUrl = rtrim((string) $baseUrl, '/');
+		$this->insecure = (bool) $insecure;
 		$this->cookieFile = tempnam(sys_get_temp_dir(), 'mmi-testkit-http-');
 	}
 
@@ -79,6 +82,8 @@ class Client
 			CURLOPT_HTTPHEADER => array_merge(array('Accept: text/html,application/json'), $headers),
 			CURLOPT_HEADER => true,
 			CURLOPT_USERAGENT => 'MMI-TestKit/1.0',
+			CURLOPT_SSL_VERIFYPEER => $this->insecure ? false : true,
+			CURLOPT_SSL_VERIFYHOST => $this->insecure ? 0 : 2,
 		));
 		if ($body !== null) {
 			curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
