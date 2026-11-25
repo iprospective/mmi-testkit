@@ -43,6 +43,15 @@ suites:
     class: Mmi\TestKit\Workflows\ModuleContract
     module: mmiatombox
     descriptor: modMMIAtombox
+  - id: mmiatombox_tests
+    class: Mmi\TestKit\Workflows\ModuleScripts
+    dolibarr: ">=19 <25"
+    module: mmiatombox
+    # RM3523 : les tests que le module porte lui-même, rejoués sur la version DÉPLOYÉE
+    scripts:
+      - { path: scripts/test_corps.php, expect: "OK — AtomBoxCorps" }
+      - { path: scripts/test_documents.php, expect: "OK — AtomBoxDocuments" }
+      - { path: scripts/test_pont.js, runner: node, expect: "OK — pont de la page Courrier" }
   - id: module_mmiavisverifies
     class: Mmi\TestKit\Workflows\ModuleContract
     module: mmiavisverifies

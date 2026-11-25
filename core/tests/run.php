@@ -121,5 +121,36 @@ foreach (glob($tmp.'/reports/test/*') as $file) {
 @unlink($bad);
 @rmdir($tmp);
 
+// RM3523 — ModuleScripts : les tests qu'un module porte, rejoués sur la version déployée
+require_once dirname(__DIR__, 2).'/plugins/dolibarr/workflows/ModuleScripts.php';
+$doli = sys_get_temp_dir().'/mmi-testkit-modscripts-'.getmypid();
+@mkdir($doli.'/custom/mmidemo/scripts', 0777, true);
+file_put_contents($doli.'/custom/mmidemo/scripts/test_ok.php', '<?php echo "OK — démo\n"; exit(0);');
+file_put_contents($doli.'/custom/mmidemo/scripts/test_ko.php', '<?php echo "  ✗ une vérification\n"; exit(1);');
+if (!defined('DOL_DOCUMENT_ROOT')) {
+	define('DOL_DOCUMENT_ROOT', $doli);
+}
+$lance = function ($suite) {
+	ob_start();
+	$tc = new \Mmi\TestKit\TestCase('mod', false);
+	$w = new \Mmi\TestKit\Workflows\ModuleScripts(array(), $tc, $suite);
+	$w->run();
+	ob_end_clean();
+	return $tc->summary();
+};
+$s = $lance(array('module' => 'mmidemo', 'scripts' => array(array('path' => 'scripts/test_ok.php', 'expect' => 'OK — démo'))));
+check('ModuleScripts : un script qui passe → 0 échec', $s['failed'] === 0 && $s['passed'] >= 2);
+$s = $lance(array('module' => 'mmidemo', 'scripts' => array(array('path' => 'scripts/test_ko.php', 'expect' => 'OK'))));
+check('ModuleScripts : un script en échec → échec, et sa sortie en avertissement', $s['failed'] >= 1 && count($s['warnings']) === 1);
+$s = $lance(array('module' => 'mmidemo', 'scripts' => array('scripts/test_absent.php')));
+check('ModuleScripts : script absent de la version déployée → avertissement, pas succès', $s['failed'] === 0 && count($s['warnings']) === 1 && $s['passed'] === 0);
+$s = $lance(array('module' => 'mmidemo', 'scripts' => array('../../../etc/passwd', '/etc/passwd')));
+check('ModuleScripts : un chemin hors du module est refusé', $s['failed'] === 2);
+$s = $lance(array('module' => 'inexistant', 'scripts' => array('scripts/test_ok.php')));
+check('ModuleScripts : module non déployé → avertissement', $s['failed'] === 0 && count($s['warnings']) === 1);
+$s = $lance(array('module' => '../x', 'scripts' => array('scripts/test_ok.php')));
+check('ModuleScripts : nom de module douteux → échec', $s['failed'] === 1);
+exec('rm -rf '.escapeshellarg($doli));
+
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";
 exit($fails === 0 ? 0 : 1);
