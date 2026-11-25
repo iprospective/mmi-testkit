@@ -36,7 +36,13 @@ integration:
     - test -n "$DOLIBARR_ROOT"
     - test -n "$TASK"
     - mkdir -p "$REPORT_DIR"
-    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="$REPORT_DIR"
+    - touch "$REPORT_DIR/.debut"
+    # RM3837 : ENV et SUBSET posés par `pm-testkit run` sont TRANSMIS (avant : ignorés — toutes les suites tournaient,
+    # et le run était rangé sous l'env écrit en dur dans le manifeste)
+    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="$REPORT_DIR" ${ENV:+--env="$ENV"} ${SUBSET:+--subset="$SUBSET"}
+    # RM3837 : pas de rapport = pas de verdict. Un run qui meurt en route (die d'une dépendance) sortait 0 sans rien écrire.
+    - |
+      test -n "$(find "$REPORT_DIR" -name '*.json' ! -name latest.json -newer "$REPORT_DIR/.debut" -print -quit)" || { echo "aucun rapport écrit, le run n'est pas allé au bout" >&2; exit 1; }
   artifacts:
     when: always
     paths:

@@ -80,6 +80,7 @@ class Runner
 				continue;
 			}
 
+			Interruption::suite($id);
 			$test = new TestCase($id, $verbose);
 			$class = isset($suite['class']) ? (string) $suite['class'] : '';
 			if ($class === '' || !class_exists($class)) {
@@ -121,7 +122,7 @@ class Runner
 			'schema' => 1,
 			'run_id' => $runId,
 			'task' => $task,
-			'env' => $manifest->envName(),
+			'env' => self::envName($manifest, $options),
 			'plugin' => 'dolibarr',
 			'status' => $status,
 			'date' => date('c'),
@@ -151,5 +152,20 @@ class Runner
 				'ok' => ($totalFailed === 0),
 			),
 		));
+	}
+
+	/**
+	 * Le nom de l'env testé (RM3837) : celui que l'appelant donne (`--env`, ou le contrat d'env), sinon celui du
+	 * manifeste. Un manifeste sert plusieurs envs (deux recettes de la même version) : sans ça, leurs historiques se
+	 * mélangeaient sous le nom écrit en dur dans le manifeste.
+	 *
+	 * @param Manifest $manifest
+	 * @param array    $options
+	 * @return string
+	 */
+	public static function envName(Manifest $manifest, array $options = array())
+	{
+		$env = isset($options['env']) ? trim((string) $options['env']) : '';
+		return $env !== '' ? $env : $manifest->envName();
 	}
 }
