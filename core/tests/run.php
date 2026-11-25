@@ -152,5 +152,36 @@ $s = $lance(array('module' => '../x', 'scripts' => array('scripts/test_ok.php'))
 check('ModuleScripts : nom de module douteux → échec', $s['failed'] === 1);
 exec('rm -rf '.escapeshellarg($doli));
 
+// RM3837 — plusieurs envs pour un même manifeste, et un run interrompu qui échoue avec un rapport
+$m20 = new \Mmi\TestKit\Manifest();   // construit à la main : le test ne dépend pas d'une bibliothèque YAML
+$m20->data = array('site' => 'dolibarr-test-20', 'env' => array('name' => 'dolibarr-test-20'), 'suites' => array(array('id' => 'x', 'class' => 'X')));
+check('env : défaut = celui du manifeste', \Mmi\TestKit\Runner::envName($m20) === $m20->envName());
+check('env : --env (ou le contrat) l\'emporte sur le manifeste', \Mmi\TestKit\Runner::envName($m20, array('env' => 'dolibarr-test-20-git')) === 'dolibarr-test-20-git');
+check('env : une valeur vide ne remplace rien', \Mmi\TestKit\Runner::envName($m20, array('env' => '  ')) === $m20->envName());
+$hist = sys_get_temp_dir().'/mmi-testkit-env-'.getmypid();
+$bin = escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/bin/mmi-test');
+if (function_exists('yaml_parse') || class_exists('Symfony\\Component\\Yaml\\Yaml')) {
+	$o = shell_exec($bin.' --manifest='.escapeshellarg(dirname(__DIR__, 2).'/plugins/dolibarr/manifests/20.0-mmi.yml').' --env=recette-b --history --report-dir='.escapeshellarg($hist).' 2>&1');
+	check('CLI : --env désigne l\'historique lu (recette-b, pas l\'env du manifeste)', strpos((string) $o, 'recette-b') !== false);
+} else {
+	echo "--  CLI --env : sauté (ni extension yaml ni symfony/yaml pour lire un manifeste)\n";
+}
+$gardien = $hist.'/gardien.php';
+@mkdir($hist, 0777, true);
+file_put_contents($gardien, '<?php require '.var_export(dirname(__DIR__).'/src/Autoload.php', true).';
+$s = new \Mmi\TestKit\HistoryStore($argv[1]);
+\Mmi\TestKit\Interruption::arm($s, array("env" => "recette-b", "task" => "RM1", "run_id" => "r1"), $argv[1]."/rapport.json");
+\Mmi\TestKit\Interruption::suite("documents");
+if ($argv[2] === "fin") { \Mmi\TestKit\Interruption::done(); }
+exit(0); // TCPDF : die() en plein run');
+exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($gardien).' '.escapeshellarg($hist.'/a').' meurt 2>/dev/null', $out, $code);
+$r = is_file($hist.'/a/recette-b/r1.json') ? json_decode(file_get_contents($hist.'/a/recette-b/r1.json'), true) : array();
+check('interruption : exit(0) en pleine suite → code 2', $code === 2);
+check('interruption : rapport « interrupted », suite nommée, rangé sous l\'env', isset($r['status']) && $r['status'] === 'interrupted' && $r['interrupted_in'] === 'documents' && $r['summary']['ok'] === false);
+check('interruption : le --report demandé est écrit aussi', is_file($hist.'/a/rapport.json'));
+exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($gardien).' '.escapeshellarg($hist.'/b').' fin 2>/dev/null', $out, $code);
+check('fin normale : code 0, aucun rapport d\'interruption', $code === 0 && !is_dir($hist.'/b'));
+exec('rm -rf '.escapeshellarg($hist));
+
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";
 exit($fails === 0 ? 0 : 1);

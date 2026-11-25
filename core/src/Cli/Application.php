@@ -4,6 +4,7 @@ namespace Mmi\TestKit\Cli;
 use Mmi\TestKit\Contract\EnvironmentContract;
 use Mmi\TestKit\Diagnostics;
 use Mmi\TestKit\HistoryStore;
+use Mmi\TestKit\Interruption;
 use Mmi\TestKit\Manifest;
 use Mmi\TestKit\Runner;
 
@@ -11,7 +12,7 @@ class Application
 {
 	public function run($argv)
 	{
-		$options = getopt('', array('manifest:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'timeout:', 'memory-limit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
+		$options = getopt('', array('manifest:', 'env:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'timeout:', 'memory-limit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
 
 		if (isset($options['help']) || !isset($options['manifest'])) {
 			$this->usage();
@@ -44,14 +45,17 @@ class Application
 
 		$reportDir = isset($options['report-dir']) ? $options['report-dir'] : dirname(__DIR__, 3).'/reports';
 		$store = new HistoryStore($reportDir);
+		// RM3837 : l'env testé — --env, sinon le contrat d'env, sinon le manifeste
+		$envName = isset($options['env']) && trim($options['env']) !== '' ? trim($options['env'])
+			: ($contract ? (string) $contract->name() : $manifest->envName());
 
 		if (isset($options['history'])) {
-			$this->printHistory($store, $manifest, isset($options['limit']) ? (int) $options['limit'] : 20);
+			$this->printHistory($store, $envName, isset($options['limit']) ? (int) $options['limit'] : 20);
 			return 0;
 		}
 
 		if (isset($options['diagnose'])) {
-			$this->printDiagnose($store, $manifest);
+			$this->printDiagnose($store, $envName);
 			return 0;
 		}
 
@@ -74,6 +78,15 @@ class Application
 			$subset = array_values(array_filter(array_map('trim', explode(',', $options['subset']))));
 		}
 
+		// RM3837 : un run qui meurt en route (die d'une dépendance) échoue avec un rapport « interrupted »
+		Interruption::arm($store, array(
+			'env' => $envName,
+			'run_id' => isset($options['run-id']) ? $options['run-id'] : '',
+			'task' => isset($options['task']) ? $options['task'] : $manifest->task(),
+			'site' => $manifest->site(),
+			'dolibarr_root' => $root,
+		), isset($options['report']) ? $options['report'] : '');
+
 		$runner = new Runner();
 		try {
 			$result = $runner->run(
@@ -84,14 +97,17 @@ class Application
 				isset($options['verbose']),
 				array(
 					'task' => isset($options['task']) ? $options['task'] : $manifest->task(),
+					'env' => $envName,
 					'run_id' => isset($options['run-id']) ? $options['run-id'] : '',
 					'knowledge_commit' => isset($options['knowledge-commit']) ? $options['knowledge-commit'] : ($contract ? $contract->knowledgeCommit() : ''),
 				)
 			);
 		} catch (\Throwable $e) {
+			Interruption::done();
 			fwrite(STDERR, $e->getMessage()."\n");
 			return 1;
 		}
+		Interruption::done();
 
 		$historyFile = $store->save($result);
 		echo "Historique : ".$historyFile."\n";
@@ -122,11 +138,11 @@ class Application
 		return $result['summary']['ok'] ? 0 : 1;
 	}
 
-	private function printHistory(HistoryStore $store, Manifest $manifest, $limit)
+	private function printHistory(HistoryStore $store, $envName, $limit)
 	{
-		$runs = $store->runs($manifest->envName(), $limit);
+		$runs = $store->runs($envName, $limit);
 		if (empty($runs)) {
-			echo "Aucun run enregistré pour ".$manifest->envName()."\n";
+			echo "Aucun run enregistré pour ".$envName."\n";
 			return;
 		}
 		printf("%-20s %-8s %-18s %6s %6s %6s\n", 'date', 'commit', 'branche', 'checks', 'échecs', 'warn');
@@ -142,9 +158,8 @@ class Application
 		}
 	}
 
-	private function printDiagnose(HistoryStore $store, Manifest $manifest)
+	private function printDiagnose(HistoryStore $store, $env)
 	{
-		$env = $manifest->envName();
 		$diag = $store->diagnose($env);
 		if (empty($diag['runs'])) {
 			echo "Aucun run enregistré pour ".$env."\n";
@@ -192,6 +207,7 @@ class Application
 		echo "       mmi-test --manifest=FILE --history [--limit=N]\n";
 		echo "       mmi-test --manifest=FILE --diagnose\n";
 		echo "  --manifest=FILE        manifeste YAML\n";
+		echo "  --env=NOM              nom de l’env testé (historique, rapport) ; défaut : contrat, sinon manifeste\n";
 		echo "  --env-contract=FILE    contrat d’environnement PM (schema 1)\n";
 		echo "  --task=RM1234          tâche PM rattachée au run\n";
 		echo "  --run-id=ID            identifiant idempotent du run\n";
