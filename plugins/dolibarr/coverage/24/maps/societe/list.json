@@ -1,0 +1,518 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "societe/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 13,
+        "column": 42,
+        "mass_action": 7,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Nom du tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "s.barcode",
+            "label": "Code-barres"
+        },
+        {
+            "kind": "sort",
+            "id": "s.code_client",
+            "label": "Code client"
+        },
+        {
+            "kind": "sort",
+            "id": "s.zip",
+            "label": "Code postal"
+        },
+        {
+            "kind": "sort",
+            "id": "typent.code",
+            "label": "Type du tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "s.phone",
+            "label": "Téléphone"
+        },
+        {
+            "kind": "sort",
+            "id": "s.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_customer_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "2",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_customer_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_supplier_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_supplier_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "1",
+                "2",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_nom",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_barcode",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_customer_code",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_zip",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type_thirdparty",
+            "label": "",
+            "type": "select",
+            "values": [
+                "5",
+                "100",
+                "2",
+                "3",
+                "8",
+                "4"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_phone",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2,3",
+                "1,3",
+                "4",
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "s.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Nom du tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.barcode",
+            "label": "Code-barres",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.code_client",
+            "label": "Code client",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.code_fournisseur",
+            "label": "Code fournisseur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sales.representative",
+            "label": "Commerciaux",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.code_compta",
+            "label": "Compte comptable client",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.code_compta_fournisseur",
+            "label": "Compte comptable fournisseur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.address",
+            "label": "Adresse",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.zip",
+            "label": "Code postal",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "state.nom",
+            "label": "Département / Canton",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "region.nom",
+            "label": "Région",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "country.code_iso",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.email",
+            "label": "Email",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "su.noemail",
+            "label": "Refuser les e-mails de masse",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.url",
+            "label": "Url",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.phone",
+            "label": "Téléphone",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.fax",
+            "label": "Fax",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "typent.code",
+            "label": "Type du tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "staff.code",
+            "label": "Effectifs",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "legalform.code",
+            "label": "Type d'entité légale",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.phone_mobile",
+            "label": "Tél portable",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.siren",
+            "label": "Id. prof. 1",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.siret",
+            "label": "Id. prof. 2",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.ape",
+            "label": "Id. prof. 3",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.idprof4",
+            "label": "Id. prof. 4",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.idprof5",
+            "label": "Id. prof. 5",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.idprof6",
+            "label": "Id. prof. 6",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.tva_intra",
+            "label": "Numéro TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "customerorsupplier",
+            "label": "Nature de tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.fk_prospectlevel",
+            "label": "Potentiel du prospect",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.fk_stcomm",
+            "label": "Status prospection",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s2.nom",
+            "label": "Maison mère",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.ip",
+            "label": "Adresse IP",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.note_public",
+            "label": "Note (publique)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.note_private",
+            "label": "Note (interne)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preenable",
+            "label": "Définir sur le statut Ouvert"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predisable",
+            "label": "Définir sur le statut Clos"
+        },
+        {
+            "kind": "mass_action",
+            "id": "presetcommercial",
+            "label": "Affecter des représentants commerciaux"
+        },
+        {
+            "kind": "mass_action",
+            "id": "unsetcommercial",
+            "label": "Désaffecter les représentants commerciaux"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "societe/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/societe/list.php?mode=common&contextpage=thirdpartylist&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "societe/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/societe/list.php?mode=kanban&contextpage=thirdpartylist&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "societe/card.php?action=create",
+            "label": "Nouveau tiers",
+            "href": "/societe/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

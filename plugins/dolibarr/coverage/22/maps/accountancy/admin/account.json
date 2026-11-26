@@ -1,0 +1,215 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "accountancy/admin/account.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 7,
+        "column": 8,
+        "mass_action": 1,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "aa.account_number",
+            "label": "Numéro du compte"
+        },
+        {
+            "kind": "sort",
+            "id": "aa.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "aa.labelshort",
+            "label": "Libellé court"
+        },
+        {
+            "kind": "sort",
+            "id": "aa.account_parent",
+            "label": "Compte père"
+        },
+        {
+            "kind": "sort",
+            "id": "aa.pcg_type,aa.account_number",
+            "label": "Groupe de comptes comptables"
+        },
+        {
+            "kind": "sort",
+            "id": "aa.centralized",
+            "label": "Compte centralisateur"
+        },
+        {
+            "kind": "sort",
+            "id": "aa.active",
+            "label": "Activé"
+        },
+        {
+            "kind": "filter",
+            "id": "search_account",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_labelshort",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_accountparent",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_pcgtype",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_centralized",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_active",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "0"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "aa.account_number",
+            "label": "Numéro du compte",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "aa.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "aa.labelshort",
+            "label": "Libellé court",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "aa.account_parent",
+            "label": "Compte père",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "aa.pcg_type",
+            "label": "Groupe de comptes comptables",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "aa.centralized",
+            "label": "Compte centralisateur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "aa.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "aa.active",
+            "label": "Activé",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "accountancy/admin/card.php?action=create",
+            "label": "Ajouter un compte comptable",
+            "href": "/accountancy/admin/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

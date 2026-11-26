@@ -1,0 +1,349 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "admin/emailcollector_list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 12,
+        "column": 24,
+        "mass_action": 1,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.host",
+            "label": "Hôte du serveur de messagerie IMAP"
+        },
+        {
+            "kind": "sort",
+            "id": "t.port",
+            "label": "Port du serveur de messagerie IMAP"
+        },
+        {
+            "kind": "sort",
+            "id": "t.target_directory",
+            "label": "Répertoire cible de la boîte aux lettres"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datelastresult",
+            "label": "Date de la dernière tentative de collecte"
+        },
+        {
+            "kind": "sort",
+            "id": "t.codelastresult",
+            "label": "Dernier code de retour"
+        },
+        {
+            "kind": "sort",
+            "id": "t.lastresult",
+            "label": "Dernier résultat"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datelastok",
+            "label": "Date de la dernière collecte réussie"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_host",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_port",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_target_directory",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelastresult_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelastresult_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_codelastresult",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lastresult",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelastok_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelastok_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.description",
+            "label": "Description",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.host",
+            "label": "Hôte du serveur de messagerie IMAP",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.port",
+            "label": "Port du serveur de messagerie IMAP",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.imap_encryption",
+            "label": "Méthode de chiffrement IMAP",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.hostcharset",
+            "label": "Jeu de caractères de serveur hôte",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.norsh",
+            "label": "Utiliser la configuration NoRSH",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.login",
+            "label": "Identifiant",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.password",
+            "label": "Mot de passe",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.source_directory",
+            "label": "Répertoire source de la boîte aux lettres",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.target_directory",
+            "label": "Répertoire cible de la boîte aux lettres",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.maxemailpercollect",
+            "label": "Nombre maximum d'emails collectés par collecte",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.datelastresult",
+            "label": "Date de la dernière tentative de collecte",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.codelastresult",
+            "label": "Dernier code de retour",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.lastresult",
+            "label": "Dernier résultat",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.datelastok",
+            "label": "Date de la dernière collecte réussie",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "admin/emailcollector_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/admin/emailcollector_card.php?action=create&backtopage=%2Fadmin%2Femailcollector_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "blockedlog/admin/blockedlog_archives.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 3,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 1,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "name",
+            "label": "Documents"
+        },
+        {
+            "kind": "sort",
+            "id": "size",
+            "label": "Taille"
+        },
+        {
+            "kind": "sort",
+            "id": "date",
+            "label": "Date"
+        },
+        {
+            "kind": "button",
+            "id": "blockedlog/admin/javascript:console.log(\"open add file form\"); if (jQuery(\".divattachnewfile\").is(\":hidden\")) { jQuery(\".divattachnewfile\").removeClass(\"hidden\"); jQuery(\".divattachnewfile input[type='file']\").first().click(); } else { jQuery(\".divattachnewfile\").addClass(\"hidden\"); } void(0);",
+            "label": "Nouveau",
+            "href": "/blockedlog/admin/javascript:console.log(\"open add file form\"); if (jQuery(\".divattachnewfile\").is(\":hidden\")) { jQuery(\".divattachnewfile\").removeClass(\"hidden\"); jQuery(\".divattachnewfile input[type='file']\").first().click(); } else { jQuery(\".divattachnewfile\").addClass(\"hidden\"); } void(0);"
+        }
+    ]
+}

@@ -1,0 +1,325 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "holiday/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 9,
+        "column": 13,
+        "mass_action": 2,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "cp.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "cp.fk_user",
+            "label": "Salarié"
+        },
+        {
+            "kind": "sort",
+            "id": "cp.fk_validator",
+            "label": "Approbateur"
+        },
+        {
+            "kind": "sort",
+            "id": "cp.date_debut",
+            "label": "Date début"
+        },
+        {
+            "kind": "sort",
+            "id": "cp.date_fin",
+            "label": "Date fin"
+        },
+        {
+            "kind": "sort",
+            "id": "cp.date_valid",
+            "label": "Date validation"
+        },
+        {
+            "kind": "sort",
+            "id": "cp.date_approval",
+            "label": "Date approbation"
+        },
+        {
+            "kind": "sort",
+            "id": "cp.statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_employee",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_valideur",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2",
+                "4",
+                "5"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_month_start",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_year_start",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2031",
+                "2030",
+                "2029",
+                "2028",
+                "2027",
+                "2026",
+                "2025",
+                "2024",
+                "2023",
+                "2022",
+                "2021",
+                "2020",
+                "2019",
+                "2018",
+                "2017",
+                "2016"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_month_end",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_year_end",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2031",
+                "2030",
+                "2029",
+                "2028",
+                "2027",
+                "2026",
+                "2025",
+                "2024",
+                "2023",
+                "2022",
+                "2021",
+                "2020",
+                "2019",
+                "2018",
+                "2017",
+                "2016"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "cp.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cp.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.fk_user",
+            "label": "Salarié",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.fk_validator",
+            "label": "Approbateur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.fk_type",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "duration",
+            "label": "Jours de congés",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.date_debut",
+            "label": "Date début",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.date_fin",
+            "label": "Date fin",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.date_valid",
+            "label": "Date validation",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.date_approval",
+            "label": "Date approbation",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cp.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cp.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cp.statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preapproveleave",
+            "label": "Approuver"
+        },
+        {
+            "kind": "button",
+            "id": "holiday/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/holiday/list.php?mode=common&contextpage=holidaylist"
+        },
+        {
+            "kind": "button",
+            "id": "holiday/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/holiday/list.php?mode=kanban&contextpage=holidaylist"
+        },
+        {
+            "kind": "button",
+            "id": "holiday/card.php?action=create",
+            "label": "Créer demande de congés",
+            "href": "/holiday/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

@@ -1,0 +1,159 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "variants/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 4,
+        "filter": 4,
+        "column": 4,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "nb_of_values",
+            "label": "Nb de valeurs différentes"
+        },
+        {
+            "kind": "sort",
+            "id": "nb_products",
+            "label": "Nb de produits"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_nb_of_values",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_nb_products",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "nb_of_values",
+            "label": "Nb de valeurs différentes",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "nb_products",
+            "label": "Nb de produits",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "variants/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/variants/list.php?mode=common&contextpage=variantslist"
+        },
+        {
+            "kind": "button",
+            "id": "variants/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/variants/list.php?mode=kanban&contextpage=variantslist"
+        },
+        {
+            "kind": "button",
+            "id": "variants/card.php?action=create",
+            "label": "Nouveau",
+            "href": "/variants/card.php?action=create&backtopage=%2Fvariants%2Flist.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

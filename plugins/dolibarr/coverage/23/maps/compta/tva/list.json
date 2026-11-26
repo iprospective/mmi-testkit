@@ -1,0 +1,241 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "compta/tva/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 8,
+        "column": 8,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.rowid",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datev",
+            "label": "Date fin période"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_typepayment",
+            "label": "Mode de règlement par défaut"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_account",
+            "label": "Compte bancaire par défaut"
+        },
+        {
+            "kind": "sort",
+            "id": "t.amount",
+            "label": "Montant"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datec",
+            "label": "Date création"
+        },
+        {
+            "kind": "sort",
+            "id": "t.paye",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_dateend_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_dateend_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "6",
+                "7",
+                "4",
+                "3",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_account",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_amount",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.datev",
+            "label": "Date fin période",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_typepayment",
+            "label": "Mode de règlement par défaut",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_account",
+            "label": "Compte bancaire par défaut",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.amount",
+            "label": "Montant",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.datec",
+            "label": "Date création",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "compta/tva/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/compta/tva/list.php?mode=common&contextpage=salestaxeslist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/tva/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/compta/tva/list.php?mode=kanban&contextpage=salestaxeslist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/tva/card.php?action=create",
+            "label": "Nouveau paiement de TVA",
+            "href": "/compta/tva/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

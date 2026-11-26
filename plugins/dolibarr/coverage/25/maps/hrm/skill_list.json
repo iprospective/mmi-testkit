@@ -1,0 +1,160 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "hrm/skill_list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 2,
+        "filter": 2,
+        "column": 7,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.skill_type",
+            "label": "Type de compétence"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_skill_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.skill_type",
+            "label": "Type de compétence",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/skill_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/hrm/skill_list.php?mode=common&contextpage=skilllist"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/skill_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/hrm/skill_list.php?mode=kanban&contextpage=skilllist"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/skill_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/hrm/skill_card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

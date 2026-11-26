@@ -1,0 +1,333 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "comm/action/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 6,
+        "filter": 9,
+        "column": 14,
+        "mass_action": 5,
+        "button": 6,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "a.id",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "a.datep,a.id",
+            "label": "Date début"
+        },
+        {
+            "kind": "sort",
+            "id": "c.libelle",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "a.label",
+            "label": "Titre"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "a.percent",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_actioncode",
+            "label": "",
+            "type": "select",
+            "values": [
+                "AC_OTH",
+                "AC_OTH_AUTO",
+                "AC_EO_ONLINECONF",
+                "AC_EO_INDOORCONF",
+                "AC_EO_ONLINEBOOTH",
+                "AC_EO_INDOORBOOTH"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_filtert",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-3",
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_resourceid",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_socid",
+            "label": "",
+            "type": "select",
+            "values": [
+                "13",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_projectid",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_cus",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_id",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_title",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "na",
+                "todo",
+                "0",
+                "50",
+                "100"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "a.id",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "a.datep",
+            "label": "Date début",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "a.datep2",
+            "label": "Date fin",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "owner",
+            "label": "Propriétaire",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.libelle",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "a.label",
+            "label": "Titre",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "a.note",
+            "label": "Description",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "a.fk_contact",
+            "label": "Contact/Adresse",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "a.fk_element",
+            "label": "Objet lié",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "a.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "a.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "a.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "a.percent",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "set_all_events_to_todo",
+            "label": "Réglez tous les événements à \"A faire\""
+        },
+        {
+            "kind": "mass_action",
+            "id": "set_all_events_to_in_progress",
+            "label": "Définir tous les événements à \"En cours\""
+        },
+        {
+            "kind": "mass_action",
+            "id": "set_all_events_to_finished",
+            "label": "Définir tous les événements sur \"Terminés\""
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/list.php?mode=show_list",
+            "label": "Vue liste",
+            "href": "/comm/action/list.php?mode=show_list&restore_lastsearch_values=1&contextpage=actioncommlist&search_filtert=2&search_showbirthday=1"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/index.php?mode=show_month",
+            "label": "Vue mois",
+            "href": "/comm/action/index.php?mode=show_month&year=&month=&day=&contextpage=actioncommlist&search_filtert=2&search_showbirthday=1"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/index.php?mode=show_week",
+            "label": "Vue semaine",
+            "href": "/comm/action/index.php?mode=show_week&year=&month=&day=&contextpage=actioncommlist&search_filtert=2&search_showbirthday=1"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/index.php?mode=show_day",
+            "label": "Vue jour",
+            "href": "/comm/action/index.php?mode=show_day&year=&month=&day=&contextpage=actioncommlist&search_filtert=2&search_showbirthday=1"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/peruser.php?mode=show_peruser",
+            "label": "Vue par utilisateur",
+            "href": "/comm/action/peruser.php?mode=show_peruser&year=&month=&day=&contextpage=actioncommlist&search_filtert=2&search_showbirthday=1"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/card.php?action=create",
+            "label": "Créer événement",
+            "href": "/comm/action/card.php?action=create&apyear=2026&apmonth=11&apday=26&aphour=23&apmin=10&backtopage=%2Fcomm%2Faction%2Flist.php%3Fmonth%3D00%26year%3D2026"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

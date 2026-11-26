@@ -66,6 +66,10 @@ class ListPageExtractor
 				continue;
 			}
 			$data = array('type' => $type);
+			if ($type === 'checkbox') {
+				// Valeur réellement envoyée par la case (« late », « 1 »…) ; sans attribut, le navigateur envoie « on ».
+				$data['value'] = $el->hasAttribute('value') ? $el->getAttribute('value') : 'on';
+			}
 			if ($el->nodeName === 'select') {
 				$values = array();
 				foreach ($xp->query('.//option', $el) as $opt) {
@@ -76,9 +80,20 @@ class ListPageExtractor
 				}
 				$data['values'] = $values;
 			}
+			if ($el->nodeName === 'input' && ($this->isDateField($xp, $base) || preg_match('/(^|\s)(datepicker|date)/', (string) $el->getAttribute('class')))) {
+				$data['type'] = 'date';
+			} elseif (preg_match('/_operator$/', $base)) {
+				$data['type'] = 'operator';
+			}
 			$label = $el->getAttribute('title') ?: $el->getAttribute('placeholder');
 			$map->add('filter', $base, $label, $data);
 		}
+	}
+
+	/** Un filtre de date Dolibarr est un texte doublé de champs `<nom>day|month|year`. */
+	private function isDateField(\DOMXPath $xp, $name)
+	{
+		return $xp->query('//input[@name="'.$name.'day" or @name="'.$name.'month" or @name="'.$name.'year"]')->length > 0;
 	}
 
 	/** Colonnes affichables : cases du sélecteur de colonnes (`checkbox<champ>`). */
@@ -119,7 +134,8 @@ class ListPageExtractor
 				continue;
 			}
 			$label = $a->getAttribute('title') ?: $a->textContent;
-			$map->add('button', $this->target($href), $label, array('href' => html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+			$href = $this->absolute(html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $page);
+			$map->add('button', $this->target($href), $label, array('href' => $href));
 		}
 	}
 
@@ -131,6 +147,16 @@ class ListPageExtractor
 			$v = $opt->hasAttribute('value') ? $opt->getAttribute('value') : trim($opt->textContent);
 			$map->add('limit', $v, $opt->textContent);
 		}
+	}
+
+	/** Chemin absolu (depuis la racine de l'appli) d'un href relatif à la page. */
+	private function absolute($href, $page)
+	{
+		if ($href === '' || $href[0] === '/' || preg_match('#^[a-z]+://#i', $href)) {
+			return $href;
+		}
+		$dir = trim(dirname('/'.ltrim($page, '/')), '/');
+		return '/'.($dir !== '' && $dir !== '.' ? $dir.'/' : '').$href;
 	}
 
 	private function query($href)

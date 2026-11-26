@@ -1,0 +1,383 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "webhook/target_list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 6,
+        "filter": 6,
+        "column": 11,
+        "mass_action": 1,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.type",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "t.trigger_codes",
+            "label": "Événements déclenchables"
+        },
+        {
+            "kind": "sort",
+            "id": "t.url",
+            "label": "Url"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_trigger_codes",
+            "label": "",
+            "type": "select",
+            "values": [
+                "COMPANY_CREATE",
+                "COMPANY_MODIFY",
+                "COMPANY_SENTBYMAIL",
+                "COMPANY_DELETE",
+                "COMPANY_RIB_CREATE",
+                "COMPANY_RIB_MODIFY",
+                "COMPANY_RIB_DELETE",
+                "PROPAL_VALIDATE",
+                "PROPAL_MODIFY",
+                "PROPAL_SENTBYMAIL",
+                "PROPAL_CLOSE_SIGNED",
+                "PROPAL_CLOSE_REFUSED",
+                "PROPAL_CLASSIFY_BILLED",
+                "PROPAL_DELETE",
+                "ORDER_VALIDATE",
+                "ORDER_CLOSE",
+                "ORDER_MODIFY",
+                "ORDER_CLASSIFY_BILLED",
+                "ORDER_CANCEL",
+                "ORDER_SENTBYMAIL",
+                "ORDER_DELETE",
+                "BILL_VALIDATE",
+                "BILL_MODIFY",
+                "BILL_PAYED",
+                "BILL_CANCEL",
+                "BILL_SENTBYMAIL",
+                "BILL_UNVALIDATE",
+                "BILL_DELETE",
+                "PROPOSAL_SUPPLIER_VALIDATE",
+                "PROPOSAL_SUPPLIER_MODIFY",
+                "PROPOSAL_SUPPLIER_SENTBYMAIL",
+                "PROPOSAL_SUPPLIER_CLOSE_SIGNED",
+                "PROPOSAL_SUPPLIER_CLOSE_REFUSED",
+                "PROPOSAL_SUPPLIER_DELETE",
+                "ORDER_SUPPLIER_VALIDATE",
+                "ORDER_SUPPLIER_MODIFY",
+                "ORDER_SUPPLIER_APPROVE",
+                "ORDER_SUPPLIER_REFUSE",
+                "ORDER_SUPPLIER_SUBMIT",
+                "ORDER_SUPPLIER_RECEIVE",
+                "ORDER_SUPPLIER_CANCEL",
+                "ORDER_SUPPLIER_SENTBYMAIL",
+                "ORDER_SUPPLIER_CLASSIFY_BILLED",
+                "ORDER_SUPPLIER_DELETE",
+                "BILL_SUPPLIER_VALIDATE",
+                "BILL_SUPPLIER_MODIFY",
+                "BILL_SUPPLIER_UNVALIDATE",
+                "BILL_SUPPLIER_PAYED",
+                "BILL_SUPPLIER_SENTBYMAIL",
+                "BILL_SUPPLIER_CANCEL",
+                "BILL_SUPPLIER_DELETE",
+                "CONTRACT_VALIDATE",
+                "CONTRACT_MODIFY",
+                "CONTRACT_SENTBYMAIL",
+                "CONTRACT_DELETE",
+                "SHIPPING_VALIDATE",
+                "SHIPPING_MODIFY",
+                "SHIPPING_SENTBYMAIL",
+                "SHIPPING_DELETE",
+                "RECEPTION_VALIDATE",
+                "RECEPTION_SENTBYMAIL",
+                "MEMBER_VALIDATE",
+                "MEMBER_MODIFY",
+                "MEMBER_SENTBYMAIL",
+                "MEMBER_SUBSCRIPTION_CREATE",
+                "MEMBER_SUBSCRIPTION_MODIFY",
+                "MEMBER_SUBSCRIPTION_DELETE",
+                "MEMBER_RESILIATE",
+                "MEMBER_EXCLUDE",
+                "MEMBER_DELETE",
+                "FICHINTER_VALIDATE",
+                "FICHINTER_MODIFY",
+                "FICHINTER_CLASSIFY_BILLED",
+                "FICHINTER_CLASSIFY_UNBILLED",
+                "FICHINTER_REOPEN",
+                "FICHINTER_SENTBYMAIL",
+                "FICHINTER_DELETE",
+                "FICHINTER_CLOSE",
+                "PROJECT_CREATE",
+                "PROJECT_VALIDATE",
+                "PROJECT_MODIFY",
+                "PROJECT_DELETE",
+                "PROJECT_SENTBYMAIL",
+                "PROJECT_CLOSE",
+                "PRODUCT_CREATE",
+                "TASK_CREATE",
+                "PRODUCT_MODIFY",
+                "TASK_MODIFY",
+                "PRODUCT_DELETE",
+                "TASK_DELETE",
+                "TICKET_CREATE",
+                "TICKET_MODIFY",
+                "TICKET_ASSIGNED",
+                "TICKET_CLOSE",
+                "TICKET_SENTBYMAIL",
+                "TICKET_DELETE",
+                "EXPENSE_REPORT_CREATE",
+                "EXPENSE_REPORT_VALIDATE",
+                "EXPENSE_REPORT_MODIFY",
+                "EXPENSE_REPORT_APPROVE",
+                "EXPENSE_REPORT_PAID",
+                "EXPENSE_REPORT_DELETE",
+                "CONTACT_CREATE",
+                "CONTACT_MODIFY",
+                "CONTACT_SENTBYMAIL",
+                "CONTACT_DELETE",
+                "USER_SENTBYMAIL",
+                "USER_CREATE",
+                "USER_MODIFY",
+                "USER_DELETE",
+                "USER_NEW_PASSWORD",
+                "USER_ENABLEDISABLE",
+                "BOM_VALIDATE",
+                "BOM_UNVALIDATE",
+                "BOM_CLOSE",
+                "BOM_REOPEN",
+                "BOM_DELETE",
+                "MRP_MO_VALIDATE",
+                "MRP_MO_PRODUCED",
+                "MRP_MO_DELETE",
+                "MRP_MO_CANCEL",
+                "STOCKTRANSFER_CREATE",
+                "STOCKTRANSFER_MODIFY",
+                "STOCKTRANSFER_VALIDATE",
+                "STOCKTRANSFER_UNVALIDATE",
+                "STOCKTRANSFER_CLOSE",
+                "ACTION_CREATE",
+                "HOLIDAY_CREATE",
+                "HOLIDAY_MODIFY",
+                "HOLIDAY_VALIDATE",
+                "HOLIDAY_CANCEL",
+                "HOLIDAY_APPROVE",
+                "HOLIDAY_DELETE",
+                "BILLREC_CREATE",
+                "BILLREC_MODIFY",
+                "BILLREC_DELETE",
+                "HRM_EVALUATION_CREATE",
+                "HRM_EVALUATION_MODIFY",
+                "HRM_EVALUATION_VALIDATE",
+                "HRM_EVALUATION_UNVALIDATE",
+                "HRM_EVALUATION_DELETE",
+                "RECRUITMENTJOBPOSITION_CREATE",
+                "RECRUITMENTJOBPOSITION_MODIFY",
+                "RECRUITMENTJOBPOSITION_SENTBYMAIL",
+                "RECRUITMENTJOBPOSITION_DELETE",
+                "RECRUITMENTCANDIDATURE_CREATE",
+                "RECRUITMENTCANDIDATURE_MODIFY",
+                "RECRUITMENTCANDIDATURE_SENTBYMAIL",
+                "RECRUITMENTCANDIDATURE_DELETE",
+                "KNOWLEDGERECORD_CREATE",
+                "KNOWLEDGERECORD_MODIFY",
+                "KNOWLEDGERECORD_VALIDATE",
+                "KNOWLEDGERECORD_REOPEN",
+                "KNOWLEDGERECORD_UNVALIDATE",
+                "KNOWLEDGERECORD_CANCEL",
+                "KNOWLEDGERECORD_SENTBYMAIL",
+                "KNOWLEDGERECORD_DELETE",
+                "PARTNERSHIP_CREATE",
+                "PARTNERSHIP_MODIFY",
+                "PARTNERSHIP_SENTBYMAIL",
+                "PARTNERSHIP_DELETE"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_url",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2",
+                "0"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.type",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.trigger_codes",
+            "label": "Événements déclenchables",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.url",
+            "label": "Url",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "webhook/target_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/webhook/target_card.php?action=create&backtopage=%2Fwebhook%2Ftarget_list.php?mode=modulesetup"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

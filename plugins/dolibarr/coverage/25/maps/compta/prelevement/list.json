@@ -1,0 +1,134 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "compta/prelevement/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 6,
+        "filter": 4,
+        "column": 0,
+        "mass_action": 0,
+        "button": 2,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Bons de prélèvements"
+        },
+        {
+            "kind": "sort",
+            "id": "f.ref",
+            "label": "Bills"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "s.code_client",
+            "label": "Code client"
+        },
+        {
+            "kind": "sort",
+            "id": "p.datec",
+            "label": "Date"
+        },
+        {
+            "kind": "sort",
+            "id": "pl.amount",
+            "label": "Montant"
+        },
+        {
+            "kind": "filter",
+            "id": "search_line",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_bon",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_company",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_code",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "button",
+            "id": "compta/prelevement/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/compta/prelevement/list.php?mode=common&statut=0&search_bon=&contextpage=directdebitcredittransferlinelist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/prelevement/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/compta/prelevement/list.php?mode=kanban&statut=0&search_bon=&contextpage=directdebitcredittransferlinelist"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

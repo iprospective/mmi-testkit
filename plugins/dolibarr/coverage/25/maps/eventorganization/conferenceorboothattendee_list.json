@@ -1,0 +1,335 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "eventorganization/conferenceorboothattendee_list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 11,
+        "filter": 12,
+        "column": 18,
+        "mass_action": 2,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_project",
+            "label": "Projet"
+        },
+        {
+            "kind": "sort",
+            "id": "prj.title",
+            "label": "Libellé projet"
+        },
+        {
+            "kind": "sort",
+            "id": "t.email",
+            "label": "E-mail du participant"
+        },
+        {
+            "kind": "sort",
+            "id": "t.firstname",
+            "label": "Prénom"
+        },
+        {
+            "kind": "sort",
+            "id": "t.lastname",
+            "label": "Nom"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_soc",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_subscription",
+            "label": "Date d'inscription"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_invoice",
+            "label": "Facture"
+        },
+        {
+            "kind": "sort",
+            "id": "t.amount",
+            "label": "Montant payé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_project",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_projecttitle",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_email",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_firstname",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lastname",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_soc",
+            "label": "",
+            "type": "select",
+            "values": [
+                "19",
+                "13",
+                "14",
+                "15",
+                "17",
+                "18"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_subscription_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_subscription_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_invoice",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_amount",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "5",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_project",
+            "label": "Projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "prj.title",
+            "label": "Libellé projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.email",
+            "label": "E-mail du participant",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.firstname",
+            "label": "Prénom",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.lastname",
+            "label": "Nom",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.email_company",
+            "label": "E-mail de l'entreprise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_subscription",
+            "label": "Date d'inscription",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_invoice",
+            "label": "Facture",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.amount",
+            "label": "Montant payé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ip",
+            "label": "Adresse IP",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "eventorganization/conferenceorboothattendee_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/eventorganization/conferenceorboothattendee_card.php?action=create&withproject=0&backtopage=%2Feventorganization%2Fconferenceorboothattendee_list.php%3Fprojectid%3D"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

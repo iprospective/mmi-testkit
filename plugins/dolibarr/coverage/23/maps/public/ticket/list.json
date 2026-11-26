@@ -1,0 +1,17 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "public/ticket/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 0
+    },
+    "elements": []
+}

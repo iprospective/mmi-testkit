@@ -1,0 +1,52 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "user/hierarchy.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 1,
+        "column": 0,
+        "mass_action": 0,
+        "button": 4,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "button",
+            "id": "user/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/user/list.php?mode=common&contextpage=userlist"
+        },
+        {
+            "kind": "button",
+            "id": "user/hierarchy.php?mode=hierarchy",
+            "label": "Vue hiérarchique",
+            "href": "/user/hierarchy.php?mode=hierarchy&contextpage=userlist"
+        },
+        {
+            "kind": "button",
+            "id": "user/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/user/list.php?mode=kanban&contextpage=userlist"
+        },
+        {
+            "kind": "button",
+            "id": "user/card.php?action=create",
+            "label": "Nouvel utilisateur",
+            "href": "/user/card.php?action=create&leftmenu="
+        }
+    ]
+}

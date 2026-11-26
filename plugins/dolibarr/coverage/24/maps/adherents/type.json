@@ -1,0 +1,158 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "adherents/type.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 0,
+        "column": 12,
+        "mass_action": 0,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.libelle",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.subscription",
+            "label": "Adhésion / cotisation",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.caneditamount",
+            "label": "Peut modifier le montant",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.minimumamount",
+            "label": "Montant minimum de la cotisation (prioritaire sur tout montant par défaut inférieur)",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.amount",
+            "label": "Montant",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.amountformuladescription",
+            "label": "Informations sur le prix de l'adhésion",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.vote",
+            "label": "Vote",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.morphy",
+            "label": "Nature des adhérents",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.duration",
+            "label": "Durée",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.statut",
+            "label": "Statut",
+            "visible": true
+        },
+        {
+            "kind": "button",
+            "id": "adherents/type.php?mode=common",
+            "label": "Vue liste",
+            "href": "/adherents/type.php?mode=common&contextpage=adherentstype"
+        },
+        {
+            "kind": "button",
+            "id": "adherents/type.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/adherents/type.php?mode=kanban&contextpage=adherentstype"
+        },
+        {
+            "kind": "button",
+            "id": "adherents/type.php?action=create",
+            "label": "Nouveau type de membre",
+            "href": "/adherents/type.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

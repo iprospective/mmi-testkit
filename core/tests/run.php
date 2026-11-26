@@ -198,15 +198,22 @@ check('carte : méta + comptes dans l\'ordre des kinds', $arr['schema'] === 1 &&
 $lmap = (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListPageExtractor())->extract(file_get_contents(dirname(__DIR__, 2).'/plugins/dolibarr/tests/fixtures/list-page.html'), 'societe/list.php');
 $ids = function ($kind) use ($lmap) { return array_map(function ($e) { return $e['id']; }, $lmap->elements($kind)); };
 check('liste : tris des seuls titres de colonnes (pas le lien hors <th>)', $ids('sort') === array('s.nom', 's.status'));
-check('liste : filtres search_* sans hidden ni doublon _multiselect', $ids('filter') === array('search_nom', 'search_status', 'search_sale', 'search_category_customer_operator'));
+check('liste : filtres search_* sans hidden ni doublon _multiselect', $ids('filter') === array('search_nom', 'search_status', 'search_sale', 'search_category_customer_operator', 'search_date_start'));
 $f = $lmap->elements('filter');
-check('liste : type des filtres', $f[0]['type'] === 'text' && $f[1]['type'] === 'select' && $f[2]['type'] === 'multiselect' && $f[3]['type'] === 'checkbox');
+check('liste : type des filtres (texte, liste, multiple, opérateur, date)', $f[0]['type'] === 'text' && $f[1]['type'] === 'select' && $f[2]['type'] === 'multiselect' && $f[3]['type'] === 'operator' && $f[4]['type'] === 'date');
 check('liste : valeurs d\'un select sans l\'option vide/-1', $f[1]['values'] === array('0', '1'));
 $c = $lmap->elements('column');
 check('liste : colonnes du sélecteur, sans checkforselects', $ids('column') === array('s.rowid', 's.nom'));
 check('liste : visibilité des colonnes', $c[0]['visible'] === false && $c[1]['visible'] === true && $c[1]['label'] === 'Nom du tiers');
 check('liste : actions de masse sans l\'option neutre, libellé depuis data-html', $ids('mass_action') === array('presend', 'predelete') && $lmap->elements('mass_action')[0]['label'] === 'Envoyer email');
-check('liste : boutons de titre normalisés (action/mode gardés, contexte ôté, doublon fusionné)', $ids('button') === array('societe/list.php?mode=common', 'societe/list.php?mode=kanban', 'societe/card.php?action=create'));
+check('liste : boutons de titre normalisés (action/mode gardés, contexte ôté, doublon fusionné, relatif résolu)', $ids('button') === array('societe/list.php?mode=common', 'societe/list.php?mode=kanban', 'societe/card.php?action=create', 'societe/stats/index.php', 'societe/list.php?action=checklastversion'));
+$hurl = (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator())->generate($lmap);
+check('générateur : chaque tri dans les deux sens', substr_count($hurl, 'sortfield=s.nom&sortorder=') === 2 && substr_count($hurl, 'sortfield=s.status&sortorder=') === 2);
+check('générateur : filtre texte = 1, conservé, puis clic sur un tri qui doit le porter', strpos($hurl, 'list.php?search_nom=1') !== false && strpos($hurl, "@value)\" == \"1\"") !== false && strpos($hurl, 'contains "search_nom"') !== false);
+check('générateur : multisélection en [] et option sélectionnée', strpos($hurl, 'search_sale%5B%5D=1') !== false && strpos($hurl, "select[@name='search_sale[]']/option[@selected and @value='1']") !== false);
+check('générateur : date et opérateur listés non testés, jamais appelés', strpos($hurl, 'non générés') !== false && strpos($hurl, '?search_date_start=') === false && strpos($hurl, '?search_category_customer_operator=') === false);
+check('générateur : bouton à effet non cliqué, création cliquée', strpos($hurl, 'GET {{base_url}}/societe/list.php?action=checklastversion') === false && strpos($hurl, 'GET {{base_url}}/societe/card.php?action=create') !== false);
+check('générateur : erreur SQL détectée (DB_ERROR, 200 exigé)', strpos($hurl, 'body not contains "DB_ERROR"') !== false && strpos($hurl, 'HTTP 200') !== false);
 check('liste : tailles de page lues depuis <option name>', $ids('limit') === array('10', '25'));
 
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";

@@ -1,0 +1,502 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "commande/list_det.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 16,
+        "column": 43,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "c.ref",
+            "label": "Réf. commande"
+        },
+        {
+            "kind": "sort",
+            "id": "pr.ref",
+            "label": "Réf. produit"
+        },
+        {
+            "kind": "sort",
+            "id": "cdet.qty",
+            "label": "Qté commandée"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "c.date_commande",
+            "label": "Date de commande"
+        },
+        {
+            "kind": "sort",
+            "id": "c.date_livraison",
+            "label": "Date prévue de livraison"
+        },
+        {
+            "kind": "sort",
+            "id": "cdet.total_ht",
+            "label": "Montant HT"
+        },
+        {
+            "kind": "sort",
+            "id": "u.login",
+            "label": "Auteur"
+        },
+        {
+            "kind": "sort",
+            "id": "c.facture",
+            "label": "Facturée"
+        },
+        {
+            "kind": "sort",
+            "id": "c.fk_statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_product_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "5",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_product_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_cus",
+            "label": "",
+            "type": "select",
+            "values": [
+                "4",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_refProduct",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_company",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_dateorder_start_",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_dateorder_end_",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datedelivery_start_",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datedelivery_end_",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_total_ht",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_login",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_billed",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-5",
+                "0",
+                "1",
+                "2",
+                "-2",
+                "-3",
+                "3"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "rowid",
+            "label": "Id de ligne",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.ref",
+            "label": "Réf. commande",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "pr.ref",
+            "label": "Réf. produit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "pr.label",
+            "label": "Libellé produit",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cdet.qty",
+            "label": "Qté commandée",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.ref_client",
+            "label": "Réf. commande client",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Ref projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.title",
+            "label": "Libellé projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.zip",
+            "label": "Code postal",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "state.nom",
+            "label": "Département",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "country.code_iso",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "typent.code",
+            "label": "Type du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.date_commande",
+            "label": "Date de commande",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.delivery_date",
+            "label": "Date prévue de livraison",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_shipping_method",
+            "label": "Méthode d'expédition",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_cond_reglement",
+            "label": "Cond. règlement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_mode_reglement",
+            "label": "Mode de règlement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_input_reason",
+            "label": "Channel",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cdet.total_ht",
+            "label": "Montant HT",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.total_vat",
+            "label": "Montant TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cdet.total_ttc",
+            "label": "Montant TTC",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_code",
+            "label": "Devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_tx",
+            "label": "Taux de change de la devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_total_ht",
+            "label": "Montant HT, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_total_vat",
+            "label": "Montant TVA, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_total_ttc",
+            "label": "Montant TTC, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_warehouse",
+            "label": "Entrepôt",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.login",
+            "label": "Auteur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "sale_representative",
+            "label": "Commerciaux du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.date_cloture",
+            "label": "Date clôture",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.note_public",
+            "label": "Note (publique)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.note_private",
+            "label": "Note (interne)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "total_pa",
+            "label": "Prix de revient",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "total_margin",
+            "label": "Marge",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "shippable",
+            "label": "Expédiable",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.facture",
+            "label": "Facturée",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

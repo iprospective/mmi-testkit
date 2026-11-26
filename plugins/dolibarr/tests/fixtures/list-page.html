@@ -5,6 +5,8 @@
 <a class="btnTitle reposition btnTitleSelected" href="/societe/list.php?mode=common&amp;contextpage=thirdpartylist&amp;search_status=1" title="Vue liste"><span class="fa fa-bars"></span></a>
 <a class="btnTitle reposition" href="/societe/list.php?mode=kanban&amp;contextpage=thirdpartylist&amp;search_status=1" title="Vue Kanban"></a>
 <a class="btnTitle btnTitlePlus" href="/societe/card.php?action=create" title="Nouveau tiers"></a>
+<a class="btnTitle" href="stats/index.php" title="Stats relatives"></a>
+<a class="btnTitle" href="/societe/list.php?action=checklastversion" title="Action à effet"></a>
 <a class="btnTitle btnTitlePlus" href="/societe/card.php?action=create&amp;backtopage=x" title="Nouveau tiers (doublon)"></a>
 <a class="btnTitleNot" href="/societe/other.php">pas un bouton de titre</a>
 <form method="POST" id="searchFormList" action="/societe/list.php" name="formfilter">
@@ -27,6 +29,7 @@
   <td><select name="search_sale[]" multiple><option value="1">A</option><option value="-2">Aucun</option></select>
       <input type="hidden" name="search_sale_multiselect" value="1"></td>
   <td><input type="checkbox" name="search_category_customer_operator" value="1" title="Opérateur ou"></td>
+  <td><input type="text" name="search_date_start" value=""><input type="hidden" name="search_date_startday" value=""><input type="hidden" name="search_date_startmonth" value=""><input type="hidden" name="search_date_startyear" value=""></td>
 </tr>
 <tr class="liste_titre">
   <th title="Nom du tiers"><a href="/societe/list.php?sortfield=s.nom&amp;sortorder=asc">Nom du tiers</a></th>

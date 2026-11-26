@@ -1,0 +1,354 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "product/stock/stocktransfer/stocktransfer_list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 11,
+        "filter": 15,
+        "column": 19,
+        "mass_action": 1,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_soc",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_warehouse_source",
+            "label": "Entrepôt source"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_warehouse_destination",
+            "label": "Entrepôt de destination"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_prevue_depart",
+            "label": "Date de départ prévue"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_reelle_depart",
+            "label": "Date réelle de départ"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_prevue_arrivee",
+            "label": "Date prévue d'arrivée"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_reelle_arrivee",
+            "label": "Date d'arrivée réelle"
+        },
+        {
+            "kind": "sort",
+            "id": "t.lead_time_for_warning",
+            "label": "Délai avant alerte (en jours)"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_soc",
+            "label": "",
+            "type": "select",
+            "values": [
+                "13",
+                "7",
+                "8",
+                "9",
+                "11",
+                "12"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_warehouse_source",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_warehouse_destination",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_prevue_depart_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_prevue_depart_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_reelle_depart_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_reelle_depart_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_prevue_arrivee_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_prevue_arrivee_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_reelle_arrivee_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_reelle_arrivee_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lead_time_for_warning",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2",
+                "3"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_project",
+            "label": "Projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_warehouse_source",
+            "label": "Entrepôt source",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_warehouse_destination",
+            "label": "Entrepôt de destination",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_prevue_depart",
+            "label": "Date de départ prévue",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_reelle_depart",
+            "label": "Date réelle de départ",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_prevue_arrivee",
+            "label": "Date prévue d'arrivée",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_reelle_arrivee",
+            "label": "Date d'arrivée réelle",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.lead_time_for_warning",
+            "label": "Délai avant alerte (en jours)",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_incoterms",
+            "label": "IncotermCode",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.location_incoterms",
+            "label": "Incoterms",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Modifié par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "product/stock/stocktransfer/stocktransfer_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/product/stock/stocktransfer/stocktransfer_card.php?action=create&backtopage=%2Fproduct%2Fstock%2Fstocktransfer%2Fstocktransfer_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

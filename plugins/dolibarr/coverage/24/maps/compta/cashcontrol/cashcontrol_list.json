@@ -1,0 +1,355 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "compta/cashcontrol/cashcontrol_list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 10,
+        "column": 25,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.posmodule",
+            "label": "Module/Application"
+        },
+        {
+            "kind": "sort",
+            "id": "t.posnumber",
+            "label": "Terminal"
+        },
+        {
+            "kind": "sort",
+            "id": "t.cash",
+            "label": "Cash"
+        },
+        {
+            "kind": "sort",
+            "id": "t.cheque",
+            "label": "Cheque"
+        },
+        {
+            "kind": "sort",
+            "id": "t.card",
+            "label": "Carte de crédit"
+        },
+        {
+            "kind": "sort",
+            "id": "t.year_close",
+            "label": "Année"
+        },
+        {
+            "kind": "sort",
+            "id": "t.month_close",
+            "label": "Mois"
+        },
+        {
+            "kind": "sort",
+            "id": "t.day_close",
+            "label": "Jour"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_posmodule",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_posnumber",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_cash",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_cheque",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_card",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_year_close",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_month_close",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_day_close",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.posmodule",
+            "label": "Module/Application",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.posnumber",
+            "label": "Terminal",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.opening",
+            "label": "Opening",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.cash",
+            "label": "Cash",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.cheque",
+            "label": "Cheque",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.card",
+            "label": "Carte de crédit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.cash_declared",
+            "label": "Espèce déclaré",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.cheque_declared",
+            "label": "Chèque déclaré",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.card_declared",
+            "label": "Carte déclaré",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.cash_lifetime",
+            "label": "Perpétuel Espèce",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.cheque_lifetime",
+            "label": "Perpétuel Chèque",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.card_lifetime",
+            "label": "Perpétuel Carte",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.year_close",
+            "label": "Année",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.month_close",
+            "label": "Mois",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.day_close",
+            "label": "Jour",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.hour_close",
+            "label": "Heure",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.min_close",
+            "label": "Min",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.sec_close",
+            "label": "Sec",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_valid",
+            "label": "Date validation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Utilisateur de création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_valid",
+            "label": "Utilisateur de validation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "compta/cashcontrol/cashcontrol_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/compta/cashcontrol/cashcontrol_list.php?mode=common"
+        },
+        {
+            "kind": "button",
+            "id": "compta/cashcontrol/cashcontrol_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/compta/cashcontrol/cashcontrol_list.php?mode=kanban"
+        },
+        {
+            "kind": "button",
+            "id": "compta/cashcontrol/cashcontrol_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/compta/cashcontrol/cashcontrol_card.php?action=create&backtopage=%2Fcompta%2Fcashcontrol%2Fcashcontrol_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

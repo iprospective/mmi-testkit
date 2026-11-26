@@ -1,0 +1,62 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "admin/modules.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 3,
+        "column": 0,
+        "mass_action": 0,
+        "button": 3,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "filter",
+            "id": "search_keyword",
+            "label": "Mot-clé",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_nature",
+            "label": "",
+            "type": "select",
+            "values": [
+                "core",
+                "external"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "active",
+                "disabled"
+            ]
+        },
+        {
+            "kind": "button",
+            "id": "admin/modules.php?action=checklastversion&mode=commonkanban",
+            "label": "Vérifier les mises à jour des modules externesCette action se connecte aux éditeurs des modules externes pour vérifier si une nouvelle version est disponible. Une connexion est également établie avec https://ping.dolibarr.org/modules-blacklist.txt pour vérifier si certains de vos modules externes ont été signalés comme des logiciels malveillants par la communauté.Votre IP sera divulguée à tous ces fournisseurs externes.",
+            "href": "/admin/modules.php?action=checklastversion&token=fda327a77ff7090e6664d31d1992537a&mode=commonkanban"
+        },
+        {
+            "kind": "button",
+            "id": "admin/modules.php?mode=common",
+            "label": "Vue liste",
+            "href": "/admin/modules.php?mode=common"
+        },
+        {
+            "kind": "button",
+            "id": "admin/modules.php?mode=commonkanban",
+            "label": "Vue Kanban",
+            "href": "/admin/modules.php?mode=commonkanban"
+        }
+    ]
+}

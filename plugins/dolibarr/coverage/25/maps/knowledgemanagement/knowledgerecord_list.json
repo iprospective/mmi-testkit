@@ -1,0 +1,371 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "knowledgemanagement/knowledgerecord_list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 5,
+        "filter": 8,
+        "column": 11,
+        "mass_action": 3,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.question",
+            "label": "Question"
+        },
+        {
+            "kind": "sort",
+            "id": "t.lang",
+            "label": "Langue"
+        },
+        {
+            "kind": "sort",
+            "id": "t.tms",
+            "label": "Date modification"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_knowledgemanagement_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_knowledgemanagement_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_question",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lang",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "sq_AL",
+                "de_DE",
+                "de_AT",
+                "de_CH",
+                "en_AE",
+                "en_ZA",
+                "en_SA",
+                "en_AU",
+                "en_CA",
+                "en_US",
+                "en_IN",
+                "en_IE",
+                "en_KE",
+                "en_NZ",
+                "en_GB",
+                "en_SG",
+                "ar_DZ",
+                "ar_SA",
+                "ar_EG",
+                "ar_IQ",
+                "ar_JO",
+                "ar_SY",
+                "az_AZ",
+                "eu_ES",
+                "bn_BD",
+                "bn_IN",
+                "my_MM",
+                "bs_BA",
+                "bg_BG",
+                "ca_ES",
+                "zh_CN",
+                "zh_HK",
+                "zh_TW",
+                "ko_KR",
+                "hr_HR",
+                "da_DK",
+                "es_ES",
+                "es_EC",
+                "es_AR",
+                "es_BO",
+                "es_CL",
+                "es_CO",
+                "es_CR",
+                "es_CU",
+                "es_GT",
+                "es_HN",
+                "es_MX",
+                "es_PA",
+                "es_PY",
+                "es_PE",
+                "es_PR",
+                "es_DO",
+                "es_US",
+                "es_UY",
+                "es_VE",
+                "et_EE",
+                "am_ET",
+                "fi_FI",
+                "fr_FR",
+                "fr_BE",
+                "fr_CI",
+                "fr_CM",
+                "fr_CA",
+                "fr_GA",
+                "fr_NC",
+                "fr_CH",
+                "fr_TN",
+                "ka_GE",
+                "gl_ES",
+                "cy_GB",
+                "el_GR",
+                "el_CY",
+                "he_IL",
+                "hi_IN",
+                "hu_HU",
+                "id_ID",
+                "is_IS",
+                "it_IT",
+                "it_CH",
+                "ja_JP",
+                "kn_IN",
+                "kk_KZ",
+                "km_KH",
+                "sw_SW",
+                "ku_IQ",
+                "lv_LV",
+                "br_FR",
+                "en_MX",
+                "lo_LA",
+                "lt_LT",
+                "mk_MK",
+                "ms_MY",
+                "mn_MN",
+                "nl_NL",
+                "nl_BE",
+                "ne_NP",
+                "nb_NO",
+                "ur_PK",
+                "uz_UZ",
+                "fa_IR",
+                "pl_PL",
+                "pt_PT",
+                "pt_AO",
+                "pt_BR",
+                "pt_MZ",
+                "ro_RO",
+                "ru_RU",
+                "ru_UA",
+                "sr_RS",
+                "sl_SI",
+                "sk_SK",
+                "sv_SE",
+                "tg_TJ",
+                "ta_IN",
+                "cs_CZ",
+                "th_TH",
+                "tr_TR",
+                "uk_UA",
+                "vi_VN"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_tms_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_tms_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.question",
+            "label": "Question",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.lang",
+            "label": "Langue",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Utilisateur de création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_valid",
+            "label": "Utilisateur de validation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_c_ticket_category",
+            "label": "Suggéré lors de la création de tickets",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "validate",
+            "label": "Valider"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "knowledgemanagement/knowledgerecord_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/knowledgemanagement/knowledgerecord_list.php?mode=common&contextpage=knowledgerecordlist"
+        },
+        {
+            "kind": "button",
+            "id": "knowledgemanagement/knowledgerecord_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/knowledgemanagement/knowledgerecord_list.php?mode=kanban&contextpage=knowledgerecordlist"
+        },
+        {
+            "kind": "button",
+            "id": "knowledgemanagement/knowledgerecord_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/knowledgemanagement/knowledgerecord_card.php?action=create&backtopage=%2Fknowledgemanagement%2Fknowledgerecord_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}
