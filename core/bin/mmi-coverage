@@ -1,0 +1,83 @@
+#!/usr/bin/env php
+<?php
+/*
+ * mmi-coverage — carte de couverture d'une page (RM3860, étape 1).
+ *
+ *   mmi-coverage --tool=dolibarr --base-url=URL --page=societe/list.php [--format=summary|json|yaml] [--insecure]
+ *   mmi-coverage --tool=dolibarr --html=FICHIER --page=societe/list.php     # hors ligne, sur un HTML enregistré
+ *
+ * Identifiants : MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD (jamais en argument).
+ */
+require dirname(__DIR__).'/src/Autoload.php';
+
+use Mmi\TestKit\Http\Client;
+use Mmi\TestKit\Plugins\Dolibarr\Coverage\ListPageExtractor;
+use Mmi\TestKit\Plugins\Dolibarr\Coverage\PageFetcher;
+
+$o = getopt('', array('tool:', 'base-url:', 'page:', 'html:', 'format:', 'insecure'));
+$tool = isset($o['tool']) ? $o['tool'] : 'dolibarr';
+$page = isset($o['page']) ? $o['page'] : '';
+$format = isset($o['format']) ? $o['format'] : 'summary';
+if ($tool !== 'dolibarr' || $page === '' || (!isset($o['html']) && !isset($o['base-url']))) {
+	fwrite(STDERR, "usage: mmi-coverage --tool=dolibarr --page=<chemin> (--base-url=URL | --html=FICHIER) [--format=summary|json|yaml] [--insecure]\n");
+	exit(2);
+}
+
+$meta = array('generated_at' => date('c'));
+if (isset($o['html'])) {
+	$html = file_get_contents($o['html']);
+	if ($html === false) {
+		fwrite(STDERR, "HTML illisible : {$o['html']}\n");
+		exit(2);
+	}
+	$meta['source'] = 'html';
+} else {
+	$user = (string) getenv('MMI_TEST_HTTP_USER');
+	$pass = (string) getenv('MMI_TEST_HTTP_PASSWORD');
+	if ($user === '' || $pass === '') {
+		fwrite(STDERR, "MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD requis\n");
+		exit(2);
+	}
+	$fetcher = new PageFetcher(new Client($o['base-url'], isset($o['insecure'])));
+	$meta['version'] = $fetcher->version();
+	if (!$fetcher->login($user, $pass)) {
+		fwrite(STDERR, "connexion refusée\n");
+		exit(1);
+	}
+	$res = $fetcher->fetch($page);
+	if ($res['status'] !== 200) {
+		fwrite(STDERR, "page {$page} : HTTP {$res['status']}\n");
+		exit(1);
+	}
+	$html = $res['body'];
+	$meta['url'] = rtrim($o['base-url'], '/').'/'.ltrim($page, '/');
+	$meta['user'] = $user;
+}
+
+$map = (new ListPageExtractor())->extract($html, $page, $meta);
+$data = $map->toArray();
+
+if ($format === 'json') {
+	echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n";
+} elseif ($format === 'yaml') {
+	if (!class_exists('Symfony\\Component\\Yaml\\Yaml')) {
+		fwrite(STDERR, "symfony/yaml requis pour --format=yaml (ou --format=json)\n");
+		exit(2);
+	}
+	echo \Symfony\Component\Yaml\Yaml::dump($data, 4, 2);
+} else {
+	echo "Carte {$data['tool']} ".(isset($data['version']) ? $data['version'].' ' : '')."— {$data['page']}\n";
+	foreach ($data['counts'] as $kind => $n) {
+		echo sprintf("\n%-12s %d\n", $kind, $n);
+		foreach ($map->elements($kind) as $e) {
+			$extra = '';
+			if (isset($e['type'])) {
+				$extra .= ' ['.$e['type'].(!empty($e['values']) ? ': '.implode('|', array_slice($e['values'], 0, 6)).(count($e['values']) > 6 ? '|…' : '') : '').']';
+			}
+			if (isset($e['visible'])) {
+				$extra .= $e['visible'] ? ' (affichée)' : ' (masquée)';
+			}
+			echo sprintf("  %-38s %s%s\n", $e['id'], $e['label'], $extra);
+		}
+	}
+}

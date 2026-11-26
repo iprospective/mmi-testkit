@@ -183,5 +183,31 @@ exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($gardien).' '.escapeshellarg(
 check('fin normale : code 0, aucun rapport d\'interruption', $code === 0 && !is_dir($hist.'/b'));
 exec('rm -rf '.escapeshellarg($hist));
 
+// RM3860 — carte de couverture : format générique + extracteur de liste Dolibarr.
+$cmap = new \Mmi\TestKit\Coverage\CoverageMap('outil', 'x/list.php', array('version' => '1.0'));
+check('carte : un élément ajouté', $cmap->add('sort', 'a.b', ' Nom &amp; <b>code</b> ') === true);
+check('carte : doublon kind:id ignoré', $cmap->add('sort', 'a.b', 'autre') === false);
+check('carte : id vide ignoré', $cmap->add('filter', '  ') === false);
+check('carte : libellé nettoyé (balises, entités, espaces)', $cmap->elements('sort')[0]['label'] === 'Nom & code');
+$threw = false;
+try { $cmap->add('inconnu', 'x'); } catch (\InvalidArgumentException $e) { $threw = true; }
+check('carte : kind inconnu refusé', $threw);
+$arr = $cmap->toArray();
+check('carte : méta + comptes dans l\'ordre des kinds', $arr['schema'] === 1 && $arr['tool'] === 'outil' && $arr['version'] === '1.0' && array_keys($arr['counts']) === \Mmi\TestKit\Coverage\CoverageMap::KINDS && $arr['counts']['sort'] === 1);
+
+$lmap = (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListPageExtractor())->extract(file_get_contents(dirname(__DIR__, 2).'/plugins/dolibarr/tests/fixtures/list-page.html'), 'societe/list.php');
+$ids = function ($kind) use ($lmap) { return array_map(function ($e) { return $e['id']; }, $lmap->elements($kind)); };
+check('liste : tris des seuls titres de colonnes (pas le lien hors <th>)', $ids('sort') === array('s.nom', 's.status'));
+check('liste : filtres search_* sans hidden ni doublon _multiselect', $ids('filter') === array('search_nom', 'search_status', 'search_sale', 'search_category_customer_operator'));
+$f = $lmap->elements('filter');
+check('liste : type des filtres', $f[0]['type'] === 'text' && $f[1]['type'] === 'select' && $f[2]['type'] === 'multiselect' && $f[3]['type'] === 'checkbox');
+check('liste : valeurs d\'un select sans l\'option vide/-1', $f[1]['values'] === array('0', '1'));
+$c = $lmap->elements('column');
+check('liste : colonnes du sélecteur, sans checkforselects', $ids('column') === array('s.rowid', 's.nom'));
+check('liste : visibilité des colonnes', $c[0]['visible'] === false && $c[1]['visible'] === true && $c[1]['label'] === 'Nom du tiers');
+check('liste : actions de masse sans l\'option neutre, libellé depuis data-html', $ids('mass_action') === array('presend', 'predelete') && $lmap->elements('mass_action')[0]['label'] === 'Envoyer email');
+check('liste : boutons de titre normalisés (action/mode gardés, contexte ôté, doublon fusionné)', $ids('button') === array('societe/list.php?mode=common', 'societe/list.php?mode=kanban', 'societe/card.php?action=create'));
+check('liste : tailles de page lues depuis <option name>', $ids('limit') === array('10', '25'));
+
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";
 exit($fails === 0 ? 0 : 1);
