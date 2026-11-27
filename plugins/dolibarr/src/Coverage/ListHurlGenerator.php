@@ -72,8 +72,9 @@ class ListHurlGenerator
 
 		$unsafe = array();
 		foreach ($map->elements('button') as $b) {
-			// Un bouton qui déclenche une action (autre que l'ouverture d'un formulaire de création) n'est pas cliqué.
-			if (preg_match('/[?&]action=(?!create\b)/', $b['id'])) {
+			// Un bouton javascript, ou qui déclenche une action (autre que l'ouverture d'un formulaire de
+			// création), n'est pas cliqué.
+			if (!empty($b['js']) || preg_match('/[?&]action=(?!create\b)/', $b['id'])) {
 				$unsafe[] = $b['id'];
 				continue;
 			}

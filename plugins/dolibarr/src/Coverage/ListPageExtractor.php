@@ -134,6 +134,11 @@ class ListPageExtractor
 				continue;
 			}
 			$label = $a->getAttribute('title') ?: $a->textContent;
+			if (stripos(ltrim($href), 'javascript:') === 0) {
+				// Bouton piloté par javascript (formulaire à déplier…) : recensé, hors de portée de Hurl.
+				$map->add('button', 'js:'.CoverageMap::clean($label), $label, array('js' => true));
+				continue;
+			}
 			$href = $this->absolute(html_entity_decode($href, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $page);
 			$map->add('button', $this->target($href), $label, array('href' => $href));
 		}
