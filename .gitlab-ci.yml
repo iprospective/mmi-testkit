@@ -24,9 +24,14 @@ test:
     HURL_VERSION: "8.1.0"
   script:
     # RM3857 : Hurl pour les tests d'exécution de l'adaptateur ; sans réseau, ces tests sont sautés (annoncé), pas verts
-    - (curl -fsSL "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C /tmp && export MMI_TEST_HURL_BIN="/tmp/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu/bin/hurl" && "$MMI_TEST_HURL_BIN" --version) || echo "hurl non installé : tests d'exécution Hurl sautés"
-    - export MMI_TEST_HURL_BIN="/tmp/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu/bin/hurl"; test -x "$MMI_TEST_HURL_BIN" || unset MMI_TEST_HURL_BIN
-    - php core/tests/run.php
+    - |
+      if curl -fsSL "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C /tmp; then
+        export MMI_TEST_HURL_BIN="/tmp/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu/bin/hurl"
+        "$MMI_TEST_HURL_BIN" --version
+      else
+        echo "hurl non installé - tests d'exécution Hurl sautés"
+      fi
+      php core/tests/run.php
 
 integration:
   stage: test
