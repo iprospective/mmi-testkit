@@ -39,6 +39,7 @@ integration:
     - dolibarr-recette
   variables:
     REPORT_DIR: "$CI_PROJECT_DIR/reports"
+    HURL_VERSION: "8.1.0"
   rules:
     - if: '$RUN_INTEGRATION == "1"'
       when: manual
@@ -46,7 +47,16 @@ integration:
     - test -n "$DOLIBARR_ROOT"
     - test -n "$TASK"
     # RM3857 : les suites `type: hurl` exigent hurl sur le runner (sinon elles échouent, jamais vertes)
-    - command -v hurl || test -x "$HOME/.local/bin/hurl" || test -x "${MMI_TEST_HURL_BIN:-/nonexistent}" || echo "ATTENTION - hurl absent du runner, les suites Hurl échoueront"
+    # Absent du runner : le job le télécharge (version fixée) pour sa propre exécution, sans rien installer à demeure.
+    - |
+      if ! command -v hurl >/dev/null && ! test -x "$HOME/.local/bin/hurl" && ! test -x "${MMI_TEST_HURL_BIN:-/nonexistent}"; then
+        if curl -fsSL "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C "$CI_PROJECT_DIR"; then
+          echo "MMI_TEST_HURL_BIN=$CI_PROJECT_DIR/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu/bin/hurl" > .hurl.env
+        else
+          echo "ATTENTION - hurl absent du runner et non téléchargeable, les suites Hurl échoueront"
+        fi
+      fi
+    - if test -f .hurl.env; then export $(cat .hurl.env); "$MMI_TEST_HURL_BIN" --version; fi
     # RM3846/RM3857 : l'URL de l'env testé, si pm-testkit la fournit, est transmise (--env-url)
     - mkdir -p "$REPORT_DIR"
     - touch "$REPORT_DIR/.debut"
