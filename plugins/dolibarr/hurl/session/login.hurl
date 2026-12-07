@@ -18,6 +18,9 @@ username: {{user}}
 password: {{password}}
 tz: 0
 HTTP *
+[Asserts]
+# connexion refusée : Hurl affiche ici le message de Dolibarr (« Bad value for login or password », compte désactivé…)
+xpath "normalize-space(string(//div[contains(concat(' ',normalize-space(@class),' '),' error ')]))" == ""
 
 # La session est ouverte : la page d'accueil n'est plus le formulaire de connexion.
 GET {{base_url}}/index.php?mainmenu=home
