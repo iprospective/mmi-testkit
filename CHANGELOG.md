@@ -9,6 +9,11 @@ versionnage [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté
 
+- **Suites Hurl (RM3857).** Une suite `type: hurl` du manifeste joue des fichiers ou dossiers `.hurl` contre l'env testé ; un fichier = un contrôle du rapport, avec le message de Hurl en cas d'échec, et la suite compte dans le verdict go/no-go. Options : `exclude`, `setup` (connexion dont le cookie est repris), `variables`, `credentials`, `optional`, `jobs`, `location`, `insecure`, `resolve`. TestKit fournit `base_url`, `host`, `user` et `password` (en secret : jamais sur la ligne de commande, masqué par Hurl). Hurl absent = échec, compte de recette absent = avertissement. Voir `docs/hurl.md`.
+- **`--env-url` et URL du contrat d'env (RM3857, RM3846).** Les suites HTTP visent l'URL de l'env testé : `--env-url`, puis `env.url` du contrat (`--env-contract`), puis le manifeste.
+- **Mode hybride PHP + Hurl (RM3857).** `HurlOrder` : fixtures PHP → commande créée et validée par Hurl → vérification en base → suppression par Hurl → vérification du nettoyage. `CommittedDb` lit la base hors de la transaction du Runner.
+- **Scénarios Hurl natifs de Dolibarr (RM3857).** Manifeste `hurl-native.yml` : rejoue `test/hurl/` (v23+) sur un env TestKit — scénarios publics, puis GUI après connexion ; ignoré avec un avertissement sur une version qui n'en livre pas.
+
 - **Plusieurs envs pour un même manifeste (RM3837).** `--env=NOM` désigne l'env testé : le run est rangé sous ce nom (historique, `latest.json`, rapport), au lieu de l'env écrit en dur dans le manifeste. Ordre : `--env`, puis le nom du contrat d'env (`--env-contract`, jusqu'ici ignoré pour le nommage), puis le manifeste. `--history` et `--diagnose` suivent le même nom. Deux recettes de la même version (ex. `dolibarr-test-20` et `dolibarr-test-20-git`) ont désormais deux historiques distincts.
 - **Un run interrompu échoue, avec un rapport (RM3837).** Une dépendance qui meurt en plein run (TCPDF qui ne peut pas écrire un PDF appelle `die`) arrêtait PHP en code 0 : le job CI « réussissait » sans rapport. Le gardien `Interruption`, armé avant le run, range alors un rapport `status: interrupted` (avec la suite en cours, `interrupted_in`) dans l'historique de l'env et sort en code 2.
 - **CI `integration` :** `ENV` et `SUBSET` posés par `pm-testkit run` sont transmis à `mmi-test` (`--env`, `--subset`) ; le job échoue si aucun rapport n'a été écrit pendant le run.
@@ -20,6 +25,8 @@ versionnage [SemVer](https://semver.org/lang/fr/).
 ### Modifié
 
 - `umask(002)` dans le runner pour les fichiers partagés.
+- `http_security` est réécrit en Hurl (`plugins/dolibarr/hurl/security/`) ; le workflow PHP `HttpSecurity` est retiré (RM3857). Les suites HTTP passent en tête du manifeste 20.0.
+- Le DSL de gestes (`GestureRunner`, `mmi-gesture`) est déprécié au profit de Hurl (RM3857).
 
 ## [0.1.0] - 2026-11-02
 

@@ -1,0 +1,5 @@
+[
+ {"filename": "/s/ok.hurl", "success": true, "time": 12, "entries": [{"index": 1, "asserts": [{"line": 2, "success": true}]}, {"index": 2, "asserts": []}]},
+ {"filename": "/s/ko.hurl", "success": false, "time": 5, "entries": [{"index": 1, "asserts": [{"line": 2, "success": true}, {"line": 4, "success": false, "message": "Assert failure\n  --> /s/ko.hurl:4:0\n   |\n 4 | body contains \"x\""}]}]},
+ {"filename": "/s/down.hurl", "success": false, "time": 1, "entries": [{"index": 1, "asserts": []}]}
+]

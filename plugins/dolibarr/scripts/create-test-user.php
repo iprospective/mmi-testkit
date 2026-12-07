@@ -7,6 +7,7 @@
  *     php plugins/dolibarr/scripts/create-test-user.php /path/to/htdocs
  *
  * Le mot de passe est lu dans l'environnement, jamais dans argv.
+ * MMI_TEST_HTTP_LANG=en_US (optionnel) : langue du compte — utile aux scénarios Hurl natifs de Dolibarr.
  */
 if ($argc < 2) {
 	fwrite(STDERR, "usage: create-test-user.php <htdocs>\n");
@@ -46,6 +47,28 @@ $u->statut = 1;
 if (method_exists($u, 'update')) {
 	$u->update($admin);
 }
+// admin = 1 ne suffit pas toujours : Dolibarr répond « Access denied » sur commande/card.php à un admin sans les
+// droits du module (RM3040, RM3857). Le compte de recette reçoit tous les droits des modules activés.
+if ($u->addrights(0, 'allmodules', '', $conf->entity) < 0) {
+	fwrite(STDERR, "rights: ".$u->error."\n");
+	exit(1);
+}
+// MMI_TEST_HTTP_LANG (ex. en_US) : langue du compte, pas de l'instance. Les scénarios Hurl natifs de Dolibarr
+// vérifient des libellés anglais ; une recette en français les ferait échouer sur la langue seule (RM3857).
+$lang = (string) getenv('MMI_TEST_HTTP_LANG');
+if ($lang !== '') {
+	if (!preg_match('/^[a-z]{2}_[A-Z]{2}$/', $lang)) {
+		fwrite(STDERR, "MMI_TEST_HTTP_LANG invalide : ".$lang."\n");
+		exit(2);
+	}
+	require_once DOL_DOCUMENT_ROOT.'/core/lib/functions2.lib.php';
+	$tab = array('MAIN_LANG_DEFAULT' => $lang);
+	if (dol_set_user_param($db, $conf, $u, $tab) < 0) {
+		fwrite(STDERR, "lang: ".$db->lasterror()."\n");
+		exit(1);
+	}
+}
+// setPassword() RENVOIE le mot de passe en clair : ne jamais afficher son retour.
 $r = $u->setPassword($admin, $pass, 0, 0, 1);
 if ($r <= 0) {
 	fwrite(STDERR, "password: ".$u->error."\n");

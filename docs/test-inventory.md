@@ -89,7 +89,8 @@ pas transformés en faux test vert.
 ## 6. Couverture restante
 
 - S8 performance/smoke : listes volumineuses, recherche, PDF, sync ;
-- tests HTTP/UI avec session et droits réels ;
+- tests HTTP/UI avec session et droits réels : socle Hurl livré (RM3857,
+  [hurl.md](hurl.md)), parcours à étendre ;
 - adaptateur PHPUnit/CLI pour exécuter les tests de modules depuis un manifeste ;
 - matrice version cœur × modules × PHP.
 

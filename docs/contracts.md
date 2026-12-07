@@ -17,6 +17,8 @@ JSON sont la référence :
   dans le document.
 - `database.clone_policy` décrit l’isolation : transaction annulée, base dédiée ou
   snapshot.
+- `url` est l’adresse que visent les suites HTTP/Hurl (RM3857) : elle l’emporte
+  sur `env.url` du manifeste, et `--env-url` l’emporte sur elle.
 - `capabilities` déclare ce que le runner peut utiliser (`php`, `cli`, `http`,
   `db`, `pdf`, `mail`, `psp`, `sync`).
 - Les chemins, URLs et versions sont des données de configuration, pas des
