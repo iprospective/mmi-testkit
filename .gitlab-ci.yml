@@ -46,7 +46,7 @@ integration:
     - test -n "$DOLIBARR_ROOT"
     - test -n "$TASK"
     # RM3857 : les suites `type: hurl` exigent hurl sur le runner (sinon elles échouent, jamais vertes)
-    - command -v hurl || test -x "$HOME/.local/bin/hurl" || test -x "${MMI_TEST_HURL_BIN:-/nonexistent}" || echo "ATTENTION : hurl absent du runner, les suites Hurl échoueront"
+    - command -v hurl || test -x "$HOME/.local/bin/hurl" || test -x "${MMI_TEST_HURL_BIN:-/nonexistent}" || echo "ATTENTION - hurl absent du runner, les suites Hurl échoueront"
     # RM3846/RM3857 : l'URL de l'env testé, si pm-testkit la fournit, est transmise (--env-url)
     - mkdir -p "$REPORT_DIR"
     - touch "$REPORT_DIR/.debut"
