@@ -141,6 +141,13 @@ base) et rejeu des scénarios Hurl natifs de Dolibarr :
 [`docs/hurl.md`](docs/hurl.md). Connexion, session et CSRF :
 [`docs/http-tests.md`](docs/http-tests.md).
 
+## Carte de couverture
+
+`core/bin/mmi-coverage` dresse la carte d'une page (tris, filtres, colonnes, actions de masse, boutons, tailles de
+page) et en génère un scénario Hurl qui ne teste que ce qui existe dans la version cartographiée. Cœur générique
+`Coverage\CoverageMap`, un extracteur par outil (Dolibarr : pages de liste). Cartes et scénarios Dolibarr 22 → 25,
+joués par le manifeste `coverage-lists.yml` : [`plugins/dolibarr/coverage/README.md`](plugins/dolibarr/coverage/README.md).
+
 ## Exploitation
 
 - [Déploiement](docs/deployment.md)
