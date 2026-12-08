@@ -86,7 +86,7 @@ php core/bin/mmi-test --manifest=plugins/dolibarr/manifests/19.0-mmi.yml \
   --dolibarr-root=/chemin/vers/htdocs --report=/tmp/report.json
 ```
 
-Options : `--subset`, `--list`, `--history`, `--diagnose`, `--report-dir`,
+Options : `--env`, `--env-url`, `--subset`, `--list`, `--history`, `--diagnose`, `--report-dir`,
 `--verbose`, `--keep` (debug). Le runner refuse de démarrer si `MMI_TEST_ENV` n'est
 pas présent. Voir [`docs/reporting.md`](docs/reporting.md).
 
@@ -134,7 +134,11 @@ Inventaire des suites transverses et des tests de modules conservés :
 
 ## Tests HTTP
 
-Les tests de connexion, de session et de CSRF sont décrits dans
+Les parcours HTTP s'écrivent en [Hurl](https://hurl.dev) : une suite `type: hurl`
+du manifeste joue des fichiers `.hurl` contre l'env testé, et ses résultats
+comptent dans le verdict. Mode hybride (fixtures PHP → Hurl → vérification en
+base) et rejeu des scénarios Hurl natifs de Dolibarr :
+[`docs/hurl.md`](docs/hurl.md). Connexion, session et CSRF :
 [`docs/http-tests.md`](docs/http-tests.md).
 
 ## Exploitation

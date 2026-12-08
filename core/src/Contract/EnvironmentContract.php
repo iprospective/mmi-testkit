@@ -90,6 +90,16 @@ class EnvironmentContract
 	}
 
 	/**
+	 * URL de l'env testé (RM3846/RM3857) : c'est elle que visent les suites HTTP, pas celle écrite dans le manifeste.
+	 *
+	 * @return string
+	 */
+	public function url()
+	{
+		return (string) $this->data['env']['url'];
+	}
+
+	/**
 	 * @return string
 	 */
 	public function docroot()

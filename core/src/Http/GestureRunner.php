@@ -4,6 +4,8 @@ namespace Mmi\TestKit\Http;
 /**
  * Exécuteur de workflows HTTP déterministes.
  *
+ * @deprecated RM3857 — écrire les parcours en Hurl (docs/hurl.md) ; retrait après une campagne de non-régression.
+ *
  * Gestes : get, post, csrf_retrieve, expect_status, expect_text, expect_redirect.
  * Aucun LLM n'intervient à l'exécution.
  */

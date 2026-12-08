@@ -216,6 +216,100 @@ check('générateur : bouton javascript jamais appelé', strpos($hurl, 'javascri
 check('générateur : bouton à effet non cliqué, création cliquée', strpos($hurl, 'GET {{base_url}}/societe/list.php?action=checklastversion') === false && strpos($hurl, 'GET {{base_url}}/societe/card.php?action=create') !== false);
 check('générateur : erreur SQL détectée (DB_ERROR, 200 exigé)', strpos($hurl, 'body not contains "DB_ERROR"') !== false && strpos($hurl, 'HTTP 200') !== false);
 check('liste : tailles de page lues depuis <option name>', $ids('limit') === array('10', '25'));
+// RM3857 — adaptateur Hurl : rapport traduit, URL d'env, suite de manifeste, mode hybride
+use Mmi\TestKit\Hurl\HurlRunner;
+use Mmi\TestKit\Hurl\HurlSuite;
+
+$fx = dirname(__DIR__).'/tests/fixtures/hurl';
+$parsed = HurlRunner::parse(json_decode(file_get_contents($fx.'/report-sample.json'), true), array('/s/ok.hurl', '/s/ko.hurl', '/s/down.hurl', '/s/jamais-joue.hurl'), "error: HTTP connection\n  --> /s/down.hurl:1:5\n   | connexion refusée\n", 3, '/s');
+check('hurl : un fichier réussi = un contrôle OK, requêtes comptées', $parsed[0]['ok'] === true && $parsed[0]['requests'] === 2 && $parsed[0]['file'] === 'ok.hurl');
+check('hurl : assertion en échec → message de Hurl', $parsed[1]['ok'] === false && strpos($parsed[1]['error'], 'Assert failure') === 0);
+check('hurl : erreur d\'exécution → message lu sur stderr', $parsed[2]['ok'] === false && strpos($parsed[2]['error'], 'connexion refusée') !== false);
+check('hurl : fichier absent du rapport → échec, jamais succès silencieux', $parsed[3]['ok'] === false && $parsed[3]['error'] !== '');
+
+$cmd = (new HurlRunner('/bin/hurl'))->command(array('/s/a.hurl'), array('base_url' => 'https://recette.example', 'user' => 'agent'), '/tmp/r', array('jobs' => 0, 'insecure' => true, 'resolve' => array('recette.example:443:127.0.0.1')));
+check('hurl : variables en --variable, --jobs ≥ 1, options passées', in_array('base_url=https://recette.example', $cmd, true) && $cmd[array_search('--jobs', $cmd) + 1] === '1' && in_array('--insecure', $cmd, true) && in_array('recette.example:443:127.0.0.1', $cmd, true));
+check('hurl : aucun secret sur la ligne de commande', strpos(implode(' ', $cmd), 'password') === false);
+
+$exp = HurlRunner::expand(array($fx.'/scenarios', $fx.'/absent'), array('*/sub/*'));
+check('hurl : dossiers développés en .hurl triés, exclusions appliquées', array_map('basename', $exp['files']) === array('a-public.hurl', 'b-session.hurl'));
+check('hurl : chemin introuvable signalé', $exp['missing'] === array($fx.'/absent'));
+$exp = HurlRunner::expand(array($fx.'/scenarios'), array(), array('*/b-*.hurl', '*/c-*.hurl'));
+check('hurl : include ne garde que les motifs donnés', array_map('basename', $exp['files']) === array('b-session.hurl', 'c-fails.hurl'));
+
+$mu = new \Mmi\TestKit\Manifest();
+$mu->data = array('env' => array('url' => 'https://manifeste.example/'), 'suites' => array());
+check('url d\'env : défaut = env.url du manifeste, sans / final', \Mmi\TestKit\Runner::envUrl($mu) === 'https://manifeste.example');
+check('url d\'env : --env-url ou le contrat l\'emporte', \Mmi\TestKit\Runner::envUrl($mu, array('env_url' => 'https://recette-b.example')) === 'https://recette-b.example');
+check('url d\'env : le contrat expose env.url', $contract->url() === 'https://example.test');
+check('suite type: hurl → adaptateur Hurl', \Mmi\TestKit\Runner::suiteClass(array('id' => 'x', 'type' => 'hurl')) === HurlSuite::class);
+check('suite class: → workflow PHP, type inconnu → rien', \Mmi\TestKit\Runner::suiteClass(array('class' => 'A\\B')) === 'A\\B' && \Mmi\TestKit\Runner::suiteClass(array('type' => 'robot')) === '');
+
+$hurlSuite = function (array $suite, array $extra = array(), $ctx = null) {
+	ob_start();
+	$tc = new \Mmi\TestKit\TestCase('hurl', false);
+	$files = (new HurlSuite($ctx !== null ? $ctx : $GLOBALS['hurlCtx'], $tc, $suite))->run($extra);
+	ob_end_clean();
+	return array($tc->summary(), $files);
+};
+$GLOBALS['hurlCtx'] = array('manifest' => array('env' => array('url' => 'http://127.0.0.1:1')));
+putenv('MMI_TEST_HTTP_USER');
+putenv('MMI_TEST_HTTP_PASSWORD');
+list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/scenarios')));
+check('hurl suite : compte de recette absent → avertissement, rien joué', $s['failed'] === 0 && $s['passed'] === 0 && count($s['warnings']) === 1);
+list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/scenarios')), array(), array());
+check('hurl suite : sans URL d\'env → échec', $s['failed'] === 1);
+
+if (HurlRunner::locate() === '') {
+	echo "--  hurl : tests d'exécution sautés (hurl absent : PATH, ~/.local/bin ou MMI_TEST_HURL_BIN)\n";
+} else {
+	$port = 0;
+	$sock = @stream_socket_server('tcp://127.0.0.1:0');
+	if ($sock) {
+		$port = (int) substr(strrchr(stream_socket_get_name($sock, false), ':'), 1);
+		fclose($sock);
+	}
+	$srv = proc_open(array(PHP_BINARY, '-S', '127.0.0.1:'.$port, '-t', $fx.'/www'), array(1 => array('file', '/dev/null', 'w'), 2 => array('file', '/dev/null', 'w')), $pipes);
+	for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) {
+		usleep(100000);
+	}
+	$GLOBALS['hurlCtx'] = array('env_url' => 'http://127.0.0.1:'.$port.'/', 'manifest' => array('env' => array('url' => 'https://ignore.example')));
+	putenv('MMI_TEST_HTTP_USER=agent');
+	putenv('MMI_TEST_HTTP_PASSWORD=fixture-pass');
+
+	list($s, $files) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/scenarios'), 'setup' => 'core/tests/fixtures/hurl/setup-login.hurl'), array('record_id' => '42'));
+	$labels = array();
+	foreach ($s['checks'] as $c) {
+		$labels[$c['label']] = $c['ok'];
+	}
+	check('hurl suite : setup puis un contrôle par fichier', array_keys($labels) === array('setup setup-login.hurl', 'a-public.hurl', 'b-session.hurl', 'sub/c-fails.hurl'));
+	check('hurl suite : cookie du setup repris, variable du PHP passée (mode hybride)', $labels['b-session.hurl'] === true);
+	check('hurl suite : le fichier en échec fait échouer la suite (verdict)', $labels['sub/c-fails.hurl'] === false && $s['ok'] === false && $s['failed'] === 1);
+	check('hurl suite : l\'URL résolue (--env-url/contrat) prime sur le manifeste', $s['meta']['hurl']['url'] === 'http://127.0.0.1:'.$port && $s['meta']['hurl']['requests'] >= 2);
+	check('hurl suite : le secret n\'apparaît nulle part dans le résultat', strpos(json_encode($s), 'fixture-pass') === false);
+
+	list($s) = $hurlSuite(array('files' => 'core/tests/fixtures/hurl/scenarios/a-public.hurl', 'credentials' => false));
+	check('hurl suite : scénario public sans compte (credentials: false) → vert', $s['ok'] === true && $s['passed'] === 1);
+
+	putenv('MMI_TEST_HTTP_PASSWORD=mauvais');
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/scenarios'), 'setup' => 'core/tests/fixtures/hurl/setup-login.hurl'));
+	check('hurl suite : setup en échec → échec, scénarios non joués', $s['failed'] === 1 && count($s['checks']) === 1);
+
+	list($s) = $hurlSuite(array('files' => array('{docroot}/../test/hurl'), 'optional' => true), array(), array('env_url' => 'http://127.0.0.1:'.$port, 'root' => $fx.'/www'));
+	check('hurl suite : scénarios absents de la version testée + optional → avertissement', $s['failed'] === 0 && count($s['warnings']) === 1);
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/inexistant')));
+	check('hurl suite : fichier introuvable → échec', $s['failed'] === 1);
+
+	putenv('MMI_TEST_HURL_BIN=/inexistant/hurl');
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/scenarios')));
+	check('hurl suite : hurl introuvable → échec, pas de faux vert', $s['failed'] === 1);
+	putenv('MMI_TEST_HURL_BIN');
+
+	putenv('MMI_TEST_HTTP_USER');
+	putenv('MMI_TEST_HTTP_PASSWORD');
+	proc_terminate($srv);
+	proc_close($srv);
+}
 
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";
 exit($fails === 0 ? 0 : 1);

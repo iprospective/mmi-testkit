@@ -27,6 +27,9 @@ class TestCase
 	/** @var array<int, array{label: string, ok: bool, got: mixed, want: mixed}> */
 	public $checks = array();
 
+	/** @var array données propres à l'exécuteur de la suite (ex. `hurl` : version, URL, requêtes) — RM3857 */
+	public $meta = array();
+
 	public function __construct($suite, $verbose = false)
 	{
 		$this->suite = $suite;
@@ -82,7 +85,7 @@ class TestCase
 
 	public function summary()
 	{
-		return array(
+		$summary = array(
 			'suite' => $this->suite,
 			'ok' => $this->fails === 0,
 			'checks' => $this->checks,
@@ -93,5 +96,9 @@ class TestCase
 			'warnings' => $this->warnings,
 			'steps' => $this->steps,
 		);
+		if ($this->meta) {
+			$summary['meta'] = $this->meta;
+		}
+		return $summary;
 	}
 }

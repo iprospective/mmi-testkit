@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+// Déprécié (RM3857) : écrire les parcours en Hurl — docs/hurl.md.
 require dirname(__DIR__).'/src/Autoload.php';
 use Mmi\TestKit\Http\Client;
 use Mmi\TestKit\Http\GestureRunner;

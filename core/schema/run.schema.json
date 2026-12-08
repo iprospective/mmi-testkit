@@ -274,6 +274,11 @@
             "items": {
               "type": "string"
             }
+          },
+          "meta": {
+            "type": "object",
+            "description": "Données propres à l'exécuteur de la suite. `hurl` (RM3857) : version, url, files, requests, duration_ms, exit_code.",
+            "additionalProperties": true
           }
         },
         "additionalProperties": true

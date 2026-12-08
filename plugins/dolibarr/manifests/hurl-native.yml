@@ -1,0 +1,31 @@
+# Scénarios Hurl NATIFS de Dolibarr (test/hurl/, livrés depuis la v23), rejoués sur un env TestKit (RM3857).
+#
+# But : voir ce que nos modules et notre configuration cassent dans un parcours standard. Un échec n'est pas
+# forcément un défaut de l'env : c'est un ÉCART à analyser (voir docs/hurl.md § Écarts).
+#
+#   php core/bin/mmi-test --manifest=plugins/dolibarr/manifests/hurl-native.yml \
+#     --dolibarr-root=<htdocs> --env=<env> --env-url=<url> --task=RM<id>
+#
+# Les scénarios natifs écrivent `http://{{hostnport}}/…` : `host` (URL sans schéma) est fourni par TestKit, et
+# `location: true` suit la redirection vers https des recettes publiques. Sélection du run.sh de Dolibarr : 00* sans
+# authentification, puis gui/**/10* après connexion ; les scénarios API à clé (api/**/10*) ne sont pas joués.
+site: dolibarr-native-hurl
+env:
+  name: dolibarr-native-hurl
+suites:
+  - id: dolibarr_hurl_public
+    type: hurl
+    credentials: false
+    optional: true
+    location: true
+    files: ["{docroot}/../test/hurl"]
+    include: ["*/00*.hurl"]
+    variables: { hostnport: "{host}" }
+  - id: dolibarr_hurl_gui
+    type: hurl
+    optional: true
+    location: true
+    setup: "{docroot}/../test/hurl/gui/save_login_cookie.hurl"
+    files: ["{docroot}/../test/hurl/gui"]
+    include: ["*/10*.hurl"]
+    variables: { hostnport: "{host}", username: "{user}" }

@@ -1,6 +1,7 @@
 <?php
 namespace Mmi\TestKit;
 
+use Mmi\TestKit\Hurl\HurlSuite;
 use Mmi\TestKit\Knowledge\KnowledgeClient;
 use Mmi\TestKit\Security\Redactor;
 
@@ -57,6 +58,7 @@ class Runner
 
 		$ctx = Bootstrap::boot($dolibarrRoot);
 		$ctx['manifest'] = $manifest->data;
+		$ctx['env_url'] = self::envUrl($manifest, $options);
 		$db = $ctx['db'];
 
 		// Les fichiers générés (PDF, exports) sont partagés avec le serveur web.
@@ -82,9 +84,11 @@ class Runner
 
 			Interruption::suite($id);
 			$test = new TestCase($id, $verbose);
-			$class = isset($suite['class']) ? (string) $suite['class'] : '';
+			$class = self::suiteClass($suite);
 			if ($class === '' || !class_exists($class)) {
-				$test->fail($id, 'classe de workflow introuvable : '.$class);
+				$test->fail($id, $class === '' && isset($suite['type'])
+					? 'type de suite inconnu : '.$suite['type'].' (connus : hurl)'
+					: 'classe de workflow introuvable : '.$class);
 			} else {
 				$test->etape($id);
 				try {
@@ -152,6 +156,40 @@ class Runner
 				'ok' => ($totalFailed === 0),
 			),
 		));
+	}
+
+	/**
+	 * La classe qui exécute une suite : `class:` (workflow PHP), ou l'adaptateur de son `type:` (RM3857).
+	 *
+	 * @param array $suite
+	 * @return string '' si ni l'un ni l'autre
+	 */
+	public static function suiteClass(array $suite)
+	{
+		if (isset($suite['class']) && (string) $suite['class'] !== '') {
+			return (string) $suite['class'];
+		}
+		$types = array('hurl' => HurlSuite::class);
+		$type = isset($suite['type']) ? (string) $suite['type'] : '';
+		return isset($types[$type]) ? $types[$type] : '';
+	}
+
+	/**
+	 * L'URL de l'env testé (RM3846/RM3857) : celle que l'appelant donne (`--env-url`, ou l'URL du contrat d'env),
+	 * sinon `env.url` du manifeste. Comme pour le nom (RM3837), un manifeste sert plusieurs recettes : les suites HTTP
+	 * doivent viser l'env réellement testé.
+	 *
+	 * @param Manifest $manifest
+	 * @param array    $options
+	 * @return string sans « / » final, '' si inconnue
+	 */
+	public static function envUrl(Manifest $manifest, array $options = array())
+	{
+		$url = isset($options['env_url']) ? trim((string) $options['env_url']) : '';
+		if ($url === '' && isset($manifest->data['env']['url'])) {
+			$url = trim((string) $manifest->data['env']['url']);
+		}
+		return rtrim($url, '/');
 	}
 
 	/**

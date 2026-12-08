@@ -15,6 +15,12 @@ knowledge:
   snapshot: plugins/dolibarr/knowledge/20.0-mmi-tests.json
   required: true
 suites:
+  # RM3857 : suites HTTP en Hurl, AVANT les suites CLI — leurs écritures sont commitées par le serveur web
+  - id: http_security
+    type: hurl
+    files: [plugins/dolibarr/hurl/security]
+  - id: hurl_order
+    class: Mmi\TestKit\Workflows\HurlOrder
   - id: http_business
     class: Mmi\TestKit\Workflows\HttpBusiness
   - id: sales_chain
@@ -152,5 +158,3 @@ suites:
     class: Mmi\TestKit\Workflows\ModuleContract
     module: mmiyounited
     descriptor: modMMIYounited
-  - id: http_security
-    class: Mmi\TestKit\Workflows\HttpSecurity
