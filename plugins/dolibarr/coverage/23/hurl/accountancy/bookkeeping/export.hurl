@@ -2,20 +2,8 @@
 # Ne pas éditer : régénérer. Compte : {"sort":10,"filter":13,"column":14,"mass_action":0,"button":1,"limit":10}
 # Boutons non cliqués (action à effet) : accountancy/bookkeeping/export.php?action=export_file
 # Filtres non générés (date décomposée ou sans valeur) : search_date_start, search_date_end, search_accountancy_code_start, search_accountancy_code_end, search_date_export_start, search_date_export_end
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/accountancy/bookkeeping/export.php

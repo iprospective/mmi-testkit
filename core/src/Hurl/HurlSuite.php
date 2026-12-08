@@ -25,7 +25,9 @@ use Mmi\TestKit\TestCase;
  *   user      MMI_TEST_HTTP_USER
  *   password  MMI_TEST_HTTP_PASSWORD, passé en SECRET : jamais sur la ligne de commande, masqué par Hurl
  * Dans `files`, `setup`, `exclude` et les valeurs de `variables` : {testkit} (racine TestKit), {docroot} (racine web
- * de l'application testée), {base_url}, {host}, {user}.
+ * de l'application testée), {base_url}, {host}, {user}, {app_version} (version de l'application testée) et {app_major}
+ * (sa version majeure : « 25 ») — RM3860 : `files: [plugins/dolibarr/coverage/{app_major}/hurl]` joue les scénarios
+ * générés pour la version testée, et elle seule.
  *
  * Mode hybride : un workflow PHP construit la suite et appelle `run($variables)` avec les ids de ses fixtures, puis
  * vérifie l'état final en base. Voir plugins/dolibarr/workflows/HurlOrder.php.
@@ -102,6 +104,8 @@ class HurlSuite
 			'{base_url}' => $url,
 			'{host}' => preg_replace('#^[a-z][a-z0-9+.-]*://#i', '', $url),
 			'{user}' => $user,
+			'{app_version}' => self::appVersion($this->ctx),
+			'{app_major}' => self::appMajor(self::appVersion($this->ctx)),
 		);
 
 		$variables = array('base_url' => $url, 'host' => $subst['{host}'], 'user' => $user);
@@ -275,7 +279,12 @@ class HurlSuite
 	{
 		$dirs = array();
 		foreach ($this->listOf('files') as $path) {
-			$abs = $this->path(strtr((string) $path, array('{testkit}' => self::testkitRoot(), '{docroot}' => isset($this->ctx['root']) ? rtrim((string) $this->ctx['root'], '/') : '')));
+			$abs = $this->path(strtr((string) $path, array(
+				'{testkit}' => self::testkitRoot(),
+				'{docroot}' => isset($this->ctx['root']) ? rtrim((string) $this->ctx['root'], '/') : '',
+				'{app_version}' => self::appVersion($this->ctx),
+				'{app_major}' => self::appMajor(self::appVersion($this->ctx)),
+			)));
 			$dirs[] = is_dir($abs) ? $abs : dirname($abs);
 		}
 		if (count($dirs) === 1) {
@@ -288,6 +297,32 @@ class HurlSuite
 			}
 		}
 		return $common;
+	}
+
+	/**
+	 * Version de l'application testée : `app_version` du contexte, sinon la constante DOL_VERSION de l'application chargée
+	 * par le Runner (RM3860).
+	 *
+	 * @param array $ctx
+	 * @return string
+	 */
+	public static function appVersion(array $ctx)
+	{
+		if (isset($ctx['app_version']) && (string) $ctx['app_version'] !== '') {
+			return (string) $ctx['app_version'];
+		}
+		return defined('DOL_VERSION') ? (string) constant('DOL_VERSION') : '';
+	}
+
+	/**
+	 * Version majeure : « 25.0.0-beta » → « 25 » ; vide si la version est inconnue.
+	 *
+	 * @param string $version
+	 * @return string
+	 */
+	public static function appMajor($version)
+	{
+		return preg_match('/^(\d+)/', (string) $version, $m) ? $m[1] : '';
 	}
 
 	private function label($path)

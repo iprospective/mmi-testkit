@@ -1,20 +1,8 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de recruitment/recruitmentjobposition_list.php — Dolibarr 25.0.0-beta
 # Ne pas éditer : régénérer. Compte : {"sort":7,"filter":8,"column":19,"mass_action":1,"button":3,"limit":10}
 # Filtres non générés (date décomposée ou sans valeur) : search_date_planned_dtstart, search_date_planned_dtend
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/recruitment/recruitmentjobposition_list.php

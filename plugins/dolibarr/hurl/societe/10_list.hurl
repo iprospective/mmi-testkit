@@ -1,13 +1,13 @@
 # Liste des tiers (societe/list.php) — RM3860, étape 2, écrit À LA MAIN depuis la carte de couverture.
 #
-# Pré-requis : jeu de données `plugins/dolibarr/scripts/fixtures-societe-list.php <htdocs> create`
+# Jeu de données : `plugins/dolibarr/scripts/fixtures-societe-list.php <htdocs> create` (posé par le workflow)
 #   6 tiers ZZTK (Delta est clos), catégorie client « ZZTK cat » et commercial sur Alpha et Echo.
 #   Codes postaux : Foxtrot 06006 < Charlie 13003 < Delta 33004 < Echo 59005 < Bravo 69002 < Alpha 75001.
 #   Tous les appels filtrent `search_nom=ZZTK` : le test ne voit que son jeu de données.
 #
-# Lancer :
-#   HURL_SECRET_password=… hurl --test --variable base_url=http://dolibarr.example --variable user=karl \
-#     [--resolve dolibarr.example:80:127.0.0.1] plugins/dolibarr/hurl/societe/10_list.hurl
+# Lancer : par mmi-test, suite `societe_list` (workflow hybride Mmi\TestKit\Workflows\SocieteList) — PHP pose le jeu
+#   de données, Hurl joue ce scénario après le `setup` plugins/dolibarr/hurl/session/login.hurl (cookie de session),
+#   PHP retire le jeu. Le scénario ne se connecte pas lui-même. Manifeste : plugins/dolibarr/manifests/coverage-lists.yml
 #
 # Couvre : chaque tri dans les deux sens, chaque filtre, puis pour CHAQUE filtre un clic sur un tri
 # (le lien du tri doit garder le filtre, la page triée aussi), une soumission réelle du formulaire,
@@ -16,21 +16,6 @@
 #
 # Contrôle commun à chaque page : aucune erreur PHP rendue, aucune erreur Dolibarr affichée. On ne
 # cherche PAS « Warning: » nu : la page contient ce mot dans un commentaire JavaScript (faux positif).
-
-# ─── Connexion ────────────────────────────────────────────────────────────────────────────────
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
 
 # ─── Page de base ─────────────────────────────────────────────────────────────────────────────
 GET {{base_url}}/societe/list.php?search_nom=ZZTK

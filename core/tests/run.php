@@ -215,6 +215,42 @@ check('générateur : date et opérateur listés non testés, jamais appelés', 
 check('générateur : bouton javascript jamais appelé', strpos($hurl, 'javascript:') === false && strpos($hurl, 'js:Nouveau') !== false);
 check('générateur : bouton à effet non cliqué, création cliquée', strpos($hurl, 'GET {{base_url}}/societe/list.php?action=checklastversion') === false && strpos($hurl, 'GET {{base_url}}/societe/card.php?action=create') !== false);
 check('générateur : erreur SQL détectée (DB_ERROR, 200 exigé)', strpos($hurl, 'body not contains "DB_ERROR"') !== false && strpos($hurl, 'HTTP 200') !== false);
+// Alignement sur l'adaptateur Hurl (RM3857) : la session vient du `setup` de la suite, pas du scénario.
+check('générateur : aucune connexion dans le scénario (setup de la suite)', strpos($hurl, 'actionlogin: login') === false && strpos($hurl, 'POST {{base_url}}/index.php') === false && strpos($hurl, 'session/login.hurl') !== false);
+check('générateur : session perdue = échec (formulaire de connexion refusé)', substr_count($hurl, "count(//input[@name='actionlogin'])\" == 0") >= 2);
+$round = \Mmi\TestKit\Coverage\CoverageMap::fromArray(json_decode(json_encode($lmap->toArray()), true));
+check('carte : relue depuis son JSON, même carte et même scénario', $round->toArray() === $lmap->toArray() && (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator())->generate($round) === $hurl);
+$threw = false;
+try { \Mmi\TestKit\Coverage\CoverageMap::fromArray(array('tool' => 'x', 'page' => 'p', 'elements' => array(array('kind' => 'inconnu', 'id' => 'a')))); } catch (\InvalidArgumentException $e) { $threw = true; }
+check('carte : JSON invalide refusé (kind inconnu)', $threw);
+$covDir = dirname(__DIR__, 2).'/plugins/dolibarr/coverage';
+$withLogin = array();
+$scenarios = 0;
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($covDir, FilesystemIterator::SKIP_DOTS)) as $f) {
+	if (substr($f->getFilename(), -5) === '.hurl') {
+		$scenarios++;
+		if (strpos(file_get_contents($f->getPathname()), 'actionlogin: login') !== false) {
+			$withLogin[] = substr($f->getPathname(), strlen($covDir) + 1);
+		}
+	}
+}
+check('scénarios générés commités : aucun ne se connecte lui-même ('.$scenarios.' fichiers)', $scenarios > 0 && $withLogin === array());
+$missing = array();
+foreach (glob($covDir.'/*/pages.txt') as $pages) {
+	$v = basename(dirname($pages));
+	foreach (file($pages, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $page) {
+		if ($page[0] !== '#' && is_file($covDir.'/'.$v.'/maps/'.preg_replace('/\.php$/', '', $page).'.json') && !is_file($covDir.'/'.$v.'/hurl/'.preg_replace('/\.php$/', '', $page).'.hurl')) {
+			$missing[] = $v.'/'.$page;
+		}
+	}
+}
+check('scénarios générés commités : une carte = un scénario, par version', $missing === array());
+check('version : majeure lue de la version complète', \Mmi\TestKit\Hurl\HurlSuite::appMajor('25.0.0-beta') === '25' && \Mmi\TestKit\Hurl\HurlSuite::appMajor('') === '');
+check('version : app_version du contexte prioritaire', \Mmi\TestKit\Hurl\HurlSuite::appVersion(array('app_version' => '23.0.1')) === '23.0.1');
+check('liste des tiers : 10_list partout, 25_list_v25 à partir de la 25', \Mmi\TestKit\Workflows\SocieteList::scenarios('24.0.3') === array('societe/10_list.hurl') && \Mmi\TestKit\Workflows\SocieteList::scenarios('25.0.0-beta') === array('societe/10_list.hurl', 'societe/25_list_v25.hurl'));
+foreach (array('10_list.hurl', '25_list_v25.hurl') as $f) {
+	check('liste des tiers : '.$f.' ne se connecte pas lui-même', strpos(file_get_contents(dirname(__DIR__, 2).'/plugins/dolibarr/hurl/societe/'.$f), 'actionlogin: login') === false);
+}
 check('liste : tailles de page lues depuis <option name>', $ids('limit') === array('10', '25'));
 // RM3857 — adaptateur Hurl : rapport traduit, URL d'env, suite de manifeste, mode hybride
 use Mmi\TestKit\Hurl\HurlRunner;
@@ -297,6 +333,17 @@ if (HurlRunner::locate() === '') {
 
 	list($s) = $hurlSuite(array('files' => array('{docroot}/../test/hurl'), 'optional' => true), array(), array('env_url' => 'http://127.0.0.1:'.$port, 'root' => $fx.'/www'));
 	check('hurl suite : scénarios absents de la version testée + optional → avertissement', $s['failed'] === 0 && count($s['warnings']) === 1);
+	// RM3860 : {app_major} choisit les scénarios de la version testée ; le setup donne la session.
+	putenv('MMI_TEST_HTTP_PASSWORD=fixture-pass');
+	$vctx = array('env_url' => 'http://127.0.0.1:'.$port, 'app_version' => '7.2.0');
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/versions/{app_major}'), 'setup' => 'core/tests/fixtures/hurl/setup-login.hurl'), array(), $vctx);
+	$labels = array();
+	foreach ($s['checks'] as $c) {
+		$labels[$c['label']] = $c['ok'];
+	}
+	check('hurl suite : {app_major} → seuls les scénarios de la version testée, session du setup', $labels === array('setup setup-login.hurl' => true, 'list.hurl' => true) && $s['ok'] === true);
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/versions/{app_major}'), 'optional' => true), array(), array('env_url' => 'http://127.0.0.1:'.$port, 'app_version' => '9.0'));
+	check('hurl suite : version sans scénarios + optional → avertissement, pas de faux vert', $s['failed'] === 0 && $s['passed'] === 0 && count($s['warnings']) === 1);
 	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/inexistant')));
 	check('hurl suite : fichier introuvable → échec', $s['failed'] === 1);
 

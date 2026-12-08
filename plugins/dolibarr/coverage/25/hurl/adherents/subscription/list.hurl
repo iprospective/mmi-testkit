@@ -1,20 +1,8 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de adherents/subscription/list.php — Dolibarr 25.0.0-beta
 # Ne pas éditer : régénérer. Compte : {"sort":10,"filter":12,"column":13,"mass_action":1,"button":4,"limit":10}
 # Filtres non générés (date décomposée ou sans valeur) : search_dateadh_start, search_dateadh_end, search_datef_start, search_datef_end
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/adherents/subscription/list.php

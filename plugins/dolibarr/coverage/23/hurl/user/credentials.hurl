@@ -1,20 +1,8 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de user/credentials.php — Dolibarr 23.0.4
 # Ne pas éditer : régénérer. Compte : {"sort":1,"filter":1,"column":0,"mass_action":0,"button":1,"limit":0}
 # Boutons non cliqués (action à effet) : user/credentials.php?action=addtotp
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/user/credentials.php

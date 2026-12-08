@@ -82,6 +82,33 @@ class CoverageMap
 		return array_merge($this->meta, array('counts' => $this->counts(), 'elements' => $this->elements()));
 	}
 
+	/**
+	 * Relit une carte écrite par toArray() (JSON commité) : régénérer ses scénarios sans recette. Les libellés sont
+	 * repris tels quels (déjà nettoyés à l'extraction) ; les comptes sont recalculés.
+	 *
+	 * @param array $data
+	 * @return self
+	 */
+	public static function fromArray(array $data)
+	{
+		if (!isset($data['tool'], $data['page']) || !isset($data['elements']) || !is_array($data['elements'])) {
+			throw new \InvalidArgumentException('carte invalide : tool, page et elements requis');
+		}
+		$meta = $data;
+		unset($meta['schema'], $meta['tool'], $meta['page'], $meta['counts'], $meta['elements']);
+		$map = new self($data['tool'], $data['page'], $meta);
+		foreach ($data['elements'] as $e) {
+			if (!isset($e['kind'], $e['id']) || !in_array($e['kind'], self::KINDS, true) || trim((string) $e['id']) === '') {
+				throw new \InvalidArgumentException('élément de carte invalide : '.json_encode($e));
+			}
+			$key = $e['kind'].':'.trim((string) $e['id']);
+			if (!isset($map->elements[$key])) {
+				$map->elements[$key] = $e;
+			}
+		}
+		return $map;
+	}
+
 	/** Libellé lisible : entités décodées, espaces normalisés. */
 	public static function clean($text)
 	{

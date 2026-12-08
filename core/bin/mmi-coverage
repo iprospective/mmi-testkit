@@ -8,6 +8,8 @@
  *   mmi-coverage --tool=dolibarr --base-url=URL --pages-file=LISTE \
  *                --out-maps=DIR [--out-hurl=DIR]                              # lot : une session, N pages
  *
+ *   mmi-coverage --tool=dolibarr --from-maps=DIR --out-hurl=DIR                 # régénère les scénarios
+ *                                                                              # depuis des cartes (hors ligne)
  * En lot, chaque page donne <DIR>/<page>.json (carte) et, avec --out-hurl, <DIR>/<page>.hurl
  * (scénario généré depuis la carte de CETTE version). Une page inaccessible est signalée et sautée.
  * Identifiants : MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD (jamais en argument).
@@ -19,10 +21,36 @@ use Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator;
 use Mmi\TestKit\Plugins\Dolibarr\Coverage\ListPageExtractor;
 use Mmi\TestKit\Plugins\Dolibarr\Coverage\PageFetcher;
 
-$o = getopt('', array('tool:', 'base-url:', 'page:', 'html:', 'format:', 'insecure', 'pages-file:', 'out-maps:', 'out-hurl:'));
+$o = getopt('', array('tool:', 'base-url:', 'page:', 'html:', 'format:', 'insecure', 'pages-file:', 'out-maps:', 'out-hurl:', 'from-maps:'));
 $tool = isset($o['tool']) ? $o['tool'] : 'dolibarr';
 $format = isset($o['format']) ? $o['format'] : 'summary';
 $batch = isset($o['pages-file']);
+
+// Régénération hors ligne : cartes commitées → scénarios (après une évolution du générateur, sans recette).
+if (isset($o['from-maps'])) {
+	if ($tool !== 'dolibarr' || empty($o['out-hurl']) || !is_dir($o['from-maps'])) {
+		fwrite(STDERR, "usage: mmi-coverage --tool=dolibarr --from-maps=DIR --out-hurl=DIR\n");
+		exit(2);
+	}
+	$gen = new ListHurlGenerator();
+	$root = rtrim($o['from-maps'], '/');
+	$done = 0;
+	$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+	$files = array();
+	foreach ($it as $f) {
+		if (substr($f->getPathname(), -5) === '.json') {
+			$files[] = $f->getPathname();
+		}
+	}
+	sort($files);
+	foreach ($files as $file) {
+		$map = \Mmi\TestKit\Coverage\CoverageMap::fromArray(json_decode(file_get_contents($file), true));
+		write(rtrim($o['out-hurl'], '/').substr($file, strlen($root), -5).'.hurl', $gen->generate($map));
+		$done++;
+	}
+	echo "$done scénario(s) régénéré(s) depuis $root\n";
+	exit(0);
+}
 if ($tool !== 'dolibarr'
 	|| (!$batch && empty($o['page']))
 	|| ($batch && (empty($o['out-maps']) || empty($o['base-url'])))

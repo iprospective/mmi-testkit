@@ -16,6 +16,10 @@ use Mmi\TestKit\Coverage\CoverageMap;
  *   - chaque filtre : la valeur saisie est réaffichée ; puis un CLIC sur un tri — le lien porte
  *     le filtre et la page triée l'affiche toujours (bugs « filtre perdu après tri »).
  * L'exactitude des tris et des filtres demande un jeu de données : scénarios écrits à la main.
+ *
+ * Pas de connexion dans le scénario : il se joue comme suite `type: hurl` de mmi-test (RM3857), dont le `setup`
+ * (plugins/dolibarr/hurl/session/login.hurl) pose le cookie de session. Une session perdue fait échouer chaque requête
+ * (contrôle « pas de formulaire de connexion »).
  */
 class ListHurlGenerator
 {
@@ -29,8 +33,9 @@ class ListHurlGenerator
 		$out = array();
 		$out[] = '# GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de '.$page.' — Dolibarr '.(isset($d['version']) ? $d['version'] : '?');
 		$out[] = '# Ne pas éditer : régénérer. Compte : '.json_encode($d['counts']);
+		$out[] = '# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du';
+		$out[] = '# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.';
 		$out[] = '';
-		$out[] = $this->login();
 		$out[] = '# Page de base';
 		$out[] = 'GET {{base_url}}/'.$page;
 		$out[] = $this->ok();
@@ -86,26 +91,6 @@ class ListHurlGenerator
 			array_splice($out, 2, 0, array('# Boutons non cliqués (action à effet) : '.implode(', ', $unsafe)));
 		}
 		return implode("\n", $out)."\n";
-	}
-
-	private function login()
-	{
-		return implode("\n", array(
-			'GET {{base_url}}/index.php',
-			'HTTP 200',
-			'[Captures]',
-			'token: xpath "string(//input[@name=\'token\']/@value)"',
-			'',
-			'POST {{base_url}}/index.php',
-			'[FormParams]',
-			'token: {{token}}',
-			'actionlogin: login',
-			'loginfunction: loginfunction',
-			'username: {{user}}',
-			'password: {{password}}',
-			'HTTP *',
-			'',
-		));
 	}
 
 	/** Contrôles communs : 200 (une erreur SQL répond 202), pas d'erreur PHP/SQL/Dolibarr, session ouverte. */

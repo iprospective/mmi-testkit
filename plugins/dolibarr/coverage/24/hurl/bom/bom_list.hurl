@@ -1,20 +1,8 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de bom/bom_list.php — Dolibarr 24.0.4
 # Ne pas éditer : régénérer. Compte : {"sort":6,"filter":6,"column":18,"mass_action":3,"button":3,"limit":10}
 # Filtres non générés (date décomposée ou sans valeur) : search_fk_product
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/bom/bom_list.php

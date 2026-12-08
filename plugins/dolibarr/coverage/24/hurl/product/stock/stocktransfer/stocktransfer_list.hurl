@@ -1,20 +1,8 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de product/stock/stocktransfer/stocktransfer_list.php — Dolibarr 24.0.4
 # Ne pas éditer : régénérer. Compte : {"sort":10,"filter":14,"column":19,"mass_action":1,"button":1,"limit":10}
 # Filtres non générés (date décomposée ou sans valeur) : search_fk_warehouse_source, search_fk_warehouse_destination, search_date_prevue_depart_dtstart, search_date_prevue_depart_dtend, search_date_reelle_depart_dtstart, search_date_reelle_depart_dtend, search_date_prevue_arrivee_dtstart, search_date_prevue_arrivee_dtend, search_date_reelle_arrivee_dtstart, search_date_reelle_arrivee_dtend
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/product/stock/stocktransfer/stocktransfer_list.php

@@ -1,19 +1,7 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de admin/mails_senderprofile_list.php — Dolibarr 22.0.5
 # Ne pas éditer : régénérer. Compte : {"sort":5,"filter":5,"column":7,"mass_action":0,"button":1,"limit":10}
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/admin/mails_senderprofile_list.php

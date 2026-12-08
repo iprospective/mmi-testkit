@@ -1,19 +1,7 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de compta/prelevement/list.php — Dolibarr 22.0.5
 # Ne pas éditer : régénérer. Compte : {"sort":6,"filter":4,"column":0,"mass_action":0,"button":2,"limit":10}
-
-GET {{base_url}}/index.php
-HTTP 200
-[Captures]
-token: xpath "string(//input[@name='token']/@value)"
-
-POST {{base_url}}/index.php
-[FormParams]
-token: {{token}}
-actionlogin: login
-loginfunction: loginfunction
-username: {{user}}
-password: {{password}}
-HTTP *
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
 # Page de base
 GET {{base_url}}/compta/prelevement/list.php
