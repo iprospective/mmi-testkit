@@ -70,5 +70,6 @@ HTTP *
 GET {{base_url}}/commande/card.php?id={{order_id}}
 HTTP 200
 [Asserts]
-body not contains "DB_ERROR"
+# en échec, Hurl affiche la ligne de l'erreur SQL (pas le début de la page)
+regex /([^\n]{0,200}DB_ERROR[^\n]{0,300})/ not exists
 xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
