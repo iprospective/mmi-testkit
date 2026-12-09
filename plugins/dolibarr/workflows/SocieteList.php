@@ -52,6 +52,21 @@ class SocieteList
 		return $files;
 	}
 
+	/**
+	 * Filtre commercial de la liste des tiers selon la version : multisélection `search_sale[]` depuis Dolibarr 21,
+	 * sélecteur simple `search_sale` avant (GETPOSTINT) — un `search_sale[]` y est ignoré et la liste n'est pas filtrée.
+	 *
+	 * @param string $version
+	 * @return array{sale_param: string, sale_query: string}
+	 */
+	public static function saleFilter($version)
+	{
+		if ($version !== '' && version_compare($version, '21.0.0-alpha', '<')) {
+			return array('sale_param' => 'search_sale', 'sale_query' => 'search_sale');
+		}
+		return array('sale_param' => 'search_sale[]', 'sale_query' => 'search_sale%5B%5D');
+	}
+
 	public function run()
 	{
 		$t = $this->test;
@@ -85,7 +100,7 @@ class SocieteList
 				'insecure' => !empty($this->suite['insecure']),
 				'resolve' => isset($this->suite['resolve']) ? $this->suite['resolve'] : array(),
 			));
-			$suite->run(array('saleid' => (string) $saleid));
+			$suite->run(array_merge(array('saleid' => (string) $saleid), self::saleFilter(HurlSuite::appVersion($this->ctx))));
 		} finally {
 			$t->etape('3. retrait du jeu de données');
 			$this->fixtures($root, 'purge');

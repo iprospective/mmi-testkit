@@ -247,6 +247,7 @@ foreach (glob($covDir.'/*/pages.txt') as $pages) {
 check('scénarios générés commités : une carte = un scénario, par version', $missing === array());
 check('version : majeure lue de la version complète', \Mmi\TestKit\Hurl\HurlSuite::appMajor('25.0.0-beta') === '25' && \Mmi\TestKit\Hurl\HurlSuite::appMajor('') === '');
 check('version : app_version du contexte prioritaire', \Mmi\TestKit\Hurl\HurlSuite::appVersion(array('app_version' => '23.0.1')) === '23.0.1');
+check('liste des tiers : filtre commercial simple jusqu\'à la 20, multisélection à partir de la 21', \Mmi\TestKit\Workflows\SocieteList::saleFilter('20.0.4') === array('sale_param' => 'search_sale', 'sale_query' => 'search_sale') && \Mmi\TestKit\Workflows\SocieteList::saleFilter('21.0.0') === array('sale_param' => 'search_sale[]', 'sale_query' => 'search_sale%5B%5D'));
 check('liste des tiers : 10_list partout, 25_list_v25 à partir de la 25', \Mmi\TestKit\Workflows\SocieteList::scenarios('24.0.3') === array('societe/10_list.hurl') && \Mmi\TestKit\Workflows\SocieteList::scenarios('25.0.0-beta') === array('societe/10_list.hurl', 'societe/25_list_v25.hurl'));
 foreach (array('10_list.hurl', '25_list_v25.hurl') as $f) {
 	check('liste des tiers : '.$f.' ne se connecte pas lui-même', strpos(file_get_contents(dirname(__DIR__, 2).'/plugins/dolibarr/hurl/societe/'.$f), 'actionlogin: login') === false);

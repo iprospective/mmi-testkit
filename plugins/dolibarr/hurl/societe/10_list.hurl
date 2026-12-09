@@ -4,7 +4,9 @@
 #   6 tiers ZZTK (Delta est clos), catégorie client « ZZTK cat » et commercial sur Alpha et Echo.
 #   Codes postaux : Foxtrot 06006 < Charlie 13003 < Delta 33004 < Echo 59005 < Bravo 69002 < Alpha 75001.
 #   Tous les appels filtrent `search_nom=ZZTK` : le test ne voit que son jeu de données.
-#   Variable `saleid` : id du compte de recette (le commercial du jeu), fournie par le workflow SocieteList.
+#   Variables fournies par le workflow SocieteList : `saleid` (id du compte de recette, commercial du jeu) ;
+#   `sale_param` / `sale_query` : filtre commercial `search_sale[]` (multisélection, Dolibarr 21+) ou `search_sale`
+#   (sélecteur simple, ≤ 20) — sa forme en paramètre d'URL.
 #
 # Lancer : par mmi-test, suite `societe_list` (workflow hybride Mmi\TestKit\Workflows\SocieteList) — PHP pose le jeu
 #   de données, Hurl joue ce scénario après le `setup` plugins/dolibarr/hurl/session/login.hurl (cookie de session),
@@ -276,8 +278,8 @@ HTTP 200
 [Asserts]
 xpath "count(//tr[@data-rowid])" == 5
 
-# search_sale[] (multisélection) : le compte de recette, commercial d'Alpha et Echo (saleid : variable du workflow).
-GET {{base_url}}/societe/list.php?search_nom=ZZTK&search_sale%5B%5D={{saleid}}
+# Filtre commercial : le compte de recette, commercial d'Alpha et Echo.
+GET {{base_url}}/societe/list.php?search_nom=ZZTK&{{sale_query}}={{saleid}}
 HTTP 200
 [Asserts]
 xpath "count(//tr[@data-rowid])" == 2
@@ -290,7 +292,7 @@ GET {{base_url}}{{sort_link}}
 HTTP 200
 [Asserts]
 xpath "count(//tr[@data-rowid])" == 2
-xpath "count(//select[@name='search_sale[]']/option[@selected])" == 1
+xpath "count(//select[@name='{{sale_param}}']/option[@selected])" == 1
 
 # ─── Combinaison réelle : formulaire soumis (POST + jeton), puis clic sur un tri ──────────────
 GET {{base_url}}/societe/list.php
