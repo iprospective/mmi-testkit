@@ -29,6 +29,12 @@ les droits des modules activés (un admin sans droit de module reçoit « Access
 denied » sur certaines fiches) et met à jour
 le mot de passe. Réserver ce compte à la recette.
 
+En CI, le job manuel `recette-account` fait la même chose sur le runner
+`dolibarr-recette`, avec les variables CI `MMI_TEST_HTTP_USER` /
+`MMI_TEST_HTTP_PASSWORD` : le secret ne sort pas de la CI. Pipeline lancé avec
+`RUN_RECETTE_ACCOUNT=1` et `DOLIBARR_ROOT` ; le job refuse un docroot hors
+`dolibarr-test`.
+
 ## Workflow
 
 Le manifeste v20 contient :

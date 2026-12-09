@@ -72,6 +72,24 @@ integration:
       - reports/
     expire_in: 30 days
 
+# RM3857 (choix B, Mathieu, 09/12) : (re)synchroniser le compte HTTP de recette avec les variables CI
+# MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD. Le secret ne sort jamais de la CI : il est lu ici, dans
+# l'environnement du job, et transmis au script par l'environnement (jamais en argument ni dans la trace).
+recette-account:
+  stage: test
+  tags:
+    - dolibarr-recette
+  rules:
+    - if: '$RUN_RECETTE_ACCOUNT == "1"'
+      when: manual
+  script:
+    - test -n "$DOLIBARR_ROOT"
+    - test -n "$MMI_TEST_HTTP_USER"
+    - test -n "$MMI_TEST_HTTP_PASSWORD"
+    # recette uniquement : un docroot hors dolibarr-test est refusé
+    - case "$DOLIBARR_ROOT" in */dolibarr-test/*) ;; *) echo "refus - docroot hors recette" >&2; exit 1 ;; esac
+    - php -d xdebug.mode=off plugins/dolibarr/scripts/create-test-user.php "$DOLIBARR_ROOT"
+
 package:
   stage: package
   rules:
