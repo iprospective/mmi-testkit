@@ -79,7 +79,7 @@ if ($catId <= 0) {
 }
 
 $sales = new User($db);
-$salesLogin = getenv('MMI_TEST_HTTP_USER') ?: 'karl';
+$salesLogin = (string) getenv('MMI_TEST_HTTP_USER');
 $salesId = $sales->fetch(0, $salesLogin) > 0 ? (int) $sales->id : 0;
 
 $made = 0;

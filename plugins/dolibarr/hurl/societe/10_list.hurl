@@ -4,6 +4,7 @@
 #   6 tiers ZZTK (Delta est clos), catégorie client « ZZTK cat » et commercial sur Alpha et Echo.
 #   Codes postaux : Foxtrot 06006 < Charlie 13003 < Delta 33004 < Echo 59005 < Bravo 69002 < Alpha 75001.
 #   Tous les appels filtrent `search_nom=ZZTK` : le test ne voit que son jeu de données.
+#   Variable `saleid` : id du compte de recette (le commercial du jeu), fournie par le workflow SocieteList.
 #
 # Lancer : par mmi-test, suite `societe_list` (workflow hybride Mmi\TestKit\Workflows\SocieteList) — PHP pose le jeu
 #   de données, Hurl joue ce scénario après le `setup` plugins/dolibarr/hurl/session/login.hurl (cookie de session),
@@ -29,7 +30,6 @@ body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
 xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')])" == 0
 [Captures]
 catid: xpath "string(//select[@name='search_category_customer_list[]']/option[normalize-space()='ZZTK cat']/@value)"
-saleid: xpath "string(//select[@name='search_sale[]']/option[contains(normalize-space(),'Karl')]/@value)"
 
 # ─── Tris : chaque colonne, dans les deux sens ────────────────────────────────────────────────
 GET {{base_url}}/societe/list.php?search_nom=ZZTK&sortfield=s.nom&sortorder=asc
@@ -276,7 +276,7 @@ HTTP 200
 [Asserts]
 xpath "count(//tr[@data-rowid])" == 5
 
-# search_sale[] (multisélection) : commercial Karl → Alpha, Echo.
+# search_sale[] (multisélection) : le compte de recette, commercial d'Alpha et Echo (saleid : variable du workflow).
 GET {{base_url}}/societe/list.php?search_nom=ZZTK&search_sale%5B%5D={{saleid}}
 HTTP 200
 [Asserts]

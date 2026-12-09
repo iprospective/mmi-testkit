@@ -1,6 +1,7 @@
 <?php
 namespace Mmi\TestKit\Workflows;
 
+use Mmi\TestKit\Fixtures\CommittedDb;
 use Mmi\TestKit\Hurl\HurlSuite;
 use Mmi\TestKit\TestCase;
 
@@ -8,6 +9,7 @@ use Mmi\TestKit\TestCase;
  * Liste des tiers, scénarios Hurl écrits À LA MAIN depuis la carte de couverture (RM3860), en mode hybride (RM3857) :
  *
  *   1. PHP   pose le jeu de données ZZTK (plugins/dolibarr/scripts/fixtures-societe-list.php create) ;
+ *            et lit l'id du compte de recette, commercial du jeu (variable Hurl `saleid`) ;
  *   2. Hurl  joue societe/10_list.hurl (tris, filtres, filtre puis tri, formulaire, pagination, boutons),
  *            et societe/25_list_v25.hurl à partir de Dolibarr 25 ;
  *   3. PHP   retire le jeu de données (purge), même si un scénario a échoué.
@@ -68,6 +70,10 @@ class SocieteList
 			return;
 		}
 		try {
+			$saleid = $this->saleId();
+			if ($saleid <= 0) {
+				return;
+			}
 			$t->etape('2. scénarios Hurl');
 			$files = array();
 			foreach (self::scenarios(HurlSuite::appVersion($this->ctx)) as $file) {
@@ -79,11 +85,33 @@ class SocieteList
 				'insecure' => !empty($this->suite['insecure']),
 				'resolve' => isset($this->suite['resolve']) ? $this->suite['resolve'] : array(),
 			));
-			$suite->run();
+			$suite->run(array('saleid' => (string) $saleid));
 		} finally {
 			$t->etape('3. retrait du jeu de données');
 			$this->fixtures($root, 'purge');
 		}
+	}
+
+	/**
+	 * Id du compte de recette, que le jeu de données affecte comme commercial (filtre search_sale[] du scénario).
+	 *
+	 * @return int 0 si introuvable (échec enregistré)
+	 */
+	private function saleId()
+	{
+		$db = new CommittedDb();
+		if (!$db->ok()) {
+			$this->test->fail('base de recette', $db->error);
+			return 0;
+		}
+		$login = (string) getenv('MMI_TEST_HTTP_USER');
+		$id = (int) $db->scalar("SELECT u.rowid FROM ".$db->prefix."user u JOIN ".$db->prefix."societe_commerciaux sc ON sc.fk_user = u.rowid"
+			." JOIN ".$db->prefix."societe s ON s.rowid = sc.fk_soc WHERE u.login = '".$db->escape($login)."' AND s.nom = 'ZZTK Alpha' LIMIT 1");
+		$db->close();
+		if ($id <= 0) {
+			$this->test->fail('commercial du jeu de données', 'le compte '.$login.' n\'est pas commercial de « ZZTK Alpha »');
+		}
+		return $id;
 	}
 
 	/**
