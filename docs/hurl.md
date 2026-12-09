@@ -74,6 +74,9 @@ L'URL visée est celle de l'env **testé**, résolue dans cet ordre : `--env-url
 (`--env-contract`), puis `env.url` du manifeste. Un manifeste sert plusieurs recettes de la même version : sans
 `--env-url`, une recette B serait testée à l'adresse de la recette A écrite dans le manifeste.
 
+En dernier recours, l'URL que l'instance testée déclare elle-même (`$dolibarr_main_url_root` de son `conf.php`) :
+un manifeste partagé entre recettes, comme `coverage-lists.yml`, n'écrit pas d'URL (RM3860).
+
 ### Compte de recette
 
 Sans `MMI_TEST_HTTP_USER` / `MMI_TEST_HTTP_PASSWORD`, une suite qui en a besoin est **ignorée avec un

@@ -58,7 +58,7 @@ class Runner
 
 		$ctx = Bootstrap::boot($dolibarrRoot);
 		$ctx['manifest'] = $manifest->data;
-		$ctx['env_url'] = self::envUrl($manifest, $options);
+		$ctx['env_url'] = self::envUrl($manifest, $options, isset($ctx['app_url']) ? (string) $ctx['app_url'] : '');
 		$db = $ctx['db'];
 
 		// Les fichiers générés (PDF, exports) sont partagés avec le serveur web.
@@ -177,17 +177,23 @@ class Runner
 	/**
 	 * L'URL de l'env testé (RM3846/RM3857) : celle que l'appelant donne (`--env-url`, ou l'URL du contrat d'env),
 	 * sinon `env.url` du manifeste. Comme pour le nom (RM3837), un manifeste sert plusieurs recettes : les suites HTTP
-	 * doivent viser l'env réellement testé.
+	 * doivent viser l'env réellement testé. En dernier recours, l'URL que l'instance déclare (RM3860).
 	 *
 	 * @param Manifest $manifest
 	 * @param array    $options
+	 * @param string   $appUrl URL déclarée par l'application testée (Bootstrap : `app_url`)
 	 * @return string sans « / » final, '' si inconnue
 	 */
-	public static function envUrl(Manifest $manifest, array $options = array())
+	public static function envUrl(Manifest $manifest, array $options = array(), $appUrl = '')
 	{
 		$url = isset($options['env_url']) ? trim((string) $options['env_url']) : '';
 		if ($url === '' && isset($manifest->data['env']['url'])) {
 			$url = trim((string) $manifest->data['env']['url']);
+		}
+		// RM3860 : dernier recours, l'URL que l'instance testée déclare elle-même ($dolibarr_main_url_root) — un
+		// manifeste partagé entre recettes (coverage-lists.yml) n'en écrit pas, et pm-testkit ne transmet pas ENV_URL.
+		if ($url === '') {
+			$url = trim((string) $appUrl);
 		}
 		return rtrim($url, '/');
 	}

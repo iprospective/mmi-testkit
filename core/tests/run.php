@@ -276,6 +276,8 @@ check('hurl : include ne garde que les motifs donnés', array_map('basename', $e
 $mu = new \Mmi\TestKit\Manifest();
 $mu->data = array('env' => array('url' => 'https://manifeste.example/'), 'suites' => array());
 check('url d\'env : défaut = env.url du manifeste, sans / final', \Mmi\TestKit\Runner::envUrl($mu) === 'https://manifeste.example');
+check('url d\'env : sans --env-url, contrat ni env.url → URL déclarée par l\'instance', \Mmi\TestKit\Runner::envUrl(new \Mmi\TestKit\Manifest(), array(), 'http://recette.example/doli/') === 'http://recette.example/doli');
+check('url d\'env : le manifeste prime sur l\'URL déclarée par l\'instance', \Mmi\TestKit\Runner::envUrl($mu, array(), 'http://recette.example') === 'https://manifeste.example');
 check('url d\'env : --env-url ou le contrat l\'emporte', \Mmi\TestKit\Runner::envUrl($mu, array('env_url' => 'https://recette-b.example')) === 'https://recette-b.example');
 check('url d\'env : le contrat expose env.url', $contract->url() === 'https://example.test');
 check('suite type: hurl → adaptateur Hurl', \Mmi\TestKit\Runner::suiteClass(array('id' => 'x', 'type' => 'hurl')) === HurlSuite::class);
