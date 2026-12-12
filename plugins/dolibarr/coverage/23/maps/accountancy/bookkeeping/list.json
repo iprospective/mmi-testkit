@@ -1,0 +1,330 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "accountancy/bookkeeping/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 9,
+        "filter": 11,
+        "column": 15,
+        "mass_action": 4,
+        "button": 5,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.piece_num",
+            "label": "Num. écriture"
+        },
+        {
+            "kind": "sort",
+            "id": "t.code_journal",
+            "label": "Journal"
+        },
+        {
+            "kind": "sort",
+            "id": "t.doc_date",
+            "label": "Date"
+        },
+        {
+            "kind": "sort",
+            "id": "t.doc_ref",
+            "label": "Pièce"
+        },
+        {
+            "kind": "sort",
+            "id": "t.numero_compte",
+            "label": "Compte"
+        },
+        {
+            "kind": "sort",
+            "id": "t.subledger_account",
+            "label": "Compte auxiliaire"
+        },
+        {
+            "kind": "sort",
+            "id": "t.label_operation",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.debit",
+            "label": "Débit"
+        },
+        {
+            "kind": "sort",
+            "id": "t.credit",
+            "label": "Crédit"
+        },
+        {
+            "kind": "filter",
+            "id": "search_mvt_num",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ledger_code",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "AC",
+                "AN",
+                "BQ",
+                "ER",
+                "INV",
+                "OD",
+                "VT"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_doc_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_accountancy_code_start",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_accountancy_code_end",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_accountancy_aux_code",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_mvt_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_debit",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_credit",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "column",
+            "id": "t.piece_num",
+            "label": "Num. écriture",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.code_journal",
+            "label": "Journal",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.doc_date",
+            "label": "Date",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.doc_ref",
+            "label": "Pièce",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.numero_compte",
+            "label": "Compte",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.subledger_account",
+            "label": "Compte auxiliaire",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label_operation",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.debit",
+            "label": "Débit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.credit",
+            "label": "Crédit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_export",
+            "label": "Date d'export",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_validated",
+            "label": "Validation et verrouillage de la date",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_lim_reglement",
+            "label": "Date échéance",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "preclonebookkeepingwriting",
+            "label": "Clonage"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preassignaccountbookkeepingwriting",
+            "label": "Changer de compte"
+        },
+        {
+            "kind": "mass_action",
+            "id": "prereturnaccountbookkeepingwriting",
+            "label": "Extourne"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predeletebookkeepingwriting",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "accountancy/bookkeeping/list.php",
+            "label": "Voir vue liste",
+            "href": "/accountancy/bookkeeping/list.php?&search_date_startmonth=1&search_date_startday=1&search_date_startyear=2026&search_date_endmonth=12&search_date_endday=31&search_date_endyear=2026&contextpage=bookkeepinglist"
+        },
+        {
+            "kind": "button",
+            "id": "accountancy/bookkeeping/listbyaccount.php",
+            "label": "Affichage par compte comptable",
+            "href": "/accountancy/bookkeeping/listbyaccount.php?&search_date_startmonth=1&search_date_startday=1&search_date_startyear=2026&search_date_endmonth=12&search_date_endday=31&search_date_endyear=2026&contextpage=bookkeepinglist"
+        },
+        {
+            "kind": "button",
+            "id": "accountancy/bookkeeping/listbyaccount.php?type=sub",
+            "label": "Affichage par compte auxiliaire",
+            "href": "/accountancy/bookkeeping/listbyaccount.php?type=sub&search_date_startmonth=1&search_date_startday=1&search_date_startyear=2026&search_date_endmonth=12&search_date_endday=31&search_date_endyear=2026&contextpage=bookkeepinglist"
+        },
+        {
+            "kind": "button",
+            "id": "accountancy/bookkeeping/list.php?action=exporttopdf",
+            "label": "Exporter au format PDF",
+            "href": "/accountancy/bookkeeping/list.php?action=exporttopdf&&search_date_startmonth=1&search_date_startday=1&search_date_startyear=2026&search_date_endmonth=12&search_date_endday=31&search_date_endyear=2026&contextpage=bookkeepinglist"
+        },
+        {
+            "kind": "button",
+            "id": "accountancy/bookkeeping/./card.php?action=create",
+            "label": "Nouvelle écriture comptable",
+            "href": "/accountancy/bookkeeping/./card.php?action=create&backtopage=%2Faccountancy%2Fbookkeeping%2Flist.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

@@ -1,0 +1,257 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "fourn/product/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 0,
+        "column": 33,
+        "mass_action": 0,
+        "button": 1,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.ref_fourn",
+            "label": "Réf. fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "p.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.fk_soc",
+            "label": "Fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.price",
+            "label": "Prix d'achat"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.quantity",
+            "label": "Qté achat minimum"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.unitprice",
+            "label": "Prix unitaire"
+        },
+        {
+            "kind": "column",
+            "id": "p.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_product",
+            "label": "Fkproduct",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_soc",
+            "label": "Tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.ref_fourn",
+            "label": "Reffourn",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.desc_fourn",
+            "label": "Descfourn",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_availability",
+            "label": "Fkavailability",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.price",
+            "label": "Prix",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.quantity",
+            "label": "Quantité",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.remise_percent",
+            "label": "Remisepercent",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.remise",
+            "label": "Remise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.unitprice",
+            "label": "Unitprice",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.charges",
+            "label": "Charges",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.default_vat_code",
+            "label": "Defaultvatcode",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.tva_tx",
+            "label": "Tvatx",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.info_bits",
+            "label": "Infobits",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_user",
+            "label": "Fkuser",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_supplier_price_expression",
+            "label": "Fksupplierpriceexpression",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.delivery_time_days",
+            "label": "Deliverytimedays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.supplier_reputation",
+            "label": "Supplierreputation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_multicurrency",
+            "label": "Fkmulticurrency",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.multicurrency_code",
+            "label": "Multicurrencycode",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.multicurrency_tx",
+            "label": "Multicurrencytx",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.multicurrency_price",
+            "label": "Multicurrencyprice",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.multicurrency_unitprice",
+            "label": "Multicurrencyunitprice",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.localtax1_tx",
+            "label": "Localtax1tx",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.localtax1_type",
+            "label": "Localtax1type",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.localtax2_tx",
+            "label": "Localtax2tx",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.localtax2_type",
+            "label": "Localtax2type",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.barcode",
+            "label": "Barcode",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_barcode_type",
+            "label": "Fkbarcodetype",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.packaging",
+            "label": "Packaging",
+            "visible": false
+        },
+        {
+            "kind": "button",
+            "id": "product/list.php?action=create",
+            "label": "Nouveau",
+            "href": "/product/list.php?action=create&backtopage=%2Ffourn%2Fproduct%2Flist.php"
+        }
+    ]
+}

@@ -63,13 +63,19 @@ processus (`HURL_SECRET_password`), et Hurl le masque dans ses sorties et ses ra
 écrit pour son rapport JSON sont supprimés dès le rapport lu.
 
 Dans `files`, `exclude`, `setup` et les valeurs de `variables`, on peut écrire `{testkit}`, `{docroot}` (racine web
-de l'application testée), `{base_url}`, `{host}`, `{user}`.
+de l'application testée), `{base_url}`, `{host}`, `{user}`, `{app_version}` (version de l'application testée, ex.
+`25.0.0-beta`) et `{app_major}` (sa version majeure, `25`). `{app_major}` sert à jouer des scénarios propres à une
+version : `files: [plugins/dolibarr/coverage/{app_major}/hurl]` (RM3860). Version sans dossier : avec `optional: true`,
+un avertissement, jamais un faux vert.
 
 ### Quelle URL ?
 
 L'URL visée est celle de l'env **testé**, résolue dans cet ordre : `--env-url`, puis `env.url` du contrat d'env
 (`--env-contract`), puis `env.url` du manifeste. Un manifeste sert plusieurs recettes de la même version : sans
 `--env-url`, une recette B serait testée à l'adresse de la recette A écrite dans le manifeste.
+
+En dernier recours, l'URL que l'instance testée déclare elle-même (`$dolibarr_main_url_root` de son `conf.php`) :
+un manifeste partagé entre recettes, comme `coverage-lists.yml`, n'écrit pas d'URL (RM3860).
 
 ### Compte de recette
 
@@ -91,7 +97,23 @@ voir [tests HTTP](http-tests.md#compte-de-recette).
 | `business/order-create.hurl` | commande : création, ligne libre, validation (mode hybride) |
 | `business/order-delete.hurl` | suppression de cette commande par l'interface (mode hybride) |
 
+| `societe/10_list.hurl` | liste des tiers : tris, filtres, filtre puis tri, formulaire, pagination, boutons (RM3860) |
+| `societe/25_list_v25.hurl` | liste des tiers, éléments propres à la v25 (bouton Statistiques) |
+
 `http_security` (ex-workflow PHP `HttpSecurity`) est la suite `security/` ; `hurl_order` est le mode hybride.
+
+## Carte de couverture : scénarios générés par version
+
+`plugins/dolibarr/manifests/coverage-lists.yml` (RM3860) joue, sur la version testée :
+
+- `societe_list` — workflow hybride `SocieteList` : jeu de données `ZZTK` posé par PHP, `societe/10_list.hurl`
+  (et `25_list_v25.hurl` à partir de la 25), jeu retiré même en cas d'échec ;
+- `coverage_lists` — les scénarios **générés** depuis la carte de couverture de chaque page de liste,
+  `plugins/dolibarr/coverage/{app_major}/hurl/`, en 4 tâches parallèles, après `setup: session/login.hurl`.
+
+Un scénario généré ne se connecte pas lui-même : la session vient du `setup` de la suite, et chaque requête vérifie
+que la page servie n'est pas le formulaire de connexion. Génération, régénération et ce qu'ils contrôlent :
+[`plugins/dolibarr/coverage/README.md`](../plugins/dolibarr/coverage/README.md).
 
 ## Mode hybride : PHP + Hurl
 

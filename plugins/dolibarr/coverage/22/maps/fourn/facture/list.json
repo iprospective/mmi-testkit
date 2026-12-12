@@ -1,0 +1,497 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "fourn/facture/list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 16,
+        "column": 33,
+        "mass_action": 5,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "f.ref,f.rowid",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "f.ref_supplier",
+            "label": "Réf. fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "f.datef,f.rowid",
+            "label": "Date facturation"
+        },
+        {
+            "kind": "sort",
+            "id": "f.date_lim_reglement",
+            "label": "Date échéance"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "f.fk_cond_reglement",
+            "label": "Cond. règlement"
+        },
+        {
+            "kind": "sort",
+            "id": "f.fk_mode_reglement",
+            "label": "Mode de règlement"
+        },
+        {
+            "kind": "sort",
+            "id": "f.total_ht",
+            "label": "Montant HT"
+        },
+        {
+            "kind": "sort",
+            "id": "f.total_ttc",
+            "label": "Montant TTC"
+        },
+        {
+            "kind": "sort",
+            "id": "fk_statut,paye,type",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_product_category",
+            "label": "",
+            "type": "select",
+            "values": [
+                "3"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_sup",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_refsupplier",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelimit_end",
+            "label": "Avant",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_option",
+            "label": "",
+            "type": "checkbox",
+            "value": "late"
+        },
+        {
+            "kind": "filter",
+            "id": "search_company",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_paymentcond",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_paymentmode",
+            "label": "",
+            "type": "select",
+            "values": [
+                "6",
+                "7",
+                "4",
+                "3",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_montant_ht",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_montant_ttc",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "f.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.ref_supplier",
+            "label": "Réf. fournisseur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.type",
+            "label": "Type",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.label",
+            "label": "Libellé",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.datef",
+            "label": "Date facturation",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.date_lim_reglement",
+            "label": "Date échéance",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Ref projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.zip",
+            "label": "Code postal",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "state.nom",
+            "label": "Département",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "country.code_iso",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "typent.code",
+            "label": "Type du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_cond_reglement",
+            "label": "Cond. règlement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_mode_reglement",
+            "label": "Mode de règlement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.total_ht",
+            "label": "Montant HT",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.total_vat",
+            "label": "Montant TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.total_ttc",
+            "label": "Montant TTC",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "dynamount_payed",
+            "label": "Payé",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "rtp",
+            "label": "Créance",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.multicurrency_code",
+            "label": "Devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.multicurrency_tx",
+            "label": "Taux de change de la devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.multicurrency_total_ht",
+            "label": "Montant HT, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.multicurrency_total_vat",
+            "label": "Montant TVA, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.multicurrency_total_ttc",
+            "label": "Montant TTC, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "multicurrency_dynamount_payed",
+            "label": "Déjà payé, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "multicurrency_rtp",
+            "label": "Reste à payer (devise d'origine)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.login",
+            "label": "Auteur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.nb_docs",
+            "label": "Fichiers joints",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "validate",
+            "label": "Valider"
+        },
+        {
+            "kind": "mass_action",
+            "id": "generate_doc",
+            "label": "Re-générer le PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "builddoc",
+            "label": "Fusion PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "banktransfertrequest",
+            "label": "Prepare Credit Transfer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "fourn/facture/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/fourn/facture/list.php?mode=common&socid=0&contextpage=supplierinvoicelist"
+        },
+        {
+            "kind": "button",
+            "id": "fourn/facture/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/fourn/facture/list.php?mode=kanban&socid=0&contextpage=supplierinvoicelist"
+        },
+        {
+            "kind": "button",
+            "id": "fourn/facture/card.php?action=create",
+            "label": "Nouvelle facture",
+            "href": "/fourn/facture/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

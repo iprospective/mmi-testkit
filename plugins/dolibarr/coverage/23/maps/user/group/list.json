@@ -1,0 +1,116 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "user/group/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 5,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "g.nom",
+            "label": "Groupe"
+        },
+        {
+            "kind": "sort",
+            "id": "nb",
+            "label": "Nombre d'utilisateurs"
+        },
+        {
+            "kind": "sort",
+            "id": "nbpermissions",
+            "label": "Nombre de permissions"
+        },
+        {
+            "kind": "sort",
+            "id": "g.datec",
+            "label": "Date de création"
+        },
+        {
+            "kind": "sort",
+            "id": "g.tms",
+            "label": "Date de dernière modification"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "user/group/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/user/group/list.php?mode=common&search_group=&search_all=&contextpage=grouplist"
+        },
+        {
+            "kind": "button",
+            "id": "user/group/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/user/group/list.php?mode=kanban&search_group=&search_all=&contextpage=grouplist"
+        },
+        {
+            "kind": "button",
+            "id": "user/group/card.php?action=create",
+            "label": "Nouveau groupe",
+            "href": "/user/group/card.php?action=create&leftmenu="
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

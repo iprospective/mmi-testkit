@@ -1,0 +1,250 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "contrat/services_list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 9,
+        "filter": 7,
+        "column": 14,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "c.ref",
+            "label": "Contrat"
+        },
+        {
+            "kind": "sort",
+            "id": "p.description",
+            "label": "Service"
+        },
+        {
+            "kind": "sort",
+            "id": "cd.qty",
+            "label": "Qté"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "cd.date_ouverture_prevue",
+            "label": "Date début prévue"
+        },
+        {
+            "kind": "sort",
+            "id": "cd.date_ouverture",
+            "label": "Date début"
+        },
+        {
+            "kind": "sort",
+            "id": "cd.date_fin_validite",
+            "label": "Date fin prévue"
+        },
+        {
+            "kind": "sort",
+            "id": "cd.date_cloture",
+            "label": "Date effective fin"
+        },
+        {
+            "kind": "sort",
+            "id": "cd.statut,c.statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_product_category",
+            "label": "",
+            "type": "select",
+            "values": [
+                "3"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_option",
+            "label": "",
+            "type": "checkbox",
+            "value": "late"
+        },
+        {
+            "kind": "filter",
+            "id": "search_contract",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_service",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_qty",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_name",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "4",
+                "4&filter=notexpired",
+                "4&filter=expired",
+                "5"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "c.ref",
+            "label": "Contrat",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.description",
+            "label": "Service",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cd.tva_tx",
+            "label": "Taux TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cd.subprice",
+            "label": "P.U. HT",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cd.qty",
+            "label": "Qté",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cd.total_ht",
+            "label": "Total HT",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cd.total_tva",
+            "label": "Total TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "cd.date_ouverture_prevue",
+            "label": "Date début prévue",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cd.date_ouverture",
+            "label": "Date début",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cd.date_fin_validite",
+            "label": "Date fin prévue",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cd.date_cloture",
+            "label": "Date effective fin",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cd.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

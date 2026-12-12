@@ -1,0 +1,132 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "comm/action/pertype.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 7,
+        "column": 0,
+        "mass_action": 0,
+        "button": 6,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "filter",
+            "id": "search_actioncode",
+            "label": "",
+            "type": "select",
+            "values": [
+                "AC_OTH",
+                "AC_OTH_AUTO",
+                "AC_EO_ONLINECONF",
+                "AC_EO_INDOORCONF",
+                "AC_EO_ONLINEBOOTH",
+                "AC_EO_INDOORBOOTH"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_filtert",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-3",
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_resourceid",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_socid",
+            "label": "",
+            "type": "select",
+            "values": [
+                "13",
+                "7",
+                "8",
+                "9",
+                "10",
+                "11",
+                "12"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_projectid",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_cus",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "na",
+                "todo",
+                "0",
+                "50",
+                "100"
+            ]
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/list.php?mode=show_list",
+            "label": "Vue liste",
+            "href": "/comm/action/list.php?mode=show_list&restore_lastsearch_values=1&search_filtert=2&begin_h=9&end_h=18&begin_d=1&end_d=53&maxprint=3"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/index.php?mode=show_month",
+            "label": "Vue mois",
+            "href": "/comm/action/index.php?mode=show_month&year=&month=&day=&search_filtert=2&begin_h=9&end_h=18&begin_d=1&end_d=53&maxprint=3"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/index.php?mode=show_week",
+            "label": "Vue semaine",
+            "href": "/comm/action/index.php?mode=show_week&year=&month=&day=&search_filtert=2&begin_h=9&end_h=18&begin_d=1&end_d=53&maxprint=3"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/index.php?mode=show_day",
+            "label": "Vue jour",
+            "href": "/comm/action/index.php?mode=show_day&year=&month=&day=&search_filtert=2&begin_h=9&end_h=18&begin_d=1&end_d=53&maxprint=3"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/peruser.php?mode=show_peruser",
+            "label": "Vue par utilisateur",
+            "href": "/comm/action/peruser.php?mode=show_peruser&year=&month=&day=&search_filtert=2&begin_h=9&end_h=18&begin_d=1&end_d=53&maxprint=3"
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/card.php?action=create",
+            "label": "Créer événement",
+            "href": "/comm/action/card.php?action=create&apyear=2026&apmonth=11&apday=26&aphour=23&apmin=10&backtopage=%2Fcomm%2Faction%2Fpertype.php%3F%26month%3D11%26year%3D2026"
+        }
+    ]
+}

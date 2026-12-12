@@ -1,0 +1,25 @@
+# Carte de couverture des pages de liste (RM3860) : scénarios Hurl GÉNÉRÉS depuis la carte de la version testée, et
+# scénarios de la liste des tiers écrits À LA MAIN. Joués par l'adaptateur Hurl de TestKit (RM3857).
+#
+#   php core/bin/mmi-test --manifest=plugins/dolibarr/manifests/coverage-lists.yml \
+#     --dolibarr-root=<htdocs> --env=<env> --env-url=<url> --task=RM<id>
+#
+# Robustesse (sans jeu de données) : chaque tri, chaque bouton de titre sans effet, chaque filtre puis un clic sur un
+# tri qui doit le garder. Un scénario = une page = un contrôle du rapport. Voir plugins/dolibarr/coverage/README.md.
+# Les scénarios ne lisent et n'écrivent que par l'interface, sauf `societe_list` qui pose puis retire son jeu ZZTK :
+# recette uniquement.
+site: dolibarr-coverage-lists
+env:
+  name: dolibarr-coverage-lists
+suites:
+  # Écritures commitées par un processus à part (jeu de données) : avant toute suite CLI.
+  - id: societe_list
+    class: Mmi\TestKit\Workflows\SocieteList
+  # {app_major} = version majeure de Dolibarr testée : seuls les scénarios générés pour CETTE version sont joués.
+  # Version sans cartes (≤ 21, ou plus récente que les cartes commitées) : avertissement, jamais un faux vert.
+  - id: coverage_lists
+    type: hurl
+    optional: true
+    jobs: 4
+    setup: plugins/dolibarr/hurl/session/login.hurl
+    files: ["plugins/dolibarr/coverage/{app_major}/hurl"]

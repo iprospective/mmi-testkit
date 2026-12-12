@@ -1,0 +1,17 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "bookcal/calendar_list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 0
+    },
+    "elements": []
+}

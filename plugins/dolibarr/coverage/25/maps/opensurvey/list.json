@@ -1,0 +1,185 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "opensurvey/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 3,
+        "column": 8,
+        "mass_action": 1,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.id_sondage",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "p.titre",
+            "label": "Titre"
+        },
+        {
+            "kind": "sort",
+            "id": "p.format",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "u.firstname",
+            "label": "Auteur"
+        },
+        {
+            "kind": "sort",
+            "id": "p.date_fin",
+            "label": "Date expiration"
+        },
+        {
+            "kind": "sort",
+            "id": "p.tms",
+            "label": "Date de dernière modification"
+        },
+        {
+            "kind": "sort",
+            "id": "p.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_title",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "p.id_sondage",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.titre",
+            "label": "Titre",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.format",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_user_creat",
+            "label": "Auteur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "nbvoters",
+            "label": "Nb. de votants",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.date_fin",
+            "label": "Date expiration",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.tms",
+            "label": "Date de dernière modification",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "opensurvey/wizard/index.php",
+            "label": "Nouveau sondage",
+            "href": "/opensurvey/wizard/index.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

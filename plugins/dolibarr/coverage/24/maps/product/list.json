@@ -1,0 +1,517 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "product/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 8,
+        "column": 47,
+        "mass_action": 8,
+        "button": 5,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Réf. produit"
+        },
+        {
+            "kind": "sort",
+            "id": "p.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "p.barcode",
+            "label": "Code-barres"
+        },
+        {
+            "kind": "sort",
+            "id": "p.desiredstock",
+            "label": "Stock désiré optimal"
+        },
+        {
+            "kind": "sort",
+            "id": "p.stock",
+            "label": "Stock physique"
+        },
+        {
+            "kind": "sort",
+            "id": "p.tosell",
+            "label": "État (Vente)"
+        },
+        {
+            "kind": "sort",
+            "id": "p.tobuy",
+            "label": "État (Achat)"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_product_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "3",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_product_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_show_childproducts",
+            "label": "",
+            "type": "checkbox",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_barcode",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_tosell",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_tobuy",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "p.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Réf. produit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.ref_ext",
+            "label": "Référence externe",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "thumbnail",
+            "label": "Photo",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.description",
+            "label": "Description",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_product_type",
+            "label": "Type",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.barcode",
+            "label": "Code-barres",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "pac.fk_product_parent",
+            "label": "Produit parent de la variante",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.finished",
+            "label": "Nature du produit (matière première/produit fabriqué)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.weight",
+            "label": "Poids",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.weight_units",
+            "label": "Unité de poids",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.length",
+            "label": "Longueur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.length_units",
+            "label": "Unité de Longueur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.width",
+            "label": "Largeur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.width_units",
+            "label": "Unité de Largeur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.height",
+            "label": "Hauteur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.height_units",
+            "label": "Unité de Hauteur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.surface",
+            "label": "Surface",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.surface_units",
+            "label": "Unité de surface",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.volume",
+            "label": "Volume",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.volume_units",
+            "label": "Unité de volume",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.sellprice",
+            "label": "Prix de vente",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.tva_tx",
+            "label": "Taux TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.minbuyprice",
+            "label": "Meilleur prix d'achat",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.numbuyprice",
+            "label": "Prix fournisseurs",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.pmp",
+            "label": "WAC",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.cost_price",
+            "label": "Prix de revient",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.seuil_stock_alerte",
+            "label": "Limite stock pour alerte",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.desiredstock",
+            "label": "Stock désiré optimal",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.stock",
+            "label": "Stock physique",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "stock_virtual",
+            "label": "Stock virtuel",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.tobatch",
+            "label": "Utiliser les numéros de lots/série",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_country",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_state",
+            "label": "Département / Canton",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accountancy_code_sell",
+            "label": "Code comptable (vente)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accountancy_code_sell_intra",
+            "label": "Code comptable (vente intra-communautaire)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accountancy_code_sell_export",
+            "label": "Code comptable (vente à l'export)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accountancy_code_buy",
+            "label": "Code comptable (achat)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accountancy_code_buy_intra",
+            "label": "Code comptable (achat intra-communautaire)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accountancy_code_buy_export",
+            "label": "Code comptable (achat import)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.tosell",
+            "label": "État (Vente)",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.tobuy",
+            "label": "État (Achat)",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.stockable_product",
+            "label": "Gestion du stock",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "edit_extrafields",
+            "label": "Modifier la valeur d'un extrafield"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preupdateprice",
+            "label": "Augmenter/diminuer le prix client"
+        },
+        {
+            "kind": "mass_action",
+            "id": "switchonsalestatus",
+            "label": "Basculer le statut En vente"
+        },
+        {
+            "kind": "mass_action",
+            "id": "switchonpurchasestatus",
+            "label": "Interrupteur à acheter état"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "mass_action",
+            "id": "generate_doc",
+            "label": "Re-générer le PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "builddoc",
+            "label": "Fusion PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "product/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/product/list.php?mode=common&contextpage=productservicelist"
+        },
+        {
+            "kind": "button",
+            "id": "product/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/product/list.php?mode=kanban&contextpage=productservicelist"
+        },
+        {
+            "kind": "button",
+            "id": "product/stats/index.php?type=",
+            "label": "Statistiques",
+            "href": "/product/stats/index.php?id=all&type=&contextpage=productservicelist"
+        },
+        {
+            "kind": "button",
+            "id": "product/card.php?action=create&type=0",
+            "label": "Nouveau produit",
+            "href": "/product/card.php?action=create&type=0"
+        },
+        {
+            "kind": "button",
+            "id": "product/card.php?action=create&type=1",
+            "label": "Nouveau service",
+            "href": "/product/card.php?action=create&type=1"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

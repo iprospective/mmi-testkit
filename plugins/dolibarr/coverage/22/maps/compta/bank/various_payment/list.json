@@ -1,0 +1,275 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "compta/bank/various_payment/list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 11,
+        "column": 12,
+        "mass_action": 0,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "v.rowid",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "v.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "v.datep,v.rowid",
+            "label": "Date paiement"
+        },
+        {
+            "kind": "sort",
+            "id": "type",
+            "label": "Mode de règlement"
+        },
+        {
+            "kind": "sort",
+            "id": "ba.label",
+            "label": "Compte bancaire"
+        },
+        {
+            "kind": "sort",
+            "id": "v.accountancy_code",
+            "label": "Compte"
+        },
+        {
+            "kind": "sort",
+            "id": "v.subledger_account",
+            "label": "Compte auxiliaire"
+        },
+        {
+            "kind": "sort",
+            "id": "v.amount",
+            "label": "Débit"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type_id",
+            "label": "",
+            "type": "select",
+            "values": [
+                "6",
+                "7",
+                "4",
+                "3",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_account",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_bank_entry",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_accountancy_account",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_accountancy_subledger",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_amount_deb",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_amount_cred",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "column",
+            "id": "ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "datep",
+            "label": "Date paiement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "datev",
+            "label": "Date valeur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "type",
+            "label": "Mode de règlement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "project",
+            "label": "Projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "bank",
+            "label": "Compte bancaire",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "entry",
+            "label": "Écriture bancaire",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "account",
+            "label": "Compte",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "subledger",
+            "label": "Compte auxiliaire",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "debit",
+            "label": "Débit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "credit",
+            "label": "Crédit",
+            "visible": true
+        },
+        {
+            "kind": "button",
+            "id": "compta/bank/various_payment/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/compta/bank/various_payment/list.php?mode=common&contextpage=directdebitcredittransferlist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/bank/various_payment/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/compta/bank/various_payment/list.php?mode=kanban&contextpage=directdebitcredittransferlist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/bank/various_payment/card.php?action=create",
+            "label": "Nouveau paiement divers",
+            "href": "/compta/bank/various_payment/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

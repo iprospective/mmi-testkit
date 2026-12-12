@@ -183,6 +183,76 @@ exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($gardien).' '.escapeshellarg(
 check('fin normale : code 0, aucun rapport d\'interruption', $code === 0 && !is_dir($hist.'/b'));
 exec('rm -rf '.escapeshellarg($hist));
 
+// RM3860 — carte de couverture : format générique + extracteur de liste Dolibarr.
+$cmap = new \Mmi\TestKit\Coverage\CoverageMap('outil', 'x/list.php', array('version' => '1.0'));
+check('carte : un élément ajouté', $cmap->add('sort', 'a.b', ' Nom &amp; <b>code</b> ') === true);
+check('carte : doublon kind:id ignoré', $cmap->add('sort', 'a.b', 'autre') === false);
+check('carte : id vide ignoré', $cmap->add('filter', '  ') === false);
+check('carte : libellé nettoyé (balises, entités, espaces)', $cmap->elements('sort')[0]['label'] === 'Nom & code');
+$threw = false;
+try { $cmap->add('inconnu', 'x'); } catch (\InvalidArgumentException $e) { $threw = true; }
+check('carte : kind inconnu refusé', $threw);
+$arr = $cmap->toArray();
+check('carte : méta + comptes dans l\'ordre des kinds', $arr['schema'] === 1 && $arr['tool'] === 'outil' && $arr['version'] === '1.0' && array_keys($arr['counts']) === \Mmi\TestKit\Coverage\CoverageMap::KINDS && $arr['counts']['sort'] === 1);
+
+$lmap = (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListPageExtractor())->extract(file_get_contents(dirname(__DIR__, 2).'/plugins/dolibarr/tests/fixtures/list-page.html'), 'societe/list.php');
+$ids = function ($kind) use ($lmap) { return array_map(function ($e) { return $e['id']; }, $lmap->elements($kind)); };
+check('liste : tris des seuls titres de colonnes (pas le lien hors <th>)', $ids('sort') === array('s.nom', 's.status'));
+check('liste : filtres search_* sans hidden ni doublon _multiselect', $ids('filter') === array('search_nom', 'search_status', 'search_sale', 'search_category_customer_operator', 'search_date_start'));
+$f = $lmap->elements('filter');
+check('liste : type des filtres (texte, liste, multiple, opérateur, date)', $f[0]['type'] === 'text' && $f[1]['type'] === 'select' && $f[2]['type'] === 'multiselect' && $f[3]['type'] === 'operator' && $f[4]['type'] === 'date');
+check('liste : valeurs d\'un select sans l\'option vide/-1', $f[1]['values'] === array('0', '1'));
+$c = $lmap->elements('column');
+check('liste : colonnes du sélecteur, sans checkforselects', $ids('column') === array('s.rowid', 's.nom'));
+check('liste : visibilité des colonnes', $c[0]['visible'] === false && $c[1]['visible'] === true && $c[1]['label'] === 'Nom du tiers');
+check('liste : actions de masse sans l\'option neutre, libellé depuis data-html', $ids('mass_action') === array('presend', 'predelete') && $lmap->elements('mass_action')[0]['label'] === 'Envoyer email');
+check('liste : boutons de titre normalisés (action/mode gardés, contexte ôté, doublon fusionné, relatif résolu)', $ids('button') === array('societe/list.php?mode=common', 'societe/list.php?mode=kanban', 'societe/card.php?action=create', 'societe/stats/index.php', 'societe/list.php?action=checklastversion', 'js:Nouveau fichier'));
+$hurl = (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator())->generate($lmap);
+check('générateur : chaque tri dans les deux sens', substr_count($hurl, 'sortfield=s.nom&sortorder=') === 2 && substr_count($hurl, 'sortfield=s.status&sortorder=') === 2);
+check('générateur : filtre texte = 1, conservé, puis clic sur un tri qui doit le porter', strpos($hurl, 'list.php?search_nom=1') !== false && strpos($hurl, "@value)\" == \"1\"") !== false && strpos($hurl, 'contains "search_nom"') !== false);
+check('générateur : multisélection en [] et option sélectionnée', strpos($hurl, 'search_sale%5B%5D=1') !== false && strpos($hurl, "select[@name='search_sale[]']/option[@selected and @value='1']") !== false);
+check('générateur : date et opérateur listés non testés, jamais appelés', strpos($hurl, 'non générés') !== false && strpos($hurl, '?search_date_start=') === false && strpos($hurl, '?search_category_customer_operator=') === false);
+check('générateur : bouton javascript jamais appelé', strpos($hurl, 'javascript:') === false && strpos($hurl, 'js:Nouveau') !== false);
+check('générateur : bouton à effet non cliqué, création cliquée', strpos($hurl, 'GET {{base_url}}/societe/list.php?action=checklastversion') === false && strpos($hurl, 'GET {{base_url}}/societe/card.php?action=create') !== false);
+check('générateur : erreur SQL détectée (DB_ERROR, 200 exigé)', strpos($hurl, 'body not contains "DB_ERROR"') !== false && strpos($hurl, 'HTTP 200') !== false);
+// Alignement sur l'adaptateur Hurl (RM3857) : la session vient du `setup` de la suite, pas du scénario.
+check('générateur : aucune connexion dans le scénario (setup de la suite)', strpos($hurl, 'actionlogin: login') === false && strpos($hurl, 'POST {{base_url}}/index.php') === false && strpos($hurl, 'session/login.hurl') !== false);
+check('générateur : session perdue = échec (formulaire de connexion refusé)', substr_count($hurl, "count(//input[@name='actionlogin'])\" == 0") >= 2);
+$round = \Mmi\TestKit\Coverage\CoverageMap::fromArray(json_decode(json_encode($lmap->toArray()), true));
+check('carte : relue depuis son JSON, même carte et même scénario', $round->toArray() === $lmap->toArray() && (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator())->generate($round) === $hurl);
+$threw = false;
+try { \Mmi\TestKit\Coverage\CoverageMap::fromArray(array('tool' => 'x', 'page' => 'p', 'elements' => array(array('kind' => 'inconnu', 'id' => 'a')))); } catch (\InvalidArgumentException $e) { $threw = true; }
+check('carte : JSON invalide refusé (kind inconnu)', $threw);
+$covDir = dirname(__DIR__, 2).'/plugins/dolibarr/coverage';
+$withLogin = array();
+$scenarios = 0;
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($covDir, FilesystemIterator::SKIP_DOTS)) as $f) {
+	if (substr($f->getFilename(), -5) === '.hurl') {
+		$scenarios++;
+		if (strpos(file_get_contents($f->getPathname()), 'actionlogin: login') !== false) {
+			$withLogin[] = substr($f->getPathname(), strlen($covDir) + 1);
+		}
+	}
+}
+check('scénarios générés commités : aucun ne se connecte lui-même ('.$scenarios.' fichiers)', $scenarios > 0 && $withLogin === array());
+$missing = array();
+foreach (glob($covDir.'/*/pages.txt') as $pages) {
+	$v = basename(dirname($pages));
+	foreach (file($pages, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $page) {
+		if ($page[0] !== '#' && is_file($covDir.'/'.$v.'/maps/'.preg_replace('/\.php$/', '', $page).'.json') && !is_file($covDir.'/'.$v.'/hurl/'.preg_replace('/\.php$/', '', $page).'.hurl')) {
+			$missing[] = $v.'/'.$page;
+		}
+	}
+}
+check('scénarios générés commités : une carte = un scénario, par version', $missing === array());
+check('version : majeure lue de la version complète', \Mmi\TestKit\Hurl\HurlSuite::appMajor('25.0.0-beta') === '25' && \Mmi\TestKit\Hurl\HurlSuite::appMajor('') === '');
+check('version : app_version du contexte prioritaire', \Mmi\TestKit\Hurl\HurlSuite::appVersion(array('app_version' => '23.0.1')) === '23.0.1');
+check('liste des tiers : filtre commercial simple jusqu\'à la 20, multisélection à partir de la 21', \Mmi\TestKit\Workflows\SocieteList::saleFilter('20.0.4') === array('sale_param' => 'search_sale', 'sale_query' => 'search_sale') && \Mmi\TestKit\Workflows\SocieteList::saleFilter('21.0.0') === array('sale_param' => 'search_sale[]', 'sale_query' => 'search_sale%5B%5D'));
+check('liste des tiers : 10_list partout, 25_list_v25 à partir de la 25', \Mmi\TestKit\Workflows\SocieteList::scenarios('24.0.3') === array('societe/10_list.hurl') && \Mmi\TestKit\Workflows\SocieteList::scenarios('25.0.0-beta') === array('societe/10_list.hurl', 'societe/25_list_v25.hurl'));
+foreach (array('10_list.hurl', '25_list_v25.hurl') as $f) {
+	check('liste des tiers : '.$f.' ne se connecte pas lui-même', strpos(file_get_contents(dirname(__DIR__, 2).'/plugins/dolibarr/hurl/societe/'.$f), 'actionlogin: login') === false);
+}
+check('liste : tailles de page lues depuis <option name>', $ids('limit') === array('10', '25'));
 // RM3857 — adaptateur Hurl : rapport traduit, URL d'env, suite de manifeste, mode hybride
 use Mmi\TestKit\Hurl\HurlRunner;
 use Mmi\TestKit\Hurl\HurlSuite;
@@ -207,6 +277,8 @@ check('hurl : include ne garde que les motifs donnés', array_map('basename', $e
 $mu = new \Mmi\TestKit\Manifest();
 $mu->data = array('env' => array('url' => 'https://manifeste.example/'), 'suites' => array());
 check('url d\'env : défaut = env.url du manifeste, sans / final', \Mmi\TestKit\Runner::envUrl($mu) === 'https://manifeste.example');
+check('url d\'env : sans --env-url, contrat ni env.url → URL déclarée par l\'instance', \Mmi\TestKit\Runner::envUrl(new \Mmi\TestKit\Manifest(), array(), 'http://recette.example/doli/') === 'http://recette.example/doli');
+check('url d\'env : le manifeste prime sur l\'URL déclarée par l\'instance', \Mmi\TestKit\Runner::envUrl($mu, array(), 'http://recette.example') === 'https://manifeste.example');
 check('url d\'env : --env-url ou le contrat l\'emporte', \Mmi\TestKit\Runner::envUrl($mu, array('env_url' => 'https://recette-b.example')) === 'https://recette-b.example');
 check('url d\'env : le contrat expose env.url', $contract->url() === 'https://example.test');
 check('suite type: hurl → adaptateur Hurl', \Mmi\TestKit\Runner::suiteClass(array('id' => 'x', 'type' => 'hurl')) === HurlSuite::class);
@@ -264,6 +336,17 @@ if (HurlRunner::locate() === '') {
 
 	list($s) = $hurlSuite(array('files' => array('{docroot}/../test/hurl'), 'optional' => true), array(), array('env_url' => 'http://127.0.0.1:'.$port, 'root' => $fx.'/www'));
 	check('hurl suite : scénarios absents de la version testée + optional → avertissement', $s['failed'] === 0 && count($s['warnings']) === 1);
+	// RM3860 : {app_major} choisit les scénarios de la version testée ; le setup donne la session.
+	putenv('MMI_TEST_HTTP_PASSWORD=fixture-pass');
+	$vctx = array('env_url' => 'http://127.0.0.1:'.$port, 'app_version' => '7.2.0');
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/versions/{app_major}'), 'setup' => 'core/tests/fixtures/hurl/setup-login.hurl'), array(), $vctx);
+	$labels = array();
+	foreach ($s['checks'] as $c) {
+		$labels[$c['label']] = $c['ok'];
+	}
+	check('hurl suite : {app_major} → seuls les scénarios de la version testée, session du setup', $labels === array('setup setup-login.hurl' => true, 'list.hurl' => true) && $s['ok'] === true);
+	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/versions/{app_major}'), 'optional' => true), array(), array('env_url' => 'http://127.0.0.1:'.$port, 'app_version' => '9.0'));
+	check('hurl suite : version sans scénarios + optional → avertissement, pas de faux vert', $s['failed'] === 0 && $s['passed'] === 0 && count($s['warnings']) === 1);
 	list($s) = $hurlSuite(array('files' => array('core/tests/fixtures/hurl/inexistant')));
 	check('hurl suite : fichier introuvable → échec', $s['failed'] === 1);
 

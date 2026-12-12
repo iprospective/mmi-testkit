@@ -1,0 +1,151 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "fourn/product/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 0,
+        "column": 7,
+        "mass_action": 0,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.ref_fourn",
+            "label": "Réf. fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "p.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.fk_soc",
+            "label": "Fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.price",
+            "label": "Prix d'achat"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.quantity",
+            "label": "Qté achat minimum"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.unitprice",
+            "label": "Prix unitaire"
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "ppf.ref_fourn",
+            "label": "Réf. fournisseur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "ppf.fk_soc",
+            "label": "Fournisseur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "ppf.price",
+            "label": "Prix d'achat",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "ppf.quantity",
+            "label": "Qté achat minimum",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "ppf.unitprice",
+            "label": "Prix unitaire",
+            "visible": true
+        },
+        {
+            "kind": "button",
+            "id": "product/list.php?action=create",
+            "label": "Nouveau",
+            "href": "/product/list.php?action=create&backtopage=%2Ffourn%2Fproduct%2Flist.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

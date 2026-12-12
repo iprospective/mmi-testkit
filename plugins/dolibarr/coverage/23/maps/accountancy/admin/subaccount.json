@@ -1,0 +1,124 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "accountancy/admin/subaccount.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 3,
+        "filter": 3,
+        "column": 3,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "subaccount",
+            "label": "Numéro du compte"
+        },
+        {
+            "kind": "sort",
+            "id": "label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "type",
+            "label": "Type"
+        },
+        {
+            "kind": "filter",
+            "id": "search_subaccount",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2",
+                "3"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "subaccount",
+            "label": "Numéro du compte",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "type",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

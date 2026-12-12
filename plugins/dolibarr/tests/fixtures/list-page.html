@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="UTF-8"><title>Tiers @ 25.0.0-beta</title></head>
+<body>
+<!-- Fixture synthétique RM3860 : reprend le balisage d'une liste Dolibarr standard (societe/list.php, v25), sans aucune donnée réelle. -->
+<a class="btnTitle reposition btnTitleSelected" href="/societe/list.php?mode=common&amp;contextpage=thirdpartylist&amp;search_status=1" title="Vue liste"><span class="fa fa-bars"></span></a>
+<a class="btnTitle reposition" href="/societe/list.php?mode=kanban&amp;contextpage=thirdpartylist&amp;search_status=1" title="Vue Kanban"></a>
+<a class="btnTitle btnTitlePlus" href="/societe/card.php?action=create" title="Nouveau tiers"></a>
+<a class="btnTitle" href="stats/index.php" title="Stats relatives"></a>
+<a class="btnTitle" href="/societe/list.php?action=checklastversion" title="Action à effet"></a>
+<a class="btnTitle btnTitlePlus" href="/societe/card.php?action=create&amp;backtopage=x" title="Nouveau tiers (doublon)"></a>
+<a class="btnTitle" href="javascript:jQuery('.x').toggle(); void(0);" title="Nouveau fichier"></a>
+<a class="btnTitleNot" href="/societe/other.php">pas un bouton de titre</a>
+<form method="POST" id="searchFormList" action="/societe/list.php" name="formfilter">
+<input type="hidden" name="search_hidden_ctx" value="1">
+<select name="massaction">
+  <option value="0">-- Sélection --</option>
+  <option value="presend" data-html="&lt;span class=&quot;fas fa-at&quot;&gt;&lt;/span&gt;Envoyer email">Envoyer email</option>
+  <option value="predelete" data-html="&lt;span class=&quot;fas fa-trash&quot;&gt;&lt;/span&gt;Supprimer">Supprimer</option>
+</select>
+<select id="limit" name="limit"><option name="10">10</option><option name="25" selected="selected">25</option></select>
+<ul>
+<li><input type="checkbox" id="checkboxs.rowid" value="s.rowid" data-position="1" /><label for="checkboxs.rowid">ID technique</label></li>
+<li><input type="checkbox" id="checkboxs.nom" value="s.nom" checked="checked" data-position="2" /><label for="checkboxs.nom">Nom du tiers</label></li>
+</ul>
+<input type="checkbox" id="checkforselects" name="checkforselects" class="checkallactions">
+<table>
+<tr class="liste_titre_filter">
+  <td><input class="flat" type="text" name="search_nom" value=""></td>
+  <td><select name="search_status"><option value="-1">&nbsp;</option><option value="0">Clos</option><option value="1">Ouvert</option></select></td>
+  <td><select name="search_sale[]" multiple><option value="1">A</option><option value="-2">Aucun</option></select>
+      <input type="hidden" name="search_sale_multiselect" value="1"></td>
+  <td><input type="checkbox" name="search_category_customer_operator" value="1" title="Opérateur ou"></td>
+  <td><input type="text" name="search_date_start" value=""><input type="hidden" name="search_date_startday" value=""><input type="hidden" name="search_date_startmonth" value=""><input type="hidden" name="search_date_startyear" value=""></td>
+</tr>
+<tr class="liste_titre">
+  <th title="Nom du tiers"><a href="/societe/list.php?sortfield=s.nom&amp;sortorder=asc">Nom du tiers</a></th>
+  <th title="État"><a href="/societe/list.php?sortfield=s.status&amp;sortorder=asc">État</a></th>
+  <th>Pas triable</th>
+</tr>
+<tr><td colspan="3"><a href="/societe/list.php?sortfield=s.nom&amp;sortorder=desc">lien de tri hors titre</a></td></tr>
+</table>
+</form>
+</body></html>

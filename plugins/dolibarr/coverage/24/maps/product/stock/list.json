@@ -1,0 +1,244 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "product/stock/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 4,
+        "filter": 4,
+        "column": 17,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.lieu",
+            "label": "Nom court de l'emplacement"
+        },
+        {
+            "kind": "sort",
+            "id": "estimatedvalue",
+            "label": "Valorisation à l'achat (PMP)"
+        },
+        {
+            "kind": "sort",
+            "id": "t.statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_warehouse_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lieu",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.description",
+            "label": "Description",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.lieu",
+            "label": "Nom court de l'emplacement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_parent",
+            "label": "Entrepôt parent",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_project",
+            "label": "Projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.address",
+            "label": "Adresse",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.zip",
+            "label": "Code postal",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_pays",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.phone",
+            "label": "Téléphone",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fax",
+            "label": "Fax",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "stockqty",
+            "label": "Stock physique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "estimatedvalue",
+            "label": "Valorisation à l'achat (PMP)",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "estimatedstockvaluesell",
+            "label": "Valeur vente",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "button",
+            "id": "product/stock/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/product/stock/list.php?mode=common&contextpage=stocklist"
+        },
+        {
+            "kind": "button",
+            "id": "product/stock/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/product/stock/list.php?mode=kanban&contextpage=stocklist"
+        },
+        {
+            "kind": "button",
+            "id": "product/stock/card.php?action=create",
+            "label": "Nouvel entrepôt",
+            "href": "/product/stock/card.php?action=create&backtopage=%2Fproduct%2Fstock%2Flist.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

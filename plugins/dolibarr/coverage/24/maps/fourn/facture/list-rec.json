@@ -1,0 +1,339 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "fourn/facture/list-rec.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 12,
+        "filter": 14,
+        "column": 18,
+        "mass_action": 2,
+        "button": 0,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "f.titre",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "f.total_ht",
+            "label": "Montant HT"
+        },
+        {
+            "kind": "sort",
+            "id": "f.total_tva",
+            "label": "Montant TVA"
+        },
+        {
+            "kind": "sort",
+            "id": "f.total_ttc",
+            "label": "Montant TTC"
+        },
+        {
+            "kind": "sort",
+            "id": "recurring",
+            "label": "Facture récurrente"
+        },
+        {
+            "kind": "sort",
+            "id": "f.frequency",
+            "label": "Fréquence"
+        },
+        {
+            "kind": "sort",
+            "id": "f.unit_frequency",
+            "label": "Unité de fréquence"
+        },
+        {
+            "kind": "sort",
+            "id": "f.nb_gen_done",
+            "label": "Nb de générations réalisées"
+        },
+        {
+            "kind": "sort",
+            "id": "f.date_last_gen",
+            "label": "Date de dernière génération"
+        },
+        {
+            "kind": "sort",
+            "id": "f.date_when",
+            "label": "Date de prochaine génération"
+        },
+        {
+            "kind": "sort",
+            "id": "f.suspended,f.frequency",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_societe",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_montant_ht",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_montant_vat",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_montant_ttc",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_recurring",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_frequency",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_unit_frequency",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_nb_gen_done",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_when_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_when_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2",
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "f.titre",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.total_ht",
+            "label": "Montant HT",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.total_tva",
+            "label": "Montant TVA",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.total_ttc",
+            "label": "Montant TTC",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_mode_reglement",
+            "label": "Mode de règlement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_cond_reglement",
+            "label": "Condition de règlement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "recurring",
+            "label": "Facture récurrente",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.frequency",
+            "label": "Fréquence",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.unit_frequency",
+            "label": "Unité de fréquence",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.nb_gen_done",
+            "label": "Nb de générations réalisées",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.date_last_gen",
+            "label": "Date de dernière génération",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.date_when",
+            "label": "Date de prochaine génération",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_user_author",
+            "label": "Utilisateur de création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_user_modif",
+            "label": "Utilisateur de modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "mass_action",
+            "id": "builddoc",
+            "label": "Fusion PDF"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

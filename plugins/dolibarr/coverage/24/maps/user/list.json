@@ -1,0 +1,383 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "user/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 10,
+        "column": 25,
+        "mass_action": 4,
+        "button": 4,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "u.login",
+            "label": "Identifiant"
+        },
+        {
+            "kind": "sort",
+            "id": "u.lastname",
+            "label": "Nom"
+        },
+        {
+            "kind": "sort",
+            "id": "u.firstname",
+            "label": "Prénom"
+        },
+        {
+            "kind": "sort",
+            "id": "u.fk_user",
+            "label": "Responsable hiérarchique"
+        },
+        {
+            "kind": "sort",
+            "id": "u.office_phone",
+            "label": "Tél pro."
+        },
+        {
+            "kind": "sort",
+            "id": "u.user_mobile",
+            "label": "Tél portable"
+        },
+        {
+            "kind": "sort",
+            "id": "u.email",
+            "label": "Email"
+        },
+        {
+            "kind": "sort",
+            "id": "u.fk_soc",
+            "label": "Société"
+        },
+        {
+            "kind": "sort",
+            "id": "u.datelastlogin",
+            "label": "Dernière connexion"
+        },
+        {
+            "kind": "sort",
+            "id": "u.statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_login",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lastname",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_firstname",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_supervisor",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_phonepro",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_phonemobile",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_email",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_thirdparty",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "u.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.login",
+            "label": "Identifiant",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.lastname",
+            "label": "Nom",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.firstname",
+            "label": "Prénom",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.gender",
+            "label": "Genre",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.employee",
+            "label": "Salarié",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.fk_user",
+            "label": "Responsable hiérarchique",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.accountancy_code",
+            "label": "Code comptable",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.office_phone",
+            "label": "Tél pro.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.user_mobile",
+            "label": "Tél portable",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.email",
+            "label": "Email",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "co.label",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.api_key",
+            "label": "ApiKey",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.fk_soc",
+            "label": "Société",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.ref_employee",
+            "label": "Référence de l'employé",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.national_registration_number",
+            "label": "Numéro d'identification national",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.job",
+            "label": "Poste/fonction",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.salary",
+            "label": "Salaire",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.thm",
+            "label": "Tarif horaire moyen",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.datelastlogin",
+            "label": "Dernière connexion",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "u.datepreviouslogin",
+            "label": "Connexion précédente",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "date_modification",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "disable",
+            "label": "Désactiver"
+        },
+        {
+            "kind": "mass_action",
+            "id": "reactivate",
+            "label": "Réactiver"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "mass_action",
+            "id": "presetsupervisor",
+            "label": "Définir le responsable"
+        },
+        {
+            "kind": "button",
+            "id": "user/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/user/list.php?mode=common&contextpage=userlist&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "user/hierarchy.php?mode=hierarchy",
+            "label": "Vue hiérarchique",
+            "href": "/user/hierarchy.php?mode=hierarchy&contextpage=userlist&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "user/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/user/list.php?mode=kanban&contextpage=userlist&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "user/card.php?action=create",
+            "label": "Nouvel utilisateur",
+            "href": "/user/card.php?action=create&leftmenu="
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

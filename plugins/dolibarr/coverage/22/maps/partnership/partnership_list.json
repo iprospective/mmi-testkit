@@ -1,0 +1,559 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "partnership/partnership_list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 10,
+        "column": 15,
+        "mass_action": 4,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_type",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_soc",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "t.town",
+            "label": "Ville"
+        },
+        {
+            "kind": "sort",
+            "id": "t.country",
+            "label": "Pays"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_partnership_start",
+            "label": "Date de début"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_partnership_end",
+            "label": "Date de fin"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_soc",
+            "label": "",
+            "type": "select",
+            "values": [
+                "13",
+                "7",
+                "8",
+                "9",
+                "11",
+                "12"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_town",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_country",
+            "label": "",
+            "type": "select",
+            "values": [
+                "30",
+                "205",
+                "32",
+                "13",
+                "5",
+                "34",
+                "35",
+                "36",
+                "37",
+                "38",
+                "26",
+                "23",
+                "39",
+                "40",
+                "28",
+                "41",
+                "42",
+                "43",
+                "44",
+                "45",
+                "46",
+                "2",
+                "48",
+                "49",
+                "50",
+                "51",
+                "47",
+                "160",
+                "52",
+                "53",
+                "54",
+                "56",
+                "58",
+                "59",
+                "60",
+                "61",
+                "62",
+                "24",
+                "14",
+                "63",
+                "67",
+                "9",
+                "78",
+                "70",
+                "71",
+                "72",
+                "128",
+                "129",
+                "75",
+                "21",
+                "76",
+                "77",
+                "300",
+                "80",
+                "81",
+                "82",
+                "85",
+                "227",
+                "84",
+                "88",
+                "4",
+                "89",
+                "11",
+                "90",
+                "94",
+                "1",
+                "16",
+                "98",
+                "99",
+                "100",
+                "101",
+                "102",
+                "104",
+                "103",
+                "106",
+                "107",
+                "241",
+                "108",
+                "87",
+                "109",
+                "95",
+                "111",
+                "114",
+                "115",
+                "18",
+                "68",
+                "171",
+                "242",
+                "31",
+                "64",
+                "74",
+                "91",
+                "92",
+                "93",
+                "206",
+                "112",
+                "149",
+                "228",
+                "183",
+                "203",
+                "210",
+                "223",
+                "235",
+                "234",
+                "69",
+                "117",
+                "118",
+                "119",
+                "120",
+                "8",
+                "116",
+                "121",
+                "3",
+                "122",
+                "123",
+                "243",
+                "124",
+                "125",
+                "126",
+                "131",
+                "127",
+                "247",
+                "130",
+                "132",
+                "135",
+                "133",
+                "134",
+                "136",
+                "137",
+                "138",
+                "139",
+                "140",
+                "141",
+                "142",
+                "143",
+                "145",
+                "144",
+                "146",
+                "147",
+                "148",
+                "172",
+                "12",
+                "152",
+                "151",
+                "153",
+                "154",
+                "155",
+                "156",
+                "27",
+                "157",
+                "244",
+                "158",
+                "159",
+                "161",
+                "162",
+                "163",
+                "167",
+                "168",
+                "169",
+                "170",
+                "173",
+                "165",
+                "166",
+                "174",
+                "225",
+                "230",
+                "175",
+                "176",
+                "178",
+                "179",
+                "180",
+                "17",
+                "181",
+                "182",
+                "184",
+                "96",
+                "185",
+                "25",
+                "186",
+                "83",
+                "79",
+                "65",
+                "73",
+                "188",
+                "7",
+                "19",
+                "189",
+                "237",
+                "245",
+                "191",
+                "196",
+                "246",
+                "193",
+                "113",
+                "194",
+                "190",
+                "192",
+                "86",
+                "195",
+                "33",
+                "197",
+                "22",
+                "198",
+                "199",
+                "200",
+                "29",
+                "301",
+                "201",
+                "202",
+                "204",
+                "208",
+                "207",
+                "20",
+                "6",
+                "209",
+                "211",
+                "212",
+                "214",
+                "213",
+                "215",
+                "66",
+                "97",
+                "177",
+                "57",
+                "216",
+                "217",
+                "15",
+                "218",
+                "219",
+                "220",
+                "10",
+                "222",
+                "221",
+                "224",
+                "226",
+                "229",
+                "231",
+                "232",
+                "233",
+                "236",
+                "238",
+                "239",
+                "240"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_start_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_start_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_end_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_end_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_type",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.town",
+            "label": "Ville",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.country",
+            "label": "Pays",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_partnership_start",
+            "label": "Date de début",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_partnership_end",
+            "label": "Date de fin",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.reason_decline_or_cancel",
+            "label": "Raison du refus ou de l'annulation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ip",
+            "label": "IP du demandeur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "approve",
+            "label": "Valider et Approuver"
+        },
+        {
+            "kind": "mass_action",
+            "id": "cancel",
+            "label": "Annuler"
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "partnership/partnership_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/partnership/partnership_list.php?mode=common&contextpage=partnershippartnershiplist"
+        },
+        {
+            "kind": "button",
+            "id": "partnership/partnership_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/partnership/partnership_list.php?mode=kanban&contextpage=partnershippartnershiplist"
+        },
+        {
+            "kind": "button",
+            "id": "partnership/partnership_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/partnership/partnership_card.php?action=create&backtopage=%2Fpartnership%2Fpartnership_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

@@ -1,0 +1,358 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "projet/tasks/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 11,
+        "column": 23,
+        "mass_action": 1,
+        "button": 4,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Ref. tâche"
+        },
+        {
+            "kind": "sort",
+            "id": "t.dateo",
+            "label": "Date début"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datee",
+            "label": "Echéance"
+        },
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Ref projet"
+        },
+        {
+            "kind": "sort",
+            "id": "p.fk_statut",
+            "label": "Statut projet"
+        },
+        {
+            "kind": "sort",
+            "id": "t.planned_workload",
+            "label": "Charge de travail prévue"
+        },
+        {
+            "kind": "sort",
+            "id": "t.duration_effective",
+            "label": "Temps consommé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.progress",
+            "label": "Progression déclarée"
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_project_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_task_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_task_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelimit_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datelimit_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_project_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_projectstatus",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2",
+                "99"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_task_progress",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Ref. tâche",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé tâche",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.description",
+            "label": "Description",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_task_parent",
+            "label": "Réf. Tâche parent",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.dateo",
+            "label": "Date début",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.datee",
+            "label": "Echéance",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Ref projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.title",
+            "label": "Libellé projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_statut",
+            "label": "Statut projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.planned_workload",
+            "label": "Charge de travail prévue",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.duration_effective",
+            "label": "Temps consommé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.progress_calculated",
+            "label": "Avancement consommation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.progress",
+            "label": "Progression déclarée",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.progress_summary",
+            "label": "Progression de tâche",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.budget_amount",
+            "label": "Budget",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_statut",
+            "label": "Statut tâche",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tobill",
+            "label": "Temps non facturé",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.billed",
+            "label": "Temps facturé",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "projet/tasks/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/projet/tasks/list.php?mode=common&contextpage=tasklist&search_task_status=-1&search_projectstatus=1"
+        },
+        {
+            "kind": "button",
+            "id": "projet/tasks/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/projet/tasks/list.php?mode=kanban&contextpage=tasklist&search_task_status=-1&search_projectstatus=1"
+        },
+        {
+            "kind": "button",
+            "id": "projet/tasks/stats/index.php?mode=statistics",
+            "label": "Statistiques",
+            "href": "/projet/tasks/stats/index.php?mode=statistics&contextpage=tasklist&contextpage=tasklist&search_task_status=-1&search_projectstatus=1"
+        },
+        {
+            "kind": "button",
+            "id": "projet/tasks.php?action=create",
+            "label": "Nouvelle tâche",
+            "href": "/projet/tasks.php?action=create&backtopage=%2Fprojet%2Ftasks%2Flist.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

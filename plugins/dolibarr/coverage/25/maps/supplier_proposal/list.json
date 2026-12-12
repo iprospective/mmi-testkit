@@ -1,0 +1,448 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "supplier_proposal/list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 17,
+        "column": 27,
+        "mass_action": 4,
+        "button": 4,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "sp.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Réf. projet"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "s.town",
+            "label": "Ville"
+        },
+        {
+            "kind": "sort",
+            "id": "s.zip",
+            "label": "Code postal"
+        },
+        {
+            "kind": "sort",
+            "id": "sp.date_valid",
+            "label": "Date validation"
+        },
+        {
+            "kind": "sort",
+            "id": "sp.date_livraison",
+            "label": "Date fin"
+        },
+        {
+            "kind": "sort",
+            "id": "sp.total_ht",
+            "label": "Montant HT"
+        },
+        {
+            "kind": "sort",
+            "id": "u.login",
+            "label": "Auteur"
+        },
+        {
+            "kind": "sort",
+            "id": "sp.fk_statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_supplier_proposal_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_supplier_proposal_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_product_category",
+            "label": "",
+            "type": "select",
+            "values": [
+                "5"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_project_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_company",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_town",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_zip",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_valid_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_valid_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_montant_ht",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_login",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "sp.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Fournisseur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.town",
+            "label": "Ville",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.zip",
+            "label": "Code postal",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "state.nom",
+            "label": "Département",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "country.code_iso",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "typent.code",
+            "label": "Type du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.date_valid",
+            "label": "Date validation",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "sp.date_livraison",
+            "label": "Date fin",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "sp.total_ht",
+            "label": "Montant HT",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "sp.total_tva",
+            "label": "Montant TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.total_ttc",
+            "label": "Montant TTC",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.multicurrency_code",
+            "label": "Devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.multicurrency_tx",
+            "label": "Taux de change de la devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.multicurrency_total_ht",
+            "label": "Montant HT, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.multicurrency_total_vat",
+            "label": "Montant TVA, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.multicurrency_total_ttc",
+            "label": "Montant TTC, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.fk_projet",
+            "label": "Réf. projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.title",
+            "label": "Libellé projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.login",
+            "label": "Auteur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "sp.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.note_public",
+            "label": "Note (publique)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.note_private",
+            "label": "Note (interne)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sp.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "generate_doc",
+            "label": "Re-générer le PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "builddoc",
+            "label": "Fusion PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "supplier_proposal/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/supplier_proposal/list.php?mode=common&contextpage=supplierproposallist"
+        },
+        {
+            "kind": "button",
+            "id": "supplier_proposal/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/supplier_proposal/list.php?mode=kanban&contextpage=supplierproposallist"
+        },
+        {
+            "kind": "button",
+            "id": "comm/propal/stats/index.php?mode=supplier",
+            "label": "Statistiques",
+            "href": "/comm/propal/stats/index.php?mode=supplier&contextpage=supplierproposallist"
+        },
+        {
+            "kind": "button",
+            "id": "supplier_proposal/card.php?action=create",
+            "label": "Nouvelle demande de prix",
+            "href": "/supplier_proposal/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

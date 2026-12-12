@@ -1,0 +1,322 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "fichinter/list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 9,
+        "filter": 11,
+        "column": 15,
+        "mass_action": 4,
+        "button": 4,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "f.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "f.ref_client",
+            "label": "Réf. client"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "pr.ref",
+            "label": "Projet"
+        },
+        {
+            "kind": "sort",
+            "id": "c.ref",
+            "label": "Contrat"
+        },
+        {
+            "kind": "sort",
+            "id": "f.description",
+            "label": "Description"
+        },
+        {
+            "kind": "sort",
+            "id": "f.fk_statut",
+            "label": "État"
+        },
+        {
+            "kind": "sort",
+            "id": "fd.date",
+            "label": "Date de la ligne"
+        },
+        {
+            "kind": "sort",
+            "id": "fd.duree",
+            "label": "Durée de la ligne"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_fichinter_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_fichinter_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref_client",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_company",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_projet_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_contrat_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_desc",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "3"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "column",
+            "id": "f.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.ref_client",
+            "label": "Réf. client",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "pr.ref",
+            "label": "Projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.ref",
+            "label": "Contrat",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.description",
+            "label": "Description",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "fd.description",
+            "label": "Description de ligne",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "fd.date",
+            "label": "Date de la ligne",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "fd.duree",
+            "label": "Durée de la ligne",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.note_public",
+            "label": "Note (publique)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.note_private",
+            "label": "Note (interne)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "f.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "f.signed_status",
+            "label": "Statut signature",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "generate_doc",
+            "label": "Re-générer le PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "builddoc",
+            "label": "Fusion PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "button",
+            "id": "fichinter/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/fichinter/list.php?mode=common&contextpage=interventionlist"
+        },
+        {
+            "kind": "button",
+            "id": "fichinter/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/fichinter/list.php?mode=kanban&contextpage=interventionlist"
+        },
+        {
+            "kind": "button",
+            "id": "fichinter/stats/index.php",
+            "label": "Statistiques",
+            "href": "/fichinter/stats/index.php?&contextpage=interventionlist"
+        },
+        {
+            "kind": "button",
+            "id": "fichinter/card.php?action=create",
+            "label": "Nouvelle intervention",
+            "href": "/fichinter/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

@@ -1,0 +1,388 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "ticket/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 9,
+        "filter": 10,
+        "column": 25,
+        "mass_action": 3,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_user_create",
+            "label": "Auteur"
+        },
+        {
+            "kind": "sort",
+            "id": "t.subject",
+            "label": "Sujet"
+        },
+        {
+            "kind": "sort",
+            "id": "t.type_code",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "t.severity_code",
+            "label": "Sévérité"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_soc",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datec",
+            "label": "Date création"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_user_assign",
+            "label": "Assigné à"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_user_create",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_subject",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type_code",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "COM",
+                "HELP",
+                "ISSUE",
+                "REQUEST",
+                "OTHER"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_severity_code",
+            "label": "",
+            "type": "select",
+            "values": [
+                "LOW",
+                "NORMAL",
+                "HIGH",
+                "BLOCKING"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_societe",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_user_assign",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_statut",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "openall",
+                "0",
+                "1",
+                "2",
+                "3",
+                "5",
+                "closeall",
+                "8",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.track_id",
+            "label": "ID de suivi",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_create",
+            "label": "Auteur",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.origin_email",
+            "label": "Email demandeur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.origin_replyto",
+            "label": "Répondre à par e-mail",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.origin_references",
+            "label": "Références dans les e-mails",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.subject",
+            "label": "Sujet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.type_code",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.category_code",
+            "label": "Groupe du ticket",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.severity_code",
+            "label": "Sévérité",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_project",
+            "label": "Projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_contract",
+            "label": "Contrat",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.datec",
+            "label": "Date création",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_read",
+            "label": "Date de lecture",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_assign",
+            "label": "Assigné à",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_close",
+            "label": "Date clôture",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.message",
+            "label": "Message",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.email_msgid",
+            "label": "E-mail MsgID",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.progress",
+            "label": "Progression",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.email_date",
+            "label": "Date de l'e-mail",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "presendonclose",
+            "label": "Clôturer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "reopen",
+            "label": "Rouvrir"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "ticket/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/ticket/list.php?mode=common&contextpage=ticketlist"
+        },
+        {
+            "kind": "button",
+            "id": "ticket/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/ticket/list.php?mode=kanban&contextpage=ticketlist"
+        },
+        {
+            "kind": "button",
+            "id": "ticket/card.php?action=create&mode=init",
+            "label": "Nouveau ticket",
+            "href": "/ticket/card.php?action=create&mode=init"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

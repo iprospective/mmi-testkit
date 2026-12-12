@@ -1,0 +1,119 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "blockedlog/admin/blockedlog_list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 4,
+        "filter": 9,
+        "column": 0,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "rowid",
+            "label": "#"
+        },
+        {
+            "kind": "sort",
+            "id": "date_creation",
+            "label": "Date"
+        },
+        {
+            "kind": "sort",
+            "id": "user_fullname",
+            "label": "Auteur"
+        },
+        {
+            "kind": "sort",
+            "id": "ref_object",
+            "label": "Réf."
+        },
+        {
+            "kind": "filter",
+            "id": "search_id",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_start",
+            "label": "",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_end",
+            "label": "",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_code",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "BILL_VALIDATE",
+                "BILL_SENTBYMAIL",
+                "DOC_DOWNLOAD",
+                "DOC_PREVIEW",
+                "PAYMENT_CUSTOMER_CREATE",
+                "PAYMENT_CUSTOMER_DELETE",
+                "DON_VALIDATE",
+                "DON_DELETE",
+                "DONATION_PAYMENT_CREATE",
+                "DONATION_PAYMENT_DELETE",
+                "MEMBER_SUBSCRIPTION_CREATE",
+                "MEMBER_SUBSCRIPTION_MODIFY",
+                "MEMBER_SUBSCRIPTION_DELETE",
+                "PAYMENT_VARIOUS_CREATE",
+                "PAYMENT_VARIOUS_MODIFY",
+                "PAYMENT_VARIOUS_DELETE",
+                "CASHCONTROL_VALIDATE",
+                "BLOCKEDLOG_EXPORT"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_amount",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_signature",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_showonlyerrors",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1"
+            ]
+        }
+    ]
+}

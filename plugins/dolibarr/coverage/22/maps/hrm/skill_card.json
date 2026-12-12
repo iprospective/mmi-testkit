@@ -1,0 +1,40 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "hrm/skill_card.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 2,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 2,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.rankorder",
+            "label": "Niveau"
+        },
+        {
+            "kind": "sort",
+            "id": "t.description",
+            "label": "Description"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/skill_agenda.php",
+            "label": "Tout voir",
+            "href": "/hrm/skill_agenda.php?id="
+        },
+        {
+            "kind": "button",
+            "id": "comm/action/card.php?action=create",
+            "label": "Créer un événement",
+            "href": "/comm/action/card.php?action=create&token=0242b5815b07c94bacfe8afc921a99f0&datep=20261126230922&origin=skill%40hrm&originid=0&backtopage=%2Fhrm%2Fskill_card.php%3Fid%3D"
+        }
+    ]
+}

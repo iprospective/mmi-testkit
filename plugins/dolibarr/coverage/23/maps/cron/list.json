@@ -1,0 +1,167 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "cron/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 10,
+        "filter": 4,
+        "column": 0,
+        "mass_action": 3,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.rowid",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.priority",
+            "label": "Priorité"
+        },
+        {
+            "kind": "sort",
+            "id": "t.module_name",
+            "label": "Module"
+        },
+        {
+            "kind": "sort",
+            "id": "t.nbrun",
+            "label": "Nb. de lancements"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datelastrun",
+            "label": "Date de début dernière exécution"
+        },
+        {
+            "kind": "sort",
+            "id": "t.lastresult",
+            "label": "Dernier code de retour"
+        },
+        {
+            "kind": "sort",
+            "id": "t.lastoutput",
+            "label": "Sortie du dernier lancement"
+        },
+        {
+            "kind": "sort",
+            "id": "t.datenextrun",
+            "label": "Prochaine exécution"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status,t.priority",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_module_name",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_lastresult",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "mass_action",
+            "id": "enable",
+            "label": "Activer la planification"
+        },
+        {
+            "kind": "mass_action",
+            "id": "disable",
+            "label": "Désactiver"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "cron/card.php?action=create",
+            "label": "Créer un nouveau travail planifié",
+            "href": "/cron/card.php?action=create&backtopage=%2Fcron%2Flist.php%3Fmode%3Dmodulesetup"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

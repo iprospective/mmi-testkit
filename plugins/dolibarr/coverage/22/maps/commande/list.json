@@ -1,0 +1,551 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "commande/list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 16,
+        "column": 42,
+        "mass_action": 9,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "c.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "c.ref_ext",
+            "label": "Référence externe"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "c.date_commande",
+            "label": "Date de commande"
+        },
+        {
+            "kind": "sort",
+            "id": "c.date_livraison",
+            "label": "Date prévue de livraison"
+        },
+        {
+            "kind": "sort",
+            "id": "c.total_ht",
+            "label": "Montant HT"
+        },
+        {
+            "kind": "sort",
+            "id": "c.facture",
+            "label": "Facturé"
+        },
+        {
+            "kind": "sort",
+            "id": "c.fk_statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_order_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_order_operator",
+            "label": "Utiliser l'opérateur 'ou' pour les catégories",
+            "type": "operator",
+            "value": "1"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_product_category",
+            "label": "",
+            "type": "select",
+            "values": [
+                "3"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_cus",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref_ext",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_company",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_dateorder_start_",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_dateorder_end_",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datedelivery_start_",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_datedelivery_end_",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_total_ht",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_billed",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "0"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-5",
+                "0",
+                "1",
+                "2",
+                "-2",
+                "-3",
+                "3"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "c.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.ref_ext",
+            "label": "Référence externe",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.ref_client",
+            "label": "Réf. commande client",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Ref projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.title",
+            "label": "Libellé projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s2.nom",
+            "label": "Maison mère",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.zip",
+            "label": "Code postal",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "state.nom",
+            "label": "Département",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "country.code_iso",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "typent.code",
+            "label": "Type du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.date_commande",
+            "label": "Date de commande",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.delivery_date",
+            "label": "Date prévue de livraison",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_shipping_method",
+            "label": "Méthode d'expédition",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_cond_reglement",
+            "label": "Cond. règlement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_mode_reglement",
+            "label": "Mode de règlement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_input_reason",
+            "label": "Origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.total_ht",
+            "label": "Montant HT",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.total_vat",
+            "label": "Montant TVA",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.total_ttc",
+            "label": "Montant TTC",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.module_source",
+            "label": "Module POS (PDV)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.pos_source",
+            "label": "Terminal PDV",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_code",
+            "label": "Devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_tx",
+            "label": "Taux de change de la devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_total_ht",
+            "label": "Montant HT, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_total_vat",
+            "label": "Montant TVA, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.multicurrency_total_ttc",
+            "label": "Montant TTC, devise d'origine",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.login",
+            "label": "Auteur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "sale_representative",
+            "label": "Commerciaux du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.date_cloture",
+            "label": "Date clôture",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.note_public",
+            "label": "Note (publique)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.note_private",
+            "label": "Note (privée)",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "total_pa",
+            "label": "Prix de revient",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "total_margin",
+            "label": "Marge",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "shippable",
+            "label": "Expédiable",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.facture",
+            "label": "Facturé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "c.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "generate_doc",
+            "label": "Re-générer le PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "builddoc",
+            "label": "Fusion PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "prevalidate",
+            "label": "Valider"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preshipped",
+            "label": "Classer livrée"
+        },
+        {
+            "kind": "mass_action",
+            "id": "createbills",
+            "label": "Facturer commandes"
+        },
+        {
+            "kind": "mass_action",
+            "id": "setbilled",
+            "label": "Classer Facturé"
+        },
+        {
+            "kind": "mass_action",
+            "id": "cancelorders",
+            "label": "Annuler la commande"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "button",
+            "id": "commande/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/commande/list.php?mode=common&contextpage=orderlist"
+        },
+        {
+            "kind": "button",
+            "id": "commande/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/commande/list.php?mode=kanban&contextpage=orderlist"
+        },
+        {
+            "kind": "button",
+            "id": "commande/card.php?action=create",
+            "label": "Nouvelle commande",
+            "href": "/commande/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

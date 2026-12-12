@@ -1,0 +1,239 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "hrm/evaluation_list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 6,
+        "filter": 7,
+        "column": 11,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_eval",
+            "label": "Date d'évaluation des compétences"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_user",
+            "label": "Salarié"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_job",
+            "label": "Profil de poste"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_eval_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_eval_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2",
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_job",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "6"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_eval",
+            "label": "Date d'évaluation des compétences",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user",
+            "label": "Salarié",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_job",
+            "label": "Profil de poste",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/evaluation_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/hrm/evaluation_list.php?mode=common&contextpage=evaluationlist"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/evaluation_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/hrm/evaluation_list.php?mode=kanban&contextpage=evaluationlist"
+        },
+        {
+            "kind": "button",
+            "id": "hrm/evaluation_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/hrm/evaluation_card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

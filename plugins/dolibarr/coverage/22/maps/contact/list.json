@@ -1,0 +1,475 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "contact/list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 9,
+        "filter": 14,
+        "column": 31,
+        "mass_action": 3,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.lastname",
+            "label": "Nom"
+        },
+        {
+            "kind": "sort",
+            "id": "p.firstname",
+            "label": "Prénom"
+        },
+        {
+            "kind": "sort",
+            "id": "p.phone",
+            "label": "Téléphone"
+        },
+        {
+            "kind": "sort",
+            "id": "p.phone_mobile",
+            "label": "Tél portable"
+        },
+        {
+            "kind": "sort",
+            "id": "p.email",
+            "label": "Email"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "s.name_alias",
+            "label": "Nom alternatif"
+        },
+        {
+            "kind": "sort",
+            "id": "p.priv",
+            "label": "Visibilité"
+        },
+        {
+            "kind": "sort",
+            "id": "p.statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_thirdparty",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2",
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_categ_supplier",
+            "label": "",
+            "type": "select",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_roles",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "23",
+                "24",
+                "25",
+                "3",
+                "4",
+                "5",
+                "11",
+                "12",
+                "13",
+                "15",
+                "16",
+                "17",
+                "37",
+                "38",
+                "39",
+                "48",
+                "49",
+                "52",
+                "53",
+                "7",
+                "8",
+                "9",
+                "27",
+                "28",
+                "29",
+                "30",
+                "61",
+                "63",
+                "64",
+                "55",
+                "56",
+                "57",
+                "44",
+                "45"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_lastname",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_firstname",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_phone_pro",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_phone_mobile",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_email",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_societe",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_societe_alias",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_priv",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "p.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.lastname",
+            "label": "Nom",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.firstname",
+            "label": "Prénom",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.poste",
+            "label": "Poste/fonction",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.address",
+            "label": "Adresse",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.zip",
+            "label": "Code postal",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "country.code_iso",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.birthday",
+            "label": "Anniversaire",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.phone",
+            "label": "Téléphone",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.phone_perso",
+            "label": "Tél perso.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.phone_mobile",
+            "label": "Tél portable",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.fax",
+            "label": "Fax",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.email",
+            "label": "Email",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "unsubscribed",
+            "label": "Refuser les e-mails de masse",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.priv",
+            "label": "Visibilité",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.facebook",
+            "label": "Facebook",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.instagram",
+            "label": "Instagram",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.linkedin",
+            "label": "LinkedIn",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.snapchat",
+            "label": "Snapchat",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.skype",
+            "label": "Skype",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.twitter",
+            "label": "X-Twitter",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.whatsapp",
+            "label": "Whatsapp",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.youtube",
+            "label": "Youtube",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.ip",
+            "label": "Adresse IP",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "button",
+            "id": "contact/list.php?mode=common&type=",
+            "label": "Vue liste",
+            "href": "/contact/list.php?mode=common&contextpage=contactlist&userid=0&contactname=&type=&view=&search_no_email=-1&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "contact/list.php?mode=kanban&type=",
+            "label": "Vue Kanban",
+            "href": "/contact/list.php?mode=kanban&contextpage=contactlist&userid=0&contactname=&type=&view=&search_no_email=-1&search_status=1"
+        },
+        {
+            "kind": "button",
+            "id": "contact/card.php?action=create",
+            "label": "Nouveau Contact/Adresse",
+            "href": "/contact/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

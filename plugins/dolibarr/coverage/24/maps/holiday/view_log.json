@@ -1,0 +1,254 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "holiday/view_log.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 9,
+        "column": 9,
+        "mass_action": 0,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "cpl.rowid",
+            "label": "ID"
+        },
+        {
+            "kind": "sort",
+            "id": "date_action",
+            "label": "Date"
+        },
+        {
+            "kind": "sort",
+            "id": "fk_user_action",
+            "label": "Réalisée par"
+        },
+        {
+            "kind": "sort",
+            "id": "fk_user_update",
+            "label": "Mis à jour pour"
+        },
+        {
+            "kind": "sort",
+            "id": "type_action",
+            "label": "Description"
+        },
+        {
+            "kind": "sort",
+            "id": "fk_type",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "prev_solde",
+            "label": "Précédent Solde"
+        },
+        {
+            "kind": "sort",
+            "id": "new_solde",
+            "label": "Nouveau Solde"
+        },
+        {
+            "kind": "filter",
+            "id": "search_id",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_month",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_year",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2031",
+                "2030",
+                "2029",
+                "2028",
+                "2027",
+                "2026",
+                "2025",
+                "2024",
+                "2023",
+                "2022",
+                "2021",
+                "2020",
+                "2019",
+                "2018",
+                "2017",
+                "2016"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_validator",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_employee",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_description",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2",
+                "4",
+                "5"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_prev_solde",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_new_solde",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "column",
+            "id": "cpl.rowid",
+            "label": "ID",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.date_action",
+            "label": "Date",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.fk_user_action",
+            "label": "Réalisée par",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.fk_user_update",
+            "label": "Mis à jour pour",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.type_action",
+            "label": "Description",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.fk_type",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.prev_solde",
+            "label": "Précédent Solde",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "variation",
+            "label": "Variation",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cpl.new_solde",
+            "label": "Nouveau Solde",
+            "visible": true
+        },
+        {
+            "kind": "button",
+            "id": "holiday/card.php?action=create",
+            "label": "Créer demande de congés",
+            "href": "/holiday/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

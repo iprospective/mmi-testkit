@@ -81,6 +81,10 @@ class Bootstrap
 			'langs' => $langs,
 			'mysoc' => $mysoc,
 			'root' => $root,
+			// RM3860 : URL et version déclarées par l'instance — l'URL sert en dernier recours aux suites HTTP/Hurl
+			// (après --env-url, le contrat et le manifeste), la version choisit les scénarios propres à une version.
+			'app_url' => isset($dolibarr_main_url_root) ? rtrim((string) $dolibarr_main_url_root, '/') : '',
+			'app_version' => defined('DOL_VERSION') ? (string) constant('DOL_VERSION') : '',
 		);
 	}
 }

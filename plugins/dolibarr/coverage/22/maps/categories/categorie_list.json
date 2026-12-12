@@ -1,0 +1,36 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "categories/categorie_list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 3,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "button",
+            "id": "categories/categorie_list.php?mode=common&type=product",
+            "label": "Vue liste",
+            "href": "/categories/categorie_list.php?mode=common&type=product"
+        },
+        {
+            "kind": "button",
+            "id": "categories/categorie_list.php?mode=hierarchy&type=product",
+            "label": "Vue hiérarchique",
+            "href": "/categories/categorie_list.php?mode=hierarchy&type=product"
+        },
+        {
+            "kind": "button",
+            "id": "categories/card.php?action=create&type=product",
+            "label": "Nouveau tag/catégorie",
+            "href": "/categories/card.php?action=create&type=product&backtopage=%2Fcategories%2Fcategorie_list.php%3Ftype%3Dproduct%26type%3Dproduct&type=product"
+        }
+    ]
+}

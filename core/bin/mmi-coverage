@@ -1,0 +1,163 @@
+#!/usr/bin/env php
+<?php
+/*
+ * mmi-coverage — carte de couverture des pages d'un outil (RM3860).
+ *
+ *   mmi-coverage --tool=dolibarr --base-url=URL --page=societe/list.php [--format=summary|json|yaml]
+ *   mmi-coverage --tool=dolibarr --html=FICHIER --page=societe/list.php        # hors ligne
+ *   mmi-coverage --tool=dolibarr --base-url=URL --pages-file=LISTE \
+ *                --out-maps=DIR [--out-hurl=DIR]                              # lot : une session, N pages
+ *
+ *   mmi-coverage --tool=dolibarr --from-maps=DIR --out-hurl=DIR                 # régénère les scénarios
+ *                                                                              # depuis des cartes (hors ligne)
+ * En lot, chaque page donne <DIR>/<page>.json (carte) et, avec --out-hurl, <DIR>/<page>.hurl
+ * (scénario généré depuis la carte de CETTE version). Une page inaccessible est signalée et sautée.
+ * Identifiants : MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD (jamais en argument).
+ */
+require dirname(__DIR__).'/src/Autoload.php';
+
+use Mmi\TestKit\Http\Client;
+use Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator;
+use Mmi\TestKit\Plugins\Dolibarr\Coverage\ListPageExtractor;
+use Mmi\TestKit\Plugins\Dolibarr\Coverage\PageFetcher;
+
+$o = getopt('', array('tool:', 'base-url:', 'page:', 'html:', 'format:', 'insecure', 'pages-file:', 'out-maps:', 'out-hurl:', 'from-maps:'));
+$tool = isset($o['tool']) ? $o['tool'] : 'dolibarr';
+$format = isset($o['format']) ? $o['format'] : 'summary';
+$batch = isset($o['pages-file']);
+
+// Régénération hors ligne : cartes commitées → scénarios (après une évolution du générateur, sans recette).
+if (isset($o['from-maps'])) {
+	if ($tool !== 'dolibarr' || empty($o['out-hurl']) || !is_dir($o['from-maps'])) {
+		fwrite(STDERR, "usage: mmi-coverage --tool=dolibarr --from-maps=DIR --out-hurl=DIR\n");
+		exit(2);
+	}
+	$gen = new ListHurlGenerator();
+	$root = rtrim($o['from-maps'], '/');
+	$done = 0;
+	$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+	$files = array();
+	foreach ($it as $f) {
+		if (substr($f->getPathname(), -5) === '.json') {
+			$files[] = $f->getPathname();
+		}
+	}
+	sort($files);
+	foreach ($files as $file) {
+		$map = \Mmi\TestKit\Coverage\CoverageMap::fromArray(json_decode(file_get_contents($file), true));
+		write(rtrim($o['out-hurl'], '/').substr($file, strlen($root), -5).'.hurl', $gen->generate($map));
+		$done++;
+	}
+	echo "$done scénario(s) régénéré(s) depuis $root\n";
+	exit(0);
+}
+if ($tool !== 'dolibarr'
+	|| (!$batch && empty($o['page']))
+	|| ($batch && (empty($o['out-maps']) || empty($o['base-url'])))
+	|| (!isset($o['html']) && !isset($o['base-url']))) {
+	fwrite(STDERR, "usage: mmi-coverage --tool=dolibarr (--page=<chemin> (--base-url=URL | --html=FICHIER) [--format=summary|json|yaml]"
+		." | --base-url=URL --pages-file=LISTE --out-maps=DIR [--out-hurl=DIR]) [--insecure]\n");
+	exit(2);
+}
+
+$extractor = new ListPageExtractor();
+$meta = array('generated_at' => date('c'));
+$fetcher = null;
+
+if (!isset($o['html'])) {
+	$user = (string) getenv('MMI_TEST_HTTP_USER');
+	$pass = (string) getenv('MMI_TEST_HTTP_PASSWORD');
+	if ($user === '' || $pass === '') {
+		fwrite(STDERR, "MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD requis\n");
+		exit(2);
+	}
+	$fetcher = new PageFetcher(new Client($o['base-url'], isset($o['insecure'])));
+	$meta['version'] = $fetcher->version();
+	if (!$fetcher->login($user, $pass)) {
+		fwrite(STDERR, "connexion refusée\n");
+		exit(1);
+	}
+	$meta['user'] = $user;
+}
+
+if ($batch) {
+	$pages = array_values(array_filter(array_map('trim', file($o['pages-file'])), function ($l) {
+		return $l !== '' && $l[0] !== '#';
+	}));
+	$gen = new ListHurlGenerator();
+	$done = 0;
+	$skipped = array();
+	foreach ($pages as $page) {
+		$res = $fetcher->fetch($page);
+		if ($res['status'] !== 200) {
+			$skipped[] = $page.' (HTTP '.$res['status'].')';
+			continue;
+		}
+		$map = $extractor->extract($res['body'], $page, $meta);
+		$base = preg_replace('/\.php$/', '', $page);
+		write($o['out-maps'].'/'.$base.'.json', json_encode($map->toArray(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n");
+		if (!empty($o['out-hurl'])) {
+			write($o['out-hurl'].'/'.$base.'.hurl', $gen->generate($map));
+		}
+		$done++;
+	}
+	echo "$done carte(s) sur ".count($pages)." page(s)".($meta['version'] ? ' — Dolibarr '.$meta['version'] : '')."\n";
+	foreach ($skipped as $s) {
+		echo "  sautée : $s\n";
+	}
+	exit(0);
+}
+
+$page = $o['page'];
+if (isset($o['html'])) {
+	$html = file_get_contents($o['html']);
+	if ($html === false) {
+		fwrite(STDERR, "HTML illisible : {$o['html']}\n");
+		exit(2);
+	}
+	$meta['source'] = 'html';
+} else {
+	$res = $fetcher->fetch($page);
+	if ($res['status'] !== 200) {
+		fwrite(STDERR, "page {$page} : HTTP {$res['status']}\n");
+		exit(1);
+	}
+	$html = $res['body'];
+	$meta['url'] = rtrim($o['base-url'], '/').'/'.ltrim($page, '/');
+}
+
+$map = $extractor->extract($html, $page, $meta);
+$data = $map->toArray();
+
+if ($format === 'json') {
+	echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\n";
+} elseif ($format === 'yaml') {
+	if (!class_exists('Symfony\\Component\\Yaml\\Yaml')) {
+		fwrite(STDERR, "symfony/yaml requis pour --format=yaml (ou --format=json)\n");
+		exit(2);
+	}
+	echo \Symfony\Component\Yaml\Yaml::dump($data, 4, 2);
+} else {
+	echo "Carte {$data['tool']} ".(isset($data['version']) ? $data['version'].' ' : '')."— {$data['page']}\n";
+	foreach ($data['counts'] as $kind => $n) {
+		echo sprintf("\n%-12s %d\n", $kind, $n);
+		foreach ($map->elements($kind) as $e) {
+			$extra = '';
+			if (isset($e['type'])) {
+				$extra .= ' ['.$e['type'].(!empty($e['values']) ? ': '.implode('|', array_slice($e['values'], 0, 6)).(count($e['values']) > 6 ? '|…' : '') : '').']';
+			}
+			if (isset($e['visible'])) {
+				$extra .= $e['visible'] ? ' (affichée)' : ' (masquée)';
+			}
+			echo sprintf("  %-38s %s%s\n", $e['id'], $e['label'], $extra);
+		}
+	}
+}
+
+function write($file, $content)
+{
+	if (!is_dir(dirname($file))) {
+		mkdir(dirname($file), 0775, true);
+	}
+	file_put_contents($file, $content);
+}

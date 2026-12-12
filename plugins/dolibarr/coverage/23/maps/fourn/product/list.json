@@ -1,0 +1,59 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "fourn/product/list.php",
+    "generated_at": "2026-11-26T23:09:58+00:00",
+    "version": "23.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 1,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.ref_fourn",
+            "label": "Réf. fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "p.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.fk_soc",
+            "label": "Fournisseur"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.price",
+            "label": "Prix d'achat"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.quantity",
+            "label": "Qté achat minimum"
+        },
+        {
+            "kind": "sort",
+            "id": "ppf.unitprice",
+            "label": "Prix unitaire"
+        },
+        {
+            "kind": "button",
+            "id": "product/list.php?action=create",
+            "label": "Nouveau",
+            "href": "/product/list.php?action=create&backtopage=%2Ffourn%2Fproduct%2Flist.php"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "bookcal/availabilities_list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 0
+    },
+    "elements": []
+}

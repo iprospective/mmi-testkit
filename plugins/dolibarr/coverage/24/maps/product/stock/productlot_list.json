@@ -1,0 +1,191 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "product/stock/productlot_list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 4,
+        "filter": 6,
+        "column": 10,
+        "mass_action": 0,
+        "button": 1,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.fk_product",
+            "label": "Produit"
+        },
+        {
+            "kind": "sort",
+            "id": "t.batch",
+            "label": "Lot/Série"
+        },
+        {
+            "kind": "sort",
+            "id": "t.sellby",
+            "label": "DLC"
+        },
+        {
+            "kind": "sort",
+            "id": "t.eatby",
+            "label": "DMD/DLUO"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_product",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_batch",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sellby_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_sellby_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_eatby_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_eatby_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_product",
+            "label": "Produit",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.batch",
+            "label": "Lot/Série",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.sellby",
+            "label": "DLC",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.eatby",
+            "label": "DMD/DLUO",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.last_main_doc",
+            "label": "Dernier document généré",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "button",
+            "id": "product/stock/productlot_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/product/stock/productlot_card.php?action=create&backtopage=%2Fproduct%2Fstock%2Fproductlot_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

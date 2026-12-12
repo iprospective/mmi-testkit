@@ -1,0 +1,347 @@
+# GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de accountancy/bookkeeping/listbyaccount.php — Dolibarr 24.0.4
+# Ne pas éditer : régénérer. Compte : {"sort":7,"filter":10,"column":12,"mass_action":4,"button":5,"limit":10}
+# Boutons non cliqués (action à effet) : accountancy/bookkeeping/listbyaccount.php?action=exporttopdf
+# Filtres non générés (date décomposée ou sans valeur) : search_accountancy_code_start, search_accountancy_code_end, search_date_start, search_date_end
+# Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
+# `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
+
+# Page de base
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.piece_num asc — Num. écriture
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.piece_num&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.piece_num desc — Num. écriture
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.piece_num&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.code_journal asc — Journal
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.code_journal&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.code_journal desc — Journal
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.code_journal&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.doc_date asc — Date
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.doc_date&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.doc_date desc — Date
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.doc_date&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.doc_ref asc — Pièce
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.doc_ref&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.doc_ref desc — Pièce
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.doc_ref&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.label_operation asc — Libellé
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.label_operation&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.label_operation desc — Libellé
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.label_operation&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.debit asc — Débit
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.debit&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.debit desc — Débit
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.debit&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.credit asc — Crédit
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.credit&sortorder=asc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Tri t.credit desc — Crédit
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?sortfield=t.credit&sortorder=desc
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Filtre search_mvt_num (text) = 1
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?search_mvt_num=1
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_mvt_num'])[1]/@value)" == "1"
+[Captures]
+sort_link: xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)"
+
+# … puis clic sur un tri : le filtre search_mvt_num doit survivre
+GET {{base_url}}{{sort_link}}
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_mvt_num'])[1]/@value)" == "1"
+xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)" contains "search_mvt_num"
+
+# Filtre search_ledger_code (multiselect) = AC
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?search_ledger_code%5B%5D=AC
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "count(//select[@name='search_ledger_code[]']/option[@selected and @value='AC'])" >= 1
+[Captures]
+sort_link: xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)"
+
+# … puis clic sur un tri : le filtre search_ledger_code doit survivre
+GET {{base_url}}{{sort_link}}
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "count(//select[@name='search_ledger_code[]']/option[@selected and @value='AC'])" >= 1
+xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)" contains "search_ledger_code"
+
+# Filtre search_doc_ref (text) = 1
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?search_doc_ref=1
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_doc_ref'])[1]/@value)" == "1"
+[Captures]
+sort_link: xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)"
+
+# … puis clic sur un tri : le filtre search_doc_ref doit survivre
+GET {{base_url}}{{sort_link}}
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_doc_ref'])[1]/@value)" == "1"
+xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)" contains "search_doc_ref"
+
+# Filtre search_label_operation (text) = 1
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?search_label_operation=1
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_label_operation'])[1]/@value)" == "1"
+[Captures]
+sort_link: xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)"
+
+# … puis clic sur un tri : le filtre search_label_operation doit survivre
+GET {{base_url}}{{sort_link}}
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_label_operation'])[1]/@value)" == "1"
+xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)" contains "search_label_operation"
+
+# Filtre search_debit (text) = 1
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?search_debit=1
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_debit'])[1]/@value)" == "1"
+[Captures]
+sort_link: xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)"
+
+# … puis clic sur un tri : le filtre search_debit doit survivre
+GET {{base_url}}{{sort_link}}
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_debit'])[1]/@value)" == "1"
+xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)" contains "search_debit"
+
+# Filtre search_credit (text) = 1
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?search_credit=1
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_credit'])[1]/@value)" == "1"
+[Captures]
+sort_link: xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)"
+
+# … puis clic sur un tri : le filtre search_credit doit survivre
+GET {{base_url}}{{sort_link}}
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+xpath "string((//input[@name='search_credit'])[1]/@value)" == "1"
+xpath "string((//th//a[contains(@href,'sortfield=')])[1]/@href)" contains "search_credit"
+
+# Bouton Voir vue liste
+GET {{base_url}}/accountancy/bookkeeping/list.php
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Bouton Affichage par compte comptable
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Bouton Affichage par compte auxiliaire
+GET {{base_url}}/accountancy/bookkeeping/listbyaccount.php?type=sub
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+
+# Bouton Nouvelle écriture comptable
+GET {{base_url}}/accountancy/bookkeeping/card.php?action=create
+HTTP 200
+[Asserts]
+body not contains "xdebug-error"
+body not contains "DB_ERROR"
+body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
+xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
+xpath "count(//input[@name='actionlogin'])" == 0
+

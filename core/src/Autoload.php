@@ -9,7 +9,10 @@ spl_autoload_register(function ($class) {
 	$relative = substr($class, strlen($prefix));
 	$root = dirname(__DIR__, 2);
 	$plugin = $root.'/plugins/dolibarr';
-	if ($relative === 'Bootstrap' || $relative === 'Environment') {
+	if (preg_match('#^Plugins\\\\([A-Za-z0-9]+)\\\\(.+)$#', $relative, $m)) {
+		// RM3860 : espace de noms générique des plugins — Plugins\<Outil>\X → plugins/<outil>/src/X.php
+		$file = $root.'/plugins/'.strtolower($m[1]).'/src/'.str_replace('\\', '/', $m[2]).'.php';
+	} elseif ($relative === 'Bootstrap' || $relative === 'Environment') {
 		$file = $plugin.'/src/'.$relative.'.php';
 	} elseif (strpos($relative, 'Fixtures\\') === 0) {
 		$file = $plugin.'/src/'.str_replace('\\', '/', $relative).'.php';

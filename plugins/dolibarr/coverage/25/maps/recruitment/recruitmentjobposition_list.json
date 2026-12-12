@@ -1,0 +1,298 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "recruitment/recruitmentjobposition_list.php",
+    "generated_at": "2026-11-26T23:11:37+00:00",
+    "version": "25.0.0-beta",
+    "user": "karl",
+    "counts": {
+        "sort": 7,
+        "filter": 8,
+        "column": 19,
+        "mass_action": 1,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.label",
+            "label": "Intitulé du poste"
+        },
+        {
+            "kind": "sort",
+            "id": "t.qty",
+            "label": "Nombre de postes disponibles"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_user_recruiter",
+            "label": "Responsable du recrutement"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_planned",
+            "label": "Date souhaitée"
+        },
+        {
+            "kind": "sort",
+            "id": "t.remuneration_suggested",
+            "label": "Salaire"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_qty",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_user_recruiter",
+            "label": "",
+            "type": "select",
+            "values": [
+                "2",
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_planned_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_planned_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_remuneration_suggested",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "3",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.rowid",
+            "label": "ID technique",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.label",
+            "label": "Intitulé du poste",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.qty",
+            "label": "Nombre de postes disponibles",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_project",
+            "label": "Projet",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_recruiter",
+            "label": "Responsable du recrutement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.email_recruiter",
+            "label": "Email recruteur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_supervisor",
+            "label": "Responsable futur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_establishment",
+            "label": "Etablissement",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc",
+            "label": "Lieu de travail",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_planned",
+            "label": "Date souhaitée",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.remuneration_suggested",
+            "label": "Salaire",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "nbapplications",
+            "label": "Applications",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "recruitment/recruitmentjobposition_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/recruitment/recruitmentjobposition_list.php?mode=common&contextpage=recruitmentjobpositionlist"
+        },
+        {
+            "kind": "button",
+            "id": "recruitment/recruitmentjobposition_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/recruitment/recruitmentjobposition_list.php?mode=kanban&contextpage=recruitmentjobpositionlist"
+        },
+        {
+            "kind": "button",
+            "id": "recruitment/recruitmentjobposition_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/recruitment/recruitmentjobposition_card.php?action=create&backtopage=%2Frecruitment%2Frecruitmentjobposition_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

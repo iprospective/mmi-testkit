@@ -1,0 +1,131 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "multicurrency/multicurrency_rate.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 3,
+        "filter": 4,
+        "column": 3,
+        "mass_action": 1,
+        "button": 0,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "cr.date_sync",
+            "label": "Date"
+        },
+        {
+            "kind": "sort",
+            "id": "m.code",
+            "label": "Code"
+        },
+        {
+            "kind": "sort",
+            "id": "cr.rate",
+            "label": "Taux"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_sync",
+            "label": "",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_sync_end",
+            "label": "",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_code",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_rate",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "column",
+            "id": "cr.date_sync",
+            "label": "Date",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "cr.rate",
+            "label": "Taux",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "m.code",
+            "label": "Code",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

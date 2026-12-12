@@ -1,0 +1,185 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "compta/bank/list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 6,
+        "filter": 5,
+        "column": 12,
+        "mass_action": 2,
+        "button": 3,
+        "limit": 0
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "b.ref",
+            "label": "Comptes bancaires"
+        },
+        {
+            "kind": "sort",
+            "id": "b.label",
+            "label": "Libellé"
+        },
+        {
+            "kind": "sort",
+            "id": "b.number",
+            "label": "Numéro"
+        },
+        {
+            "kind": "sort",
+            "id": "b.account_number",
+            "label": "Compte comptable"
+        },
+        {
+            "kind": "sort",
+            "id": "b.fk_accountancy_journal",
+            "label": "Code journal comptable"
+        },
+        {
+            "kind": "sort",
+            "id": "b.clos",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_bank_account_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_number",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "opened",
+                "closed"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "b.ref",
+            "label": "Comptes bancaires",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "b.label",
+            "label": "Libellé",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "accountype",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "b.number",
+            "label": "Numéro",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "b.account_number",
+            "label": "Compte comptable",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "b.fk_accountancy_journal",
+            "label": "Code journal comptable",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "b.currency_code",
+            "label": "Devise",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "toreconcile",
+            "label": "Écritures à rapprocher",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "b.datec",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "b.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "b.clos",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "balance",
+            "label": "Solde",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "button",
+            "id": "compta/bank/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/compta/bank/list.php?mode=common&contextpage=bankaccountlist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/bank/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/compta/bank/list.php?mode=kanban&contextpage=bankaccountlist"
+        },
+        {
+            "kind": "button",
+            "id": "compta/bank/card.php?action=create",
+            "label": "Nouveau compte financier",
+            "href": "/compta/bank/card.php?action=create"
+        }
+    ]
+}

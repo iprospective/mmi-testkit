@@ -1,0 +1,17 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "hrm/position.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 0,
+        "filter": 0,
+        "column": 0,
+        "mass_action": 0,
+        "button": 0,
+        "limit": 0
+    },
+    "elements": []
+}

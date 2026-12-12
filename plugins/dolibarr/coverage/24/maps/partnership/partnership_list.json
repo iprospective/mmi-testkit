@@ -1,0 +1,304 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "partnership/partnership_list.php",
+    "generated_at": "2026-11-26T23:10:46+00:00",
+    "version": "24.0.4",
+    "user": "karl",
+    "counts": {
+        "sort": 6,
+        "filter": 8,
+        "column": 17,
+        "mass_action": 4,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "t.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_type",
+            "label": "Type"
+        },
+        {
+            "kind": "sort",
+            "id": "t.fk_soc",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_partnership_start",
+            "label": "Date de début"
+        },
+        {
+            "kind": "sort",
+            "id": "t.date_partnership_end",
+            "label": "Date de fin"
+        },
+        {
+            "kind": "sort",
+            "id": "t.status",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_type",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_fk_soc",
+            "label": "",
+            "type": "select",
+            "values": [
+                "13",
+                "7",
+                "8",
+                "9",
+                "11",
+                "12"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_start_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_start_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_end_dtstart",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_partnership_end_dtend",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "9"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "t.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_type",
+            "label": "Type",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.town",
+            "label": "Ville",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.country",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc_member",
+            "label": "Adhérent",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_soc_dateend",
+            "label": "Date fin adhésion",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_partnership_start",
+            "label": "Date de début",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.date_partnership_end",
+            "label": "Date de fin",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "t.reason_decline_or_cancel",
+            "label": "Raison du refus ou de l'annulation",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.ip",
+            "label": "IP du demandeur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.date_creation",
+            "label": "Date création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.tms",
+            "label": "Date modification",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_creat",
+            "label": "Créé par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.fk_user_modif",
+            "label": "Mise à jour par",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "t.status",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "approve",
+            "label": "Valider et Approuver"
+        },
+        {
+            "kind": "mass_action",
+            "id": "cancel",
+            "label": "Annuler"
+        },
+        {
+            "kind": "mass_action",
+            "id": "presend",
+            "label": "Envoyer email"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "button",
+            "id": "partnership/partnership_list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/partnership/partnership_list.php?mode=common&contextpage=partnershippartnershiplist"
+        },
+        {
+            "kind": "button",
+            "id": "partnership/partnership_list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/partnership/partnership_list.php?mode=kanban&contextpage=partnershippartnershiplist"
+        },
+        {
+            "kind": "button",
+            "id": "partnership/partnership_card.php?action=create",
+            "label": "Nouveau",
+            "href": "/partnership/partnership_card.php?action=create&backtopage=%2Fpartnership%2Fpartnership_list.php"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}

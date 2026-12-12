@@ -1,0 +1,462 @@
+{
+    "schema": 1,
+    "tool": "dolibarr",
+    "page": "projet/list.php",
+    "generated_at": "2026-11-26T23:09:19+00:00",
+    "version": "22.0.5",
+    "user": "karl",
+    "counts": {
+        "sort": 8,
+        "filter": 14,
+        "column": 32,
+        "mass_action": 6,
+        "button": 3,
+        "limit": 10
+    },
+    "elements": [
+        {
+            "kind": "sort",
+            "id": "p.ref",
+            "label": "Réf."
+        },
+        {
+            "kind": "sort",
+            "id": "p.title",
+            "label": "Libellé projet"
+        },
+        {
+            "kind": "sort",
+            "id": "s.nom",
+            "label": "Tiers"
+        },
+        {
+            "kind": "sort",
+            "id": "p.datee",
+            "label": "Date fin"
+        },
+        {
+            "kind": "sort",
+            "id": "p.fk_opp_status",
+            "label": "Statut opportunité"
+        },
+        {
+            "kind": "sort",
+            "id": "p.opp_amount",
+            "label": "Montant opportunité"
+        },
+        {
+            "kind": "sort",
+            "id": "p.opp_percent",
+            "label": "Prob. opp."
+        },
+        {
+            "kind": "sort",
+            "id": "p.fk_statut",
+            "label": "État"
+        },
+        {
+            "kind": "filter",
+            "id": "search_project_user",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_project_contact",
+            "label": "",
+            "type": "select",
+            "values": []
+        },
+        {
+            "kind": "filter",
+            "id": "search_sale",
+            "label": "",
+            "type": "select",
+            "values": [
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_category_project_list",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "-2"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_option",
+            "label": "",
+            "type": "checkbox",
+            "value": "late"
+        },
+        {
+            "kind": "filter",
+            "id": "search_ref",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_label",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_societe",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end_start",
+            "label": "Du",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_date_end_end",
+            "label": "au",
+            "type": "date"
+        },
+        {
+            "kind": "filter",
+            "id": "search_opp_status",
+            "label": "",
+            "type": "select",
+            "values": [
+                "all",
+                "openedopp",
+                "notopenedopp",
+                "none",
+                "1",
+                "2",
+                "3",
+                "4",
+                "6",
+                "7"
+            ]
+        },
+        {
+            "kind": "filter",
+            "id": "search_opp_amount",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_opp_percent",
+            "label": "",
+            "type": "text"
+        },
+        {
+            "kind": "filter",
+            "id": "search_status",
+            "label": "",
+            "type": "multiselect",
+            "values": [
+                "0",
+                "1",
+                "2"
+            ]
+        },
+        {
+            "kind": "column",
+            "id": "p.ref",
+            "label": "Réf.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.title",
+            "label": "Libellé projet",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.nom",
+            "label": "Tiers",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "s.name_alias",
+            "label": "Nom alternatif",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "co.country_code",
+            "label": "Pays",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "commercial",
+            "label": "Commerciaux du tiers",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.dateo",
+            "label": "Date début",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.datee",
+            "label": "Date fin",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.public",
+            "label": "Visibilité",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_opp_status",
+            "label": "Statut opportunité",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.opp_percent",
+            "label": "Prob. opp.",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "opp_weighted_amount",
+            "label": "Montant pondéré opp.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.opp_amount",
+            "label": "Montant opportunité",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.budget_amount",
+            "label": "Budget",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "c.assigned",
+            "label": "Assigné à",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.usage_opportunity",
+            "label": "Utilisation: Opportunité",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.usage_task",
+            "label": "Utilisation: Tâches",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.usage_bill_time",
+            "label": "Utilisation: Facturation du temps",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.usage_organize_event",
+            "label": "Utilisation: Organisation d'événements",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "u.login",
+            "label": "Auteur",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.date_start_event",
+            "label": "Date de début de l'événement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.date_end_event",
+            "label": "Date de fin de l'événement",
+            "visible": true
+        },
+        {
+            "kind": "column",
+            "id": "p.accept_conference_suggestions",
+            "label": "Autoriser les visiteurs à suggérer des conférences",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.accept_booth_suggestions",
+            "label": "Autoriser des personnes à postuler pour un stand",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.price_registration",
+            "label": "Prix de l'inscription",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.price_booth",
+            "label": "Prix d’inscription pour un stand",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.max_attendees",
+            "label": "Nombre maximum de participants",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.datec",
+            "label": "Date de création",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.tms",
+            "label": "Date modif.",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.import_key",
+            "label": "Id import",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.email_msgid",
+            "label": "E-mail MsgID",
+            "visible": false
+        },
+        {
+            "kind": "column",
+            "id": "p.fk_statut",
+            "label": "État",
+            "visible": true
+        },
+        {
+            "kind": "mass_action",
+            "id": "validate",
+            "label": "Valider"
+        },
+        {
+            "kind": "mass_action",
+            "id": "generate_doc",
+            "label": "Re-générer le PDF"
+        },
+        {
+            "kind": "mass_action",
+            "id": "close",
+            "label": "Clôturer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffectuser",
+            "label": "Assigné un utilisateur"
+        },
+        {
+            "kind": "mass_action",
+            "id": "predelete",
+            "label": "Supprimer"
+        },
+        {
+            "kind": "mass_action",
+            "id": "preaffecttag",
+            "label": "Affecter un tag/catégorie"
+        },
+        {
+            "kind": "button",
+            "id": "projet/list.php?mode=common",
+            "label": "Vue liste",
+            "href": "/projet/list.php?mode=common&contextpage=projectlist&search_entity=0&search_status=0%2C1"
+        },
+        {
+            "kind": "button",
+            "id": "projet/list.php?mode=kanban",
+            "label": "Vue Kanban",
+            "href": "/projet/list.php?mode=kanban&contextpage=projectlist&search_entity=0&search_status=0%2C1"
+        },
+        {
+            "kind": "button",
+            "id": "projet/card.php?action=create",
+            "label": "Nouveau projet",
+            "href": "/projet/card.php?action=create"
+        },
+        {
+            "kind": "limit",
+            "id": "10",
+            "label": "10"
+        },
+        {
+            "kind": "limit",
+            "id": "15",
+            "label": "15"
+        },
+        {
+            "kind": "limit",
+            "id": "20",
+            "label": "20"
+        },
+        {
+            "kind": "limit",
+            "id": "25",
+            "label": "25"
+        },
+        {
+            "kind": "limit",
+            "id": "50",
+            "label": "50"
+        },
+        {
+            "kind": "limit",
+            "id": "100",
+            "label": "100"
+        },
+        {
+            "kind": "limit",
+            "id": "250",
+            "label": "250"
+        },
+        {
+            "kind": "limit",
+            "id": "500",
+            "label": "500"
+        },
+        {
+            "kind": "limit",
+            "id": "1000",
+            "label": "1000"
+        },
+        {
+            "kind": "limit",
+            "id": "5000",
+            "label": "5000"
+        }
+    ]
+}
