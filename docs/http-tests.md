@@ -1,8 +1,9 @@
 # Tests HTTP et CSRF
 
 Les tests CLI ne peuvent pas vérifier une session web, un cookie, une page de
-connexion ou un jeton CSRF. TestKit fournit un client cURL et le workflow
-`http_security`.
+connexion ou un jeton CSRF. Depuis RM3857, les parcours HTTP s'écrivent en
+**Hurl** : voir [hurl.md](hurl.md) (adaptateur, variables, mode hybride, scénarios
+natifs Dolibarr). Le client cURL et `http_business` restent en PHP.
 
 ## Configuration
 
@@ -23,8 +24,16 @@ MMI_TEST_HTTP_PASSWORD="$(cat /chemin/secret)" \
 php plugins/dolibarr/scripts/create-test-user.php /chemin/vers/htdocs
 ```
 
-Le script crée le compte s’il n’existe pas, le passe admin/actif et met à jour
+Le script crée le compte s’il n’existe pas, le passe admin/actif, lui donne tous
+les droits des modules activés (un admin sans droit de module reçoit « Access
+denied » sur certaines fiches) et met à jour
 le mot de passe. Réserver ce compte à la recette.
+
+En CI, le job manuel `recette-account` fait la même chose sur le runner
+`dolibarr-recette`, avec les variables CI `MMI_TEST_HTTP_USER` /
+`MMI_TEST_HTTP_PASSWORD` : le secret ne sort pas de la CI. Pipeline lancé avec
+`RUN_RECETTE_ACCOUNT=1` et `DOLIBARR_ROOT` ; le job refuse un docroot hors
+`dolibarr-test`.
 
 ## Workflow
 
@@ -32,16 +41,20 @@ Le manifeste v20 contient :
 
 ```yaml
 - id: http_security
-  class: Mmi\TestKit\Workflows\HttpSecurity
+  type: hurl
+  files: [plugins/dolibarr/hurl/security]
 ```
 
-Il exécute :
+Scénarios `plugins/dolibarr/hurl/security/` (ex-workflow PHP `HttpSecurity`,
+réécrit en Hurl par RM3857) :
 
-1. `GET /index.php` et vérifie la page de connexion ;
-2. extraction du champ `token` ;
-3. `POST` de connexion avec un token invalide : la session ne doit pas s’ouvrir ;
-4. nouvelle session, token valide, `POST` de connexion ;
-5. vérification que la page authentifiée est accessible.
+1. `login-page.hurl` : page de connexion, champs et jeton CSRF ;
+2. `login-invalid-token.hurl` : `POST` de connexion avec un token invalide, la
+   session ne doit pas s’ouvrir ;
+3. `login-valid-token.hurl` : nouvelle session, token relu, la page authentifiée
+   est servie ;
+4. `protected-page-anonymous.hurl` : sans session, une page métier renvoie le
+   formulaire de connexion.
 
 Le manifeste v20 contient aussi `http_business` :
 
@@ -79,13 +92,35 @@ que le workflow adapte les champs du formulaire.
 
 ## Limites
 
-- `http_security` couvre la connexion et le CSRF de connexion.
+- `http_security` couvre la connexion et le CSRF de connexion ; `hurl_order`
+  (mode hybride PHP + Hurl) couvre la commande et nettoie ce qu'il crée.
 - `http_business` couvre commande, facture et paiement ; il écrit dans la base
   de recette et ne fait pas de nettoyage automatique.
 - Les tests HTTP ne remplacent pas les tests de données : ils vérifient la
   session et la surface web.
 
-## Workflows à gestes
+## Workflows à gestes (déprécié)
+
+> **Déprécié (RM3857).** Le DSL de gestes n'évolue plus : écrire les nouveaux
+> parcours en `.hurl` ([hurl.md](hurl.md), table de correspondance des gestes).
+> Il sera retiré après une campagne de non-régression.
+
+L'exemple ci-dessous, en Hurl :
+
+```hurl
+GET {{base_url}}/
+HTTP 200
+[Captures]
+csrf: xpath "string(//input[@name='csrf']/@value)"
+
+POST {{base_url}}/contact
+[FormParams]
+csrf: {{csrf}}
+nom: ZZ Test
+HTTP 200
+[Asserts]
+body contains "Merci"
+```
 
 Un workflow peut être décrit sans texte libre, avec des gestes exécutés par
 `core/bin/mmi-gesture` :

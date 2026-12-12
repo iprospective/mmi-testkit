@@ -12,7 +12,7 @@ class Application
 {
 	public function run($argv)
 	{
-		$options = getopt('', array('manifest:', 'env:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'timeout:', 'memory-limit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
+		$options = getopt('', array('manifest:', 'env:', 'env-url:', 'env-contract:', 'dolibarr-root:', 'task:', 'run-id:', 'knowledge-commit:', 'timeout:', 'memory-limit:', 'subset:', 'report:', 'report-dir:', 'history', 'diagnose', 'limit:', 'keep', 'verbose', 'list', 'help'));
 
 		if (isset($options['help']) || !isset($options['manifest'])) {
 			$this->usage();
@@ -28,7 +28,7 @@ class Application
 
 		if (isset($options['list'])) {
 			foreach ($manifest->suites() as $suite) {
-				echo (isset($suite['id']) ? $suite['id'] : '?')."\t".(isset($suite['class']) ? $suite['class'] : '')."\n";
+				echo (isset($suite['id']) ? $suite['id'] : '?')."\t".(isset($suite['type']) ? 'type:'.$suite['type'] : (isset($suite['class']) ? $suite['class'] : ''))."\n";
 			}
 			return 0;
 		}
@@ -98,6 +98,9 @@ class Application
 				array(
 					'task' => isset($options['task']) ? $options['task'] : $manifest->task(),
 					'env' => $envName,
+					// RM3846/RM3857 : l'URL visée par les suites HTTP — --env-url, sinon le contrat, sinon le manifeste
+					'env_url' => isset($options['env-url']) && trim($options['env-url']) !== '' ? trim($options['env-url'])
+						: ($contract ? $contract->url() : ''),
 					'run_id' => isset($options['run-id']) ? $options['run-id'] : '',
 					'knowledge_commit' => isset($options['knowledge-commit']) ? $options['knowledge-commit'] : ($contract ? $contract->knowledgeCommit() : ''),
 				)
@@ -208,6 +211,7 @@ class Application
 		echo "       mmi-test --manifest=FILE --diagnose\n";
 		echo "  --manifest=FILE        manifeste YAML\n";
 		echo "  --env=NOM              nom de l’env testé (historique, rapport) ; défaut : contrat, sinon manifeste\n";
+		echo "  --env-url=URL          URL de l’env testé (suites HTTP/Hurl) ; défaut : contrat, sinon env.url du manifeste\n";
 		echo "  --env-contract=FILE    contrat d’environnement PM (schema 1)\n";
 		echo "  --task=RM1234          tâche PM rattachée au run\n";
 		echo "  --run-id=ID            identifiant idempotent du run\n";

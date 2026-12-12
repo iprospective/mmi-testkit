@@ -20,8 +20,18 @@ lint:
 
 test:
   stage: test
+  variables:
+    HURL_VERSION: "8.1.0"
   script:
-    - php core/tests/run.php
+    # RM3857 : Hurl pour les tests d'exécution de l'adaptateur ; sans réseau, ces tests sont sautés (annoncé), pas verts
+    - |
+      if curl -fsSL "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C /tmp; then
+        export MMI_TEST_HURL_BIN="/tmp/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu/bin/hurl"
+        "$MMI_TEST_HURL_BIN" --version
+      else
+        echo "hurl non installé - tests d'exécution Hurl sautés"
+      fi
+      php core/tests/run.php
 
 integration:
   stage: test
@@ -29,17 +39,30 @@ integration:
     - dolibarr-recette
   variables:
     REPORT_DIR: "$CI_PROJECT_DIR/reports"
+    HURL_VERSION: "8.1.0"
   rules:
     - if: '$RUN_INTEGRATION == "1"'
       when: manual
   script:
     - test -n "$DOLIBARR_ROOT"
     - test -n "$TASK"
+    # RM3857 : les suites `type: hurl` exigent hurl sur le runner (sinon elles échouent, jamais vertes)
+    # Absent du runner : le job le télécharge (version fixée) pour sa propre exécution, sans rien installer à demeure.
+    - |
+      if ! command -v hurl >/dev/null && ! test -x "$HOME/.local/bin/hurl" && ! test -x "${MMI_TEST_HURL_BIN:-/nonexistent}"; then
+        if curl -fsSL "https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz -C "$CI_PROJECT_DIR"; then
+          echo "MMI_TEST_HURL_BIN=$CI_PROJECT_DIR/hurl-${HURL_VERSION}-x86_64-unknown-linux-gnu/bin/hurl" > .hurl.env
+        else
+          echo "ATTENTION - hurl absent du runner et non téléchargeable, les suites Hurl échoueront"
+        fi
+      fi
+    - if test -f .hurl.env; then export $(cat .hurl.env); "$MMI_TEST_HURL_BIN" --version; fi
+    # RM3846/RM3857 : l'URL de l'env testé, si pm-testkit la fournit, est transmise (--env-url)
     - mkdir -p "$REPORT_DIR"
     - touch "$REPORT_DIR/.debut"
     # RM3837 : ENV et SUBSET posés par `pm-testkit run` sont TRANSMIS (avant : ignorés — toutes les suites tournaient,
     # et le run était rangé sous l'env écrit en dur dans le manifeste)
-    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="$REPORT_DIR" ${ENV:+--env="$ENV"} ${SUBSET:+--subset="$SUBSET"}
+    - php -d xdebug.mode=off -d xdebug.collect_params=0 core/bin/mmi-test --manifest="${MANIFEST:-plugins/dolibarr/manifests/20.0-mmi.yml}" --dolibarr-root="$DOLIBARR_ROOT" --task="$TASK" --run-id="${RUN_ID:-}" --report-dir="$REPORT_DIR" ${ENV:+--env="$ENV"} ${ENV_URL:+--env-url="$ENV_URL"} ${SUBSET:+--subset="$SUBSET"}
     # RM3837 : pas de rapport = pas de verdict. Un run qui meurt en route (die d'une dépendance) sortait 0 sans rien écrire.
     - |
       test -n "$(find "$REPORT_DIR" -name '*.json' ! -name latest.json -newer "$REPORT_DIR/.debut" -print -quit)" || { echo "aucun rapport écrit, le run n'est pas allé au bout" >&2; exit 1; }
@@ -48,6 +71,24 @@ integration:
     paths:
       - reports/
     expire_in: 30 days
+
+# RM3857 (choix B, Mathieu, 09/12) : (re)synchroniser le compte HTTP de recette avec les variables CI
+# MMI_TEST_HTTP_USER / MMI_TEST_HTTP_PASSWORD. Le secret ne sort jamais de la CI : il est lu ici, dans
+# l'environnement du job, et transmis au script par l'environnement (jamais en argument ni dans la trace).
+recette-account:
+  stage: test
+  tags:
+    - dolibarr-recette
+  rules:
+    - if: '$RUN_RECETTE_ACCOUNT == "1"'
+      when: manual
+  script:
+    - test -n "$DOLIBARR_ROOT"
+    - test -n "$MMI_TEST_HTTP_USER"
+    - test -n "$MMI_TEST_HTTP_PASSWORD"
+    # recette uniquement : un docroot hors dolibarr-test est refusé
+    - case "$DOLIBARR_ROOT" in */dolibarr-test/*) ;; *) echo "refus - docroot hors recette" >&2; exit 1 ;; esac
+    - php -d xdebug.mode=off plugins/dolibarr/scripts/create-test-user.php "$DOLIBARR_ROOT"
 
 package:
   stage: package
