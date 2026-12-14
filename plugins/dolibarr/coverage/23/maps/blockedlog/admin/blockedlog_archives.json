@@ -31,9 +31,9 @@
         },
         {
             "kind": "button",
-            "id": "blockedlog/admin/javascript:console.log(\"open add file form\");jQuery(\".divattachnewfile\").toggle(); if (!jQuery(\".divattachnewfile\").is(\":hidden\")) { jQuery(\".divattachnewfile input[type='file']\").first().click();} void(0);",
+            "id": "js:Nouveau",
             "label": "Nouveau",
-            "href": "/blockedlog/admin/javascript:console.log(\"open add file form\");jQuery(\".divattachnewfile\").toggle(); if (!jQuery(\".divattachnewfile\").is(\":hidden\")) { jQuery(\".divattachnewfile input[type='file']\").first().click();} void(0);"
+            "js": true
         }
     ]
 }

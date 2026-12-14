@@ -79,7 +79,8 @@ class ListHurlGenerator
 		foreach ($map->elements('button') as $b) {
 			// Un bouton javascript, ou qui déclenche une action (autre que l'ouverture d'un formulaire de
 			// création), n'est pas cliqué.
-			if (!empty($b['js']) || preg_match('/[?&]action=(?!create\b)/', $b['id'])) {
+			// `javascript:` dans l'id : carte extraite avant que l'extracteur ne marque ces boutons (js) — jamais appelé.
+			if (!empty($b['js']) || stripos($b['id'], 'javascript:') !== false || preg_match('/[?&]action=(?!create\b)/', $b['id'])) {
 				$unsafe[] = $b['id'];
 				continue;
 			}
