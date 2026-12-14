@@ -1,5 +1,6 @@
 # GÉNÉRÉ par mmi-coverage (RM3860) depuis la carte de blockedlog/admin/blockedlog_archives.php — Dolibarr 23.0.4
 # Ne pas éditer : régénérer. Compte : {"sort":3,"filter":0,"column":0,"mass_action":0,"button":1,"limit":0}
+# Boutons non cliqués (action à effet) : js:Nouveau
 # Se joue en suite `type: hurl` (plugins/dolibarr/manifests/coverage-lists.yml) : la session vient du
 # `setup` plugins/dolibarr/hurl/session/login.hurl, ce scénario ne se connecte pas lui-même.
 
@@ -65,16 +66,6 @@ xpath "count(//input[@name='actionlogin'])" == 0
 
 # Tri date desc — Date
 GET {{base_url}}/blockedlog/admin/blockedlog_archives.php?sortfield=date&sortorder=desc
-HTTP 200
-[Asserts]
-body not contains "xdebug-error"
-body not contains "DB_ERROR"
-body not matches /<b>(Warning|Notice|Deprecated|Fatal error|Parse error)<\/b>:/
-xpath "count(//div[contains(concat(' ',normalize-space(@class),' '),' error ')][normalize-space()!=''])" == 0
-xpath "count(//input[@name='actionlogin'])" == 0
-
-# Bouton Nouveau
-GET {{base_url}}/blockedlog/admin/javascript:console.log("open add file form");jQuery(".divattachnewfile").toggle(); if (!jQuery(".divattachnewfile").is(":hidden")) { jQuery(".divattachnewfile input[type='file']").first().click();} void(0);
 HTTP 200
 [Asserts]
 body not contains "xdebug-error"

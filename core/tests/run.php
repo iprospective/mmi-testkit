@@ -245,6 +245,18 @@ foreach (glob($covDir.'/*/pages.txt') as $pages) {
 	}
 }
 check('scénarios générés commités : une carte = un scénario, par version', $missing === array());
+$oldMap = \Mmi\TestKit\Coverage\CoverageMap::fromArray(array('tool' => 'dolibarr', 'page' => 'x/list.php', 'elements' => array(
+	array('kind' => 'button', 'id' => 'x/javascript:void(0);', 'label' => 'Nouveau', 'href' => '/x/javascript:void(0);'),
+)));
+$oldHurl = (new \Mmi\TestKit\Plugins\Dolibarr\Coverage\ListHurlGenerator())->generate($oldMap);
+check('générateur : bouton javascript d\'une carte ancienne (sans js) jamais appelé', strpos($oldHurl, 'GET {{base_url}}/x/javascript:') === false && strpos($oldHurl, 'non cliqués') !== false);
+$jsCalls = array();
+foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($covDir, FilesystemIterator::SKIP_DOTS)) as $f) {
+	if (substr($f->getFilename(), -5) === '.hurl' && preg_match('#^GET .*javascript:#mi', file_get_contents($f->getPathname()))) {
+		$jsCalls[] = substr($f->getPathname(), strlen($covDir) + 1);
+	}
+}
+check('scénarios générés commités : aucune URL javascript: appelée', $jsCalls === array());
 check('version : majeure lue de la version complète', \Mmi\TestKit\Hurl\HurlSuite::appMajor('25.0.0-beta') === '25' && \Mmi\TestKit\Hurl\HurlSuite::appMajor('') === '');
 check('version : app_version du contexte prioritaire', \Mmi\TestKit\Hurl\HurlSuite::appVersion(array('app_version' => '23.0.1')) === '23.0.1');
 check('liste des tiers : filtre commercial simple jusqu\'à la 20, multisélection à partir de la 21', \Mmi\TestKit\Workflows\SocieteList::saleFilter('20.0.4') === array('sale_param' => 'search_sale', 'sale_query' => 'search_sale') && \Mmi\TestKit\Workflows\SocieteList::saleFilter('21.0.0') === array('sale_param' => 'search_sale[]', 'sale_query' => 'search_sale%5B%5D'));
