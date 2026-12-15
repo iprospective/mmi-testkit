@@ -291,6 +291,14 @@ $mu->data = array('env' => array('url' => 'https://manifeste.example/'), 'suites
 check('url d\'env : défaut = env.url du manifeste, sans / final', \Mmi\TestKit\Runner::envUrl($mu) === 'https://manifeste.example');
 check('url d\'env : sans --env-url, contrat ni env.url → URL déclarée par l\'instance', \Mmi\TestKit\Runner::envUrl(new \Mmi\TestKit\Manifest(), array(), 'http://recette.example/doli/') === 'http://recette.example/doli');
 check('url d\'env : le manifeste prime sur l\'URL déclarée par l\'instance', \Mmi\TestKit\Runner::envUrl($mu, array(), 'http://recette.example') === 'https://manifeste.example');
+// RM3846 : la suite HTTP métier vise l'URL de l'env TESTÉ (résolue par le Runner), plus celle écrite dans le manifeste
+require_once __DIR__.'/../../plugins/dolibarr/workflows/HttpBusiness.php';
+putenv('MMI_TEST_HTTP_USER'); putenv('MMI_TEST_HTTP_PASSWORD');
+$hb = new \Mmi\TestKit\Workflows\HttpBusiness(array('env_url' => 'https://recette-git.example/', 'manifest' => array('env' => array('url' => 'https://manifeste.example'))), new \Mmi\TestKit\TestCase('http', false));
+$hb->run();
+$rp = new ReflectionProperty($hb, 'baseUrl'); $rp->setAccessible(true);
+check('http métier : vise l\'URL de l\'env testé (--env-url, contrat), pas celle du manifeste', $rp->getValue($hb) === 'https://recette-git.example');
+check('CI : ENV_URL transmis à mmi-test (--env-url)', strpos((string) file_get_contents(__DIR__.'/../../.gitlab-ci.yml'), '--env-url="$ENV_URL"') !== false);
 check('url d\'env : --env-url ou le contrat l\'emporte', \Mmi\TestKit\Runner::envUrl($mu, array('env_url' => 'https://recette-b.example')) === 'https://recette-b.example');
 check('url d\'env : le contrat expose env.url', $contract->url() === 'https://example.test');
 check('suite type: hurl → adaptateur Hurl', \Mmi\TestKit\Runner::suiteClass(array('id' => 'x', 'type' => 'hurl')) === HurlSuite::class);

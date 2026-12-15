@@ -127,6 +127,7 @@ class Runner
 			'run_id' => $runId,
 			'task' => $task,
 			'env' => self::envName($manifest, $options),
+			'env_url' => isset($ctx['env_url']) ? (string) $ctx['env_url'] : '',   // RM3846 : l'adresse testée
 			'plugin' => 'dolibarr',
 			'status' => $status,
 			'date' => date('c'),

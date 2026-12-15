@@ -27,12 +27,13 @@ class HttpBusiness
 	public function run()
 	{
 		$t = $this->test;
-		$manifest = isset($this->ctx['manifest']) ? $this->ctx['manifest'] : array();
-		$this->baseUrl = isset($manifest['env']['url']) ? (string) $manifest['env']['url'] : '';
+		// RM3846 : l'URL de l'env TESTÉ, résolue par le Runner (--env-url, contrat d'env, manifeste, instance) —
+		// plus celle écrite dans le manifeste, qui envoyait les requêtes sur une autre recette.
+		$this->baseUrl = \Mmi\TestKit\Hurl\HurlSuite::envUrl($this->ctx);
 		$user = (string) getenv('MMI_TEST_HTTP_USER');
 		$pass = (string) getenv('MMI_TEST_HTTP_PASSWORD');
 		if ($this->baseUrl === '') {
-			$t->fail('URL HTTP', 'env.url absent du manifeste');
+			$t->fail('URL HTTP', 'ni --env-url, ni contrat d\'env, ni env.url dans le manifeste');
 			return;
 		}
 		if ($user === '' || $pass === '') {
