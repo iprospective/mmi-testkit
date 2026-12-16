@@ -11,7 +11,7 @@ class ReportController extends BaseController
 		$service = new ReportService($this->config);
 		$envs = array();
 		foreach ($service->envs() as $name => $env) {
-			$env['runs'] = $service->runs($name, 50);
+			$env['runs'] = $service->runs($name, (int) ($this->config['ui_per_page'] ?? 50));
 			$envs[$name] = $env;
 		}
 		return $this->render('reports', array('title' => 'Rapports', 'envs' => $envs));

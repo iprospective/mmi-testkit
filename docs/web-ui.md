@@ -45,16 +45,56 @@ mot de passe).
   `iprospective.fr` de BIND sur le conteneur `core` (série `2026110101`).
 - Vhost : `/etc/apache2/sites-available/dolibarr-testkit.conf` sur `dev`, docroot
   `/home/siteadm/iprospective/public/dolibarr-test/toolkit/core/public`.
-- PHP-FPM : pool `dolibarr-testkit-81`, socket `/run/php/dolibarr-testkit-81.sock`.
+- PHP-FPM : pool `dolibarr-testkit-85` (PHP 8.5), socket `/run/php/dolibarr-testkit-85.sock` ;
+  les vhosts `testkit.iprospective.fr` (OIDC) et `dolibarr-testkit.iprospective.fr`
+  (mot de passe) partagent la release.
 - Secrets : mot de passe web dans `/root/.dolibarr-testkit-webpass` (600) sur `dev`,
   injecté via `env[MMI_TESTKIT_WEB_PASSWORD]` du pool ; `report_dir`/`job_dir` via
   `env[...]`.
 - Certificat : `/etc/letsencrypt/live/testkit.iprospective.fr/` (HTTP-01,
   docroot ACME sur le vhost 80) ; renouvellement dry-run validé.
 
+## Authentification
+
+Deux vhosts servent la même release (même pool PHP-FPM) :
+
+- `https://testkit.iprospective.fr` : **OIDC** par `mod_auth_openidc` (fournisseur
+  `auth.iprospective.fr`, client `testkit-iprospective`, utilisateur = claim
+  `preferred_username`). Apache pose `REMOTE_USER` et l'en-tête `X-Remote-Groups`
+  (claim `groups`) ; `/assets` et `/logged-out` sont publics. La déconnexion passe par
+  `/oidc/callback?logout=…` puis revient sur `/logged-out` du même hôte.
+- `https://dolibarr-testkit.iprospective.fr` : mot de passe (`MMI_TESTKIT_WEB_PASSWORD`
+  ou `MMI_TESTKIT_WEB_PASSWORD_HASH`).
+
+Administrateur (`Auth::isAdmin`) : utilisateur OIDC listé dans `MMI_TESTKIT_ADMIN_USERS`,
+ou membre d'un groupe de `MMI_TESTKIT_ADMIN_GROUPS` (dev : `KB-Admin`). Les groupes ne
+sont lus que si Apache a authentifié la requête par OIDC : sur le vhost à mot de passe,
+un `X-Remote-Groups` envoyé par le client est ignoré. Sans aucune de ces variables, la
+personne connectée est administratrice (usage local).
+
+## Configuration (`/config`)
+
+Trois niveaux, du plus faible au plus fort :
+
+1. `core/config/defaults.php` (versionné), puis `core/config/app.local.php` (local, facultatif) ;
+2. surcharges administrateur, persistées dans `var/config/admin.json` (0600) ;
+3. préférences de l'utilisateur, en session, si l'administrateur les autorise.
+
+| Réglage | Effet | Niveaux |
+|---|---|---|
+| `ui_per_page` (10, 25, 50, 100) | lignes des listes de runs et de jobs | admin, utilisateur |
+| `ui_allow_user_overrides` | autorise les préférences utilisateur | admin |
+
+`MMI_TESTKIT_UI_PER_PAGE` et `MMI_TESTKIT_MANIFEST_DIR` surchargent depuis l'environnement.
+
+## Healthcheck
+
+`GET /health` répond `ok` (texte, public, sans donnée). Sur le vhost OIDC, il passe
+derrière l'authentification : le tester sur `dolibarr-testkit.iprospective.fr`.
+
 ## Sécurité
 
-- Authentification par mot de passe (env) ou hash bcrypt.
+- Authentification OIDC (Apache) ou par mot de passe (env) / hash bcrypt.
 - CSRF sur les POST, sessions HttpOnly/SameSite.
 - Échappement HTML systématique (`e()`).
 - Lancer un run : manifeste limité à `plugins/dolibarr/manifests/`, racine limitée aux envs configurés,
@@ -65,7 +105,7 @@ mot de passe).
 
 - Lancement par `nohup` (pas de file de jobs persistante).
 - Pas de live streaming (polling du log).
-- Pas de RBAC, pas d’OIDC.
+- Rôles limités à administrateur / non administrateur (pas de RBAC lecture/lancement).
 - Pas de comparaison visuelle entre runs.
 - Pas de gestion d’artefacts (PDF, captures).
 

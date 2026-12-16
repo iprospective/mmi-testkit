@@ -48,7 +48,7 @@ class RunController extends BaseController
 			'selected' => $selected,
 			'suites' => $suites,
 			'envs' => $reports->envs(),
-			'jobs' => $runs->jobs(15),
+			'jobs' => $runs->jobs((int) ($this->config['ui_per_page'] ?? 15)),
 			'job' => $job,
 			'log' => $log,
 			'error' => $error,

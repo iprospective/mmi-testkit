@@ -8,7 +8,8 @@ TestKit est déployé sur le conteneur **dev** de l’infra, et non sur `mmi` :
 - URL : `https://testkit.iprospective.fr`
 - DNS : CNAME vers `dev`
 - TLS : certificat Let’s Encrypt dédié
-- Serveur web : Apache + PHP-FPM `dolibarr-testkit-81`
+- Serveur web : Apache + PHP-FPM `dolibarr-testkit-85` ; vhosts `testkit.iprospective.fr`
+  (OIDC) et `dolibarr-testkit.iprospective.fr` (mot de passe), même release
 - Code : `/home/siteadm/iprospective/public/dolibarr-test/toolkit`
 - Rapports : `/home/siteadm/iprospective/public/dolibarr-test/reports/<env>/`
 
@@ -29,8 +30,9 @@ Le code déployé est une **copie de release**, pas un worktree de développemen
 2. Récupérer la version validée du dépôt `iprospective/mmi-testkit`.
 3. Copier `core/`, `plugins/`, `docs/`, `composer.json`, `LICENSE`, `README.md`
    dans le répertoire de release.
-4. Vérifier les permissions et la configuration `plugins/dolibarr/config/envs.php`.
-5. Rejouer les tests de fumée : login, `/health`, un run court.
+4. Vérifier les permissions et la configuration locale, conservée d'une release à
+   l'autre : `plugins/dolibarr/config/envs.php`, `var/` (jobs, `var/config/admin.json`).
+5. Rejouer les tests de fumée : login, `/health` (sur `dolibarr-testkit`), `/config`, un run court.
 6. Conserver l’ancienne release pour rollback.
 
 ## Rollback
