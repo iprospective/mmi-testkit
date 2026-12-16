@@ -159,7 +159,8 @@ check('env : défaut = celui du manifeste', \Mmi\TestKit\Runner::envName($m20) =
 check('env : --env (ou le contrat) l\'emporte sur le manifeste', \Mmi\TestKit\Runner::envName($m20, array('env' => 'dolibarr-test-20-git')) === 'dolibarr-test-20-git');
 check('env : une valeur vide ne remplace rien', \Mmi\TestKit\Runner::envName($m20, array('env' => '  ')) === $m20->envName());
 $hist = sys_get_temp_dir().'/mmi-testkit-env-'.getmypid();
-$bin = escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__).'/bin/mmi-test');
+// le processus enfant reçoit le même chargeur (symfony/yaml via auto_prepend_file en local)
+$bin = escapeshellarg(PHP_BINARY).(ini_get('auto_prepend_file') ? ' -d auto_prepend_file='.escapeshellarg(ini_get('auto_prepend_file')) : '').' '.escapeshellarg(dirname(__DIR__).'/bin/mmi-test');
 if (function_exists('yaml_parse') || class_exists('Symfony\\Component\\Yaml\\Yaml')) {
 	$o = shell_exec($bin.' --manifest='.escapeshellarg(dirname(__DIR__, 2).'/plugins/dolibarr/manifests/20.0-mmi.yml').' --env=recette-b --history --report-dir='.escapeshellarg($hist).' 2>&1');
 	check('CLI : --env désigne l\'historique lu (recette-b, pas l\'env du manifeste)', strpos((string) $o, 'recette-b') !== false);
@@ -380,6 +381,46 @@ if (HurlRunner::locate() === '') {
 	proc_terminate($srv);
 	proc_close($srv);
 }
+
+// RM3649 : interface web versée depuis le serveur (réglages /config, authentification OIDC).
+$settings = \Mmi\TestKit\Config\ConfigService::sanitize(array(
+	'ui_per_page' => 50,
+	'ui_allow_user_overrides' => '1',
+	'runs_max_parallel' => 4,
+	'unknown' => 'x',
+), \Mmi\TestKit\Config\ConfigService::ADMIN_KEYS);
+check('config : éléments par page retenus', $settings['ui_per_page'] === 50);
+check('config : surcharges utilisateur', $settings['ui_allow_user_overrides'] === true);
+check('config : clés sans effet ou inconnues ignorées', !isset($settings['runs_max_parallel']) && !isset($settings['unknown']));
+$settings = \Mmi\TestKit\Config\ConfigService::sanitize(array('ui_per_page' => 33), \Mmi\TestKit\Config\ConfigService::USER_KEYS);
+check('config : taille de page hors liste refusée', $settings === array());
+$adminFile = $tmp.'/admin.json';
+\Mmi\TestKit\Config\ConfigService::saveAdmin(array('ui_per_page' => 100), array('admin_config_file' => $adminFile));
+$applied = \Mmi\TestKit\Config\ConfigService::applyAdmin(array('ui_per_page' => 25, 'admin_config_file' => $adminFile));
+check('config : surcharge admin persistée puis appliquée', $applied['ui_per_page'] === 100);
+@unlink($adminFile);
+$appConfig = require dirname(__DIR__).'/config/app.php';
+check('config : app.php charge les défauts', isset($appConfig['ui_per_page'], $appConfig['manifest_dir']));
+
+$_SESSION = array();
+$server = $_SERVER;
+putenv('MMI_TESTKIT_ADMIN_GROUPS=KB-Admin');
+\Mmi\TestKit\Http\Session::set('web_auth', true);
+$_SERVER['HTTP_X_REMOTE_GROUPS'] = 'KB-Admin';
+unset($_SERVER['REMOTE_USER']);
+check('auth : en-tête de groupes sans OIDC ignoré (pas d\'admin forgé)', \Mmi\TestKit\Http\Auth::isAdmin() === false && \Mmi\TestKit\Http\Auth::groups() === array());
+check('auth : déconnexion locale sans OIDC', \Mmi\TestKit\Http\Auth::logoutUrl() === '/logout');
+$_SESSION = array();
+$_SERVER['REMOTE_USER'] = 'alice';
+$_SERVER['SERVER_NAME'] = 'testkit.example.test';
+check('auth : utilisateur OIDC reconnu', \Mmi\TestKit\Http\Auth::check() && \Mmi\TestKit\Http\Auth::user() === 'alice');
+check('auth : groupe OIDC admin', \Mmi\TestKit\Http\Auth::isAdmin() === true);
+$_SERVER['HTTP_X_REMOTE_GROUPS'] = 'Lecteurs';
+check('auth : groupe OIDC non admin', \Mmi\TestKit\Http\Auth::isAdmin() === false);
+check('auth : déconnexion OIDC vers l\'hôte servi', \Mmi\TestKit\Http\Auth::logoutUrl() === '/oidc/callback?logout='.rawurlencode('https://testkit.example.test/logged-out'));
+putenv('MMI_TESTKIT_ADMIN_GROUPS');
+$_SERVER = $server;
+$_SESSION = array();
 
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";
 exit($fails === 0 ? 0 : 1);

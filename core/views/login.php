@@ -6,9 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connexion — MMI TestKit</title>
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" type="image/svg+xml" href="/assets/testkit-mark.svg">
 </head>
 <body class="login-page">
 <main class="login-box">
+  <img class="login-logo" src="/assets/testkit-mark.svg" alt="">
   <h1>MMI TestKit</h1>
   <p class="opacity">Interface de recette — accès protégé.</p>
   <?php if (!empty($error)): ?><div class="flash error"><?= e($error) ?></div><?php endif; ?>

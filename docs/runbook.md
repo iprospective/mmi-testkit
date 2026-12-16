@@ -3,7 +3,7 @@
 ## Healthcheck
 
 ```bash
-curl -fsS https://testkit.iprospective.fr/health
+curl -fsS https://dolibarr-testkit.iprospective.fr/health   # testkit.iprospective.fr est derrière OIDC
 ```
 
 Vérifier aussi :
@@ -14,7 +14,7 @@ Vérifier aussi :
 
 ## Incident : service inaccessible
 
-1. Vérifier Apache, PHP-FPM `dolibarr-testkit-81` et le certificat.
+1. Vérifier Apache, PHP-FPM `dolibarr-testkit-85` et le certificat.
 2. Vérifier le vhost et le DNS `testkit.iprospective.fr`.
 3. Consulter les logs Apache/PHP-FPM.
 4. Si la dernière release est en cause, appliquer le rollback de

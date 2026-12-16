@@ -25,9 +25,17 @@ a:hover { text-decoration: underline; }
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 28px; background: #101828; color: #fff;
+  position: sticky; top: 0; z-index: 50;
 }
+.topbar-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.topbar-right nav { display: flex; align-items: center; }
+.auth-user { color: #98a2b3; font-size: .85rem; }
+.auth-logout { color: #d0d5dd !important; margin-left: 0 !important; }
+.auth-config { color: #d0d5dd !important; margin-left: 0 !important; }
 .topbar a { color: #d0d5dd; margin-left: 18px; }
-.topbar .brand a { color: #fff; font-weight: 700; margin: 0; font-size: 1.1rem; }
+.topbar .brand a { color: #fff; font-weight: 700; margin: 0; font-size: 1.1rem; display: inline-flex; align-items: center; gap: 9px; }
+.brand-mark { width: 28px; height: 28px; border-radius: 7px; display: block; }
+.login-logo { width: 48px; height: 48px; border-radius: 12px; display: block; margin-bottom: 14px; }
 main { max-width: 1180px; margin: 0 auto; padding: 28px; }
 footer { text-align: center; color: var(--muted); padding: 28px; font-size: .8rem; }
 h1, h2 { line-height: 1.2; }
@@ -66,7 +74,7 @@ tr.row-fail td { background: #fff5f4; }
 }
 .button:hover, button:hover { text-decoration: none; opacity: .92; }
 .inline { display: flex; gap: 10px; align-items: center; }
-select, input[type=password], input[type=text] {
+select, input[type=password], input[type=text], input[type=number] {
   border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; font: inherit; background: #fff;
 }
 .checks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 10px 0 18px; }
