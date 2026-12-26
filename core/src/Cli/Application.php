@@ -103,6 +103,8 @@ class Application
 						: ($contract ? $contract->url() : ''),
 					'run_id' => isset($options['run-id']) ? $options['run-id'] : '',
 					'knowledge_commit' => isset($options['knowledge-commit']) ? $options['knowledge-commit'] : ($contract ? $contract->knowledgeCommit() : ''),
+					// Contrainte PHP de l'environnement : le contrat d'env fait foi, le manifeste sert de repli.
+					'php' => $contract ? $contract->php() : '',
 				)
 			);
 		} catch (\Throwable $e) {

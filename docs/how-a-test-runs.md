@@ -78,6 +78,29 @@ Avec `--env-contract=FILE`, `EnvironmentContract::load()` vérifie :
 Le `docroot` du contrat peut remplacer `--dolibarr-root`. Un env non marqué
 `recette` est refusé avant tout chargement applicatif.
 
+### 3.3 Version de PHP — la même que l'environnement
+
+Les suites chargent le code Dolibarr en CLI : elles doivent tourner avec le
+**même PHP que l'environnement** (`env.php` du manifeste, ou `env.php` du
+contrat). `Runner::phpCompatible()` refuse le run sinon — un PHP différent
+produit des faux positifs (ex. `pdf_sponge` passe une chaîne à `round()`, fatal
+dès PHP 8.1) qu'on prendrait pour une régression.
+
+Où trouver la version attendue, par ordre d'autorité :
+
+1. le pool PHP-FPM du vhost / l'entrée de l'env dans `environments.md` du projet ;
+2. le contrat d'environnement (`env.php`) ;
+3. le manifeste (`env.php`).
+
+Contrainte acceptée : version simple (`7.4`), plage (`>=7.4 <8.2`), caret (`^8.1`)
+ou tilde (`~8.1`). Exemple :
+
+```bash
+php7.4 -d auto_prepend_file=vendor/autoload.php core/bin/mmi-test \
+  --manifest=plugins/dolibarr/manifests/20.0-mmi.yml \
+  --dolibarr-root=/chemin/htdocs --env-contract=…/environment.yml
+```
+
 ### 3.3 Knowledge
 
 Le manifeste peut déclarer un bloc `knowledge` :

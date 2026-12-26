@@ -422,5 +422,14 @@ putenv('MMI_TESTKIT_ADMIN_GROUPS');
 $_SERVER = $server;
 $_SESSION = array();
 
+check('php : version simple compatible', \Mmi\TestKit\Runner::phpCompatible('7.4', '7.4.33') === true);
+check('php : version simple incompatible', \Mmi\TestKit\Runner::phpCompatible('7.4', '8.5.13') === false);
+check('php : 8.1 ne matche pas 8.10', \Mmi\TestKit\Runner::phpCompatible('8.1', '8.10.0') === false);
+check('php : plage >=7.4 <8.2 accepte 8.1', \Mmi\TestKit\Runner::phpCompatible('>=7.4 <8.2', '8.1.0') === true);
+check('php : plage >=7.4 <8.2 refuse 8.5', \Mmi\TestKit\Runner::phpCompatible('>=7.4 <8.2', '8.5.13') === false);
+check('php : caret ^8.1 accepte 8.2', \Mmi\TestKit\Runner::phpCompatible('^8.1', '8.2.0') === true);
+check('php : caret ^8.1 refuse 9.0', \Mmi\TestKit\Runner::phpCompatible('^8.1', '9.0.0') === false);
+check('php : contrainte vide = pas de garde', \Mmi\TestKit\Runner::phpCompatible('', '8.5.13') === true);
+
 echo $fails === 0 ? "\nTOUS LES TESTS PASSENT\n" : "\n".$fails." ÉCHEC(S)\n";
 exit($fails === 0 ? 0 : 1);

@@ -19,6 +19,19 @@ class Runner
 	 */
 	public function run(Manifest $manifest, $dolibarrRoot, $subset = array(), $keep = false, $verbose = false, array $options = array())
 	{
+		$phpConstraint = isset($options['php']) ? trim((string) $options['php']) : '';
+		if ($phpConstraint === '' && isset($manifest->data['env']['php'])) {
+			$phpConstraint = trim((string) $manifest->data['env']['php']);
+		}
+		if (!self::phpCompatible($phpConstraint, PHP_VERSION)) {
+			throw new \RuntimeException(sprintf(
+				'PHP CLI %s incompatible avec l\'environnement (php attendu : %s). Les suites chargent le code Dolibarr : les lancer avec un autre PHP que celui de l\'environnement donne des faux positifs. Relancer avec le PHP de l\'env (ex. php%s).',
+				PHP_VERSION,
+				$phpConstraint,
+				$phpConstraint
+			));
+		}
+
 		$knowledge = array(
 			'view' => '',
 			'refs' => array(),
@@ -212,5 +225,63 @@ class Runner
 	{
 		$env = isset($options['env']) ? trim((string) $options['env']) : '';
 		return $env !== '' ? $env : $manifest->envName();
+	}
+
+	/**
+	 * Vrai si la version PHP courante satisfait la contrainte de l'environnement.
+	 *
+	 * Le code Dolibarr est chargé en CLI par les suites : le lancer avec un autre PHP que celui de
+	 * l'environnement produit des faux positifs (ex. pdf_sponge::round(string) dès PHP 8.1) que rien
+	 * ne distingue ensuite d'une vraie régression. La contrainte est déclarée dans le contrat d'env
+	 * ou dans le manifeste (`env.php`).
+	 *
+	 * @param string $constraint version simple (« 7.4 ») ou plage (« >=7.4 <8.2 », « ^8.1 »)
+	 * @param string $version    version observée (PHP_VERSION par défaut)
+	 * @return bool
+	 */
+	public static function phpCompatible($constraint, $version = PHP_VERSION)
+	{
+		$constraint = trim((string) $constraint);
+		if ($constraint === '') {
+			return true;
+		}
+		$version = (string) $version;
+
+		if (preg_match('/[<>=^~!]/', $constraint)) {
+			foreach (preg_split('/[\s,]+/', $constraint) as $clause) {
+				if ($clause === '') {
+					continue;
+				}
+				if (preg_match('/^\^(\d+)(?:\.(\d+))?/', $clause, $m)) {
+					$min = $m[1].'.'.(isset($m[2]) ? $m[2] : '0');
+					$max = ((int) $m[1] + 1).'.0';
+					if (version_compare($version, $min, '<') || version_compare($version, $max, '>=')) {
+						return false;
+					}
+				} elseif (preg_match('/^~(\d+)(?:\.(\d+))?/', $clause, $m)) {
+					$min = $m[1].'.'.(isset($m[2]) ? $m[2] : '0');
+					$max = $m[1].'.'.((int) (isset($m[2]) ? $m[2] : 0) + 1);
+					if (version_compare($version, $min, '<') || version_compare($version, $max, '>=')) {
+						return false;
+					}
+				} elseif (preg_match('/^(>=|<=|>|<|==|!=|=)\s*(\d+(?:\.\d+)*)/', $clause, $m)) {
+					if (!version_compare($version, $m[2], $m[1] === '=' ? '==' : $m[1])) {
+						return false;
+					}
+				} else {
+					return false;
+				}
+			}
+			return true;
+		}
+
+		$want = explode('.', $constraint);
+		$have = explode('.', $version);
+		foreach ($want as $i => $seg) {
+			if (!isset($have[$i]) || $have[$i] !== $seg) {
+				return false;
+			}
+		}
+		return true;
 	}
 }
