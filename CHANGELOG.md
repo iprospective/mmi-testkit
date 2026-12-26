@@ -28,6 +28,7 @@ versionnage [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié
 
+- **Garde PHP CLI vs environnement.** `Runner::phpCompatible()` compare `PHP_VERSION` (le PHP qui exécute les suites et charge le code Dolibarr) à la contrainte `php` de l'environnement — contrat d'env (`--env-contract`) d'abord, puis `env.php` du manifeste. En cas d'écart, le run est refusé avant tout chargement applicatif avec un message explicite. Motif : lancer Dolibarr avec un autre PHP que celui de l'env produit des faux positifs (ex. `pdf_sponge::round(string)` dès PHP 8.1) impossibles à distinguer d'une régression. Contraintes acceptées : version simple (`7.4`), plage (`>=7.4 <8.2`), caret/tilde (`^8.1`, `~8.1`).
 - `umask(002)` dans le runner pour les fichiers partagés.
 - `http_security` est réécrit en Hurl (`plugins/dolibarr/hurl/security/`) ; le workflow PHP `HttpSecurity` est retiré (RM3857). Les suites HTTP passent en tête du manifeste 20.0.
 - Le DSL de gestes (`GestureRunner`, `mmi-gesture`) est déprécié au profit de Hurl (RM3857).
