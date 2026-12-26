@@ -41,7 +41,9 @@ class FixtureBuilder
 		$soc->client = 1;
 		$soc->status = 1;
 		$soc->country_id = $this->mysoc->country_id;
-		$soc->email = 'zz-test@recette.local';
+		// Email unique par tiers : avec SOCIETE_EMAIL_UNIQUE actif, un email fixe fait échouer la 2e fixture
+		// (les suites partagent une seule transaction, le tiers de la suite précédente n'est pas annulé).
+		$soc->email = 'zz-test-'.uniqid().'@recette.local';
 		$soc->get_codeclient($soc, 0);
 		$soc->code_compta_client = '411ZZ'.substr((string) dol_now(), -6);
 		$id = $soc->create($this->user);
