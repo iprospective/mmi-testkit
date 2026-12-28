@@ -34,10 +34,16 @@ class Sync
 		$t->ok('hooks enregistrés', getDolGlobalString('MAIN_MODULE_MMIPRESTASYNC_HOOKS') !== '');
 		$t->ok('triggers enregistrés', getDolGlobalInt('MAIN_MODULE_MMIPRESTASYNC_TRIGGERS') === 1);
 
-		$resql = $this->db->query("SHOW TABLES LIKE '".MAIN_DB_PREFIX."_sync'");
-		$hasQueue = $resql && $this->db->num_rows($resql) > 0;
-		if ($hasQueue) {
-			$resql = $this->db->query('SELECT COUNT(*) as nb FROM '.MAIN_DB_PREFIX.'_sync');
+		$syncTable = '';
+		foreach (array('_sync', MAIN_DB_PREFIX.'_sync') as $cand) {
+			$resql = $this->db->query("SHOW TABLES LIKE '".$this->db->escape($cand)."'");
+			if ($resql && $this->db->num_rows($resql) > 0) {
+				$syncTable = $cand;
+				break;
+			}
+		}
+		if ($syncTable !== '') {
+			$resql = $this->db->query('SELECT COUNT(*) as nb FROM '.$syncTable);
 			$obj = $resql ? $this->db->fetch_object($resql) : null;
 			$t->ok('table de file de synchro interrogeable', $obj !== null);
 		} else {
